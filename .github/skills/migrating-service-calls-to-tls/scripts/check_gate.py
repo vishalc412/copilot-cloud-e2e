@@ -192,8 +192,10 @@ def guarded(check_id: str, title: str, run: Callable[[], Check]) -> Check:
         return run()
     except Exception as problem:  # noqa: BLE001 - every crash becomes a reported fail
         where = traceback.extract_tb(problem.__traceback__)[-1]
+        # The place in the gate's own source, named as such: never to be read as a line of a repository file.
         return Check(check_id, title).set(
-            "fail", f"the check could not complete: {type(problem).__name__}: {problem} (line {where.lineno})")
+            "fail", f"the check could not complete: {type(problem).__name__}: {problem} "
+                    f"(raised at {Path(where.filename).name} line {where.lineno})")
 
 
 # ---------------------------------------------------------------- scope
@@ -855,9 +857,6 @@ def _own_port(repo: Path, manifest: dict[str, Any], relative: str) -> str | None
     return value if value.isdigit() else None
 
 
-# Where analyzing-a-codebase writes its record; never read from the manifest.
-ANALYSIS_DIR = "codebase-analysis/"
-
 
 def check_http_left(repo: Path, manifest: dict[str, Any], exceptions: list[dict[str, Any]]) -> Check:
     check = Check("E2", "No plain http:// to an in-scope endpoint left, except those in exceptions.yaml")
@@ -875,15 +874,9 @@ def check_http_left(repo: Path, manifest: dict[str, Any], exceptions: list[dict[
         where = f"{hit['file']}:{hit['line']} {quoted(hit['url'], 90)}"
         kind = hit.get("kind", "url")
         soft = bool(TEST_PATH.search(str(hit["file"]))) or hit.get("doc") or hit.get("comment") or hit["file"] in scope.out_files
-        # The codebase analysis (analyzing-a-codebase) is a record of the code before the change, with its own
-        # freshness control (status.py marks it out of date; tracking-codebase-changes refreshes it after the merge).
-        # Failing here would block the merge that its refresh needs. The folder is fixed (a manifest key could name
-        # app/), and only its Markdown pages are the record: any other file there (.txt, code, config) is held to
-        # the rules below.
-        if str(hit["file"]).startswith(ANALYSIS_DIR) and str(hit["file"]).endswith(".md"):
-            review.append(where + "  (the codebase analysis, describing the code before the change: refresh it with "
-                          "tracking-codebase-changes after the merge; status.py marks it out of date until then)")
-            continue
+        # The codebase analysis (analyzing-a-codebase) and the HTTPS run's records are other skills' records of the
+        # code before the change: the scan leaves their known files out and lists them as not scanned
+        # (scan_rules.OTHER_SKILL_RECORDS). Any other file in those folders reaches here and is held to the rules below.
         if kind == "url" and proxy_hop(hit, manifest, old_ports):
             # Pattern proxy (proxy.md): the app's plain HTTP to the proxy beside it, or the proxy's to the app, on a
             # loopback port the plan declares and plain HTTP was never served on. Listed, never a pass for anything else.
@@ -1077,12 +1070,16 @@ def _wrong_environment_ca(names: list[Any], environment: Any) -> str | None:
 def _names_to_cover(repo: Path, manifest: dict[str, Any]) -> list[str]:
     """The names the producer's server certificate must carry: the in-scope hosts
     (those of this producer, when the manifest names it) and every in-scope
-    address the tree is configured to call over https."""
+    address the tree is configured to call over https. A format placeholder
+    (%s, {manager.host}, ${HOST}, <host>) is not a name: its host is filled in at
+    run time (E2 says so), and no certificate can be asked to carry it."""
     scope = Scope(manifest)
     name = str(_producer(manifest).get("name") or "").lower()
-    own = sorted(h for h in scope.hosts if h.split(".")[0] == name) or sorted(scope.hosts)
+    hosts = sorted(h for h in scope.hosts if not tlslib.is_placeholder_host(h))
+    own = [h for h in hosts if h.split(".")[0] == name] or hosts
     dialled = sorted({str(hit["host"]) for hit in scan_rules.find_https_urls(repo)
                       if scope.covers(hit["host"]) and not hit.get("doc") and not hit.get("comment")
+                      and not tlslib.is_placeholder_host(hit["host"])
                       and (not name or str(hit["host"]).split(".")[0] == name)})
     return list(dict.fromkeys(own + dialled))
 
@@ -1890,15 +1887,40 @@ def _allowlist_nodes(document: Any) -> list[set[str]]:
             and all(isinstance(c, dict) and c.get("id") for c in node["consumers"])]
 
 
+CONFIG_PATH_TOKEN = re.compile(r"[^\s\"'=,;\[\]{}()<>`]+\.(?:ya?ml|json)\b")
+
+
+def _pointed_at(repo: Path, path: Path, configs: list[tuple[Path, str]]) -> bool:
+    """True when one of the producer's config files names this file: its repository path (or a path ending
+    in it, such as /app/<path> in a container), or a path relative to the config file's folder."""
+    relative = _rel(repo, path)
+    for config, text in configs:
+        for token in CONFIG_PATH_TOKEN.findall(text):
+            token = token.replace("\\", "/")
+            if token.startswith(("file:", "classpath:")):
+                token = token.split(":", 1)[1]
+            if token == relative or token.endswith("/" + relative):
+                return True
+            try:
+                if (config.parent / token).resolve() == path.resolve():
+                    return True
+            except (OSError, ValueError):
+                continue
+    return False
+
+
 def deployed_allowlists(repo: Path, manifest: dict[str, Any]) -> tuple[list[tuple[str, set[str]]], list[str]]:
     """Allowlists shipped with the service: every YAML or JSON in the tree that
     holds consumers: [{id: ...}] anywhere (a ConfigMap, a values file, a config
-    folder), outside the manifest's own file, plus the files the manifest names
-    as producer.deployed_allowlist. (found, why some cannot be compared): a file
+    folder), outside the manifest's own file and outside tls-migration/ (the runs'
+    records: another producer's draft allowlist), plus the files the manifest names
+    as producer.deployed_allowlist and those the producer's config files point at. (found, why some cannot be compared): a file
     that mentions consumers but does not parse, or a named file without one."""
     producer = _producer(manifest)
     own = _p(repo, producer.get("allowlist", "")).resolve() if producer.get("allowlist") else None
     named = {_p(repo, f).resolve() for f in _list(producer.get("deployed_allowlist"))}
+    configs = [(_p(repo, f), scan_rules.read_text(_p(repo, f)) or "") for f in _list(producer.get("config_files"))
+               if _p(repo, f).is_file()]
     found, problems = [], []
     seen_named = set()
     for path in scan_rules.iter_files(repo):
@@ -1906,6 +1928,12 @@ def deployed_allowlists(repo: Path, manifest: dict[str, Any]) -> tuple[list[tupl
             continue
         relative = _rel(repo, path)
         if (relative.startswith("tls-migration/kits/") or SOURCE_TEST.search(relative)) and path.resolve() not in named:
+            continue
+        # tls-migration/ holds the runs' records, never what is deployed: another producer's run keeps its draft
+        # allowlist there (one producer per manifest). Such a file is compared only when this manifest names it
+        # (producer.deployed_allowlist) or this producer's own config files point at it.
+        if relative.startswith("tls-migration/") and path.resolve() not in named \
+                and not _pointed_at(repo, path, configs):
             continue
         text = scan_rules.read_text(path)
         if not text or "consumers" not in text:
@@ -3158,7 +3186,13 @@ def yaml_documents_of(text: str) -> list[Any]:
     part between separators ("--- # a comment" included). Raises on bad YAML."""
     if tlslib._pyyaml is not None:  # noqa: SLF001
         return list(tlslib._pyyaml.safe_load_all(text))  # noqa: SLF001
-    return [tlslib.parse_yaml_subset(part) for part in DOC_SEPARATOR.split(text) if part.strip()]
+    documents, before = [], 0
+    for part in DOC_SEPARATOR.split(text):
+        if part.strip():
+            # Blank lines in front keep the line numbers of an error those of the whole file.
+            documents.append(tlslib.parse_yaml_subset("\n" * before + part))
+        before += part.count("\n")
+    return documents
 
 
 def flatten_config(path: Path) -> list[tuple[Any, dict[str, str]]]:
@@ -3167,6 +3201,9 @@ def flatten_config(path: Path) -> list[tuple[Any, dict[str, str]]]:
     if path.suffix == ".properties":
         return parse_properties(scan_rules.read_text(path) or "")
     text = path.read_text(encoding="utf-8-sig", errors="replace")
+    # A .json config (a Node or Python service's config file) is JSON: read by the json module, never by the
+    # YAML subset reader (which reads block YAML only); a JSON error names the file's own line and column.
+    parsed_documents = [json.loads(text)] if path.suffix.lower() == ".json" else yaml_documents_of(text)
 
     def walk(prefix: str, value: Any, into: dict[str, str]) -> None:
         if isinstance(value, dict):
@@ -3180,7 +3217,7 @@ def flatten_config(path: Path) -> list[tuple[Any, dict[str, str]]]:
             into[prefix] = "" if value is None else (str(value).lower() if isinstance(value, bool) else str(value))
 
     documents = []
-    for parsed in yaml_documents_of(text):
+    for parsed in parsed_documents:
         if parsed is None:
             continue
         layer: dict[str, str] = {}
@@ -3772,7 +3809,11 @@ class ProducerConfig:
             documents = flatten_config(path)
         except Exception as problem:  # noqa: BLE001 - YAML errors differ by parser
             if name in self.listed:
-                raise ValueError(f"{name}: {type(problem).__name__}: {str(problem).splitlines()[0][:120]}") from problem
+                first = str(problem).splitlines()[0][:120]
+                mark = getattr(problem, "problem_mark", None)        # PyYAML keeps the line out of the first line
+                if mark is not None and " line " not in first:
+                    first += f" (line {mark.line + 1})"
+                raise ValueError(f"{name}: {type(problem).__name__}: {first}") from problem
             self.unreadable.append(f"{name} could not be read as Spring config ({type(problem).__name__})")
             return None
         source = {"path": path, "name": name, "profile": profile, "group": group, "rank": rank, "props": props,

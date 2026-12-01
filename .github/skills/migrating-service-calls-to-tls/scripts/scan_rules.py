@@ -107,6 +107,32 @@ _RECORD_PATTERNS = [(re.compile(r"^tls-migration/" + name + r"$"), how, fields) 
 WORKING_SKIP = re.compile(r"^tls-migration/(?:" + "|".join(f"(?:{name})" for name, _, _ in RECORDS) + r")$")
 DOC_FILE = re.compile(r"\.(md|markdown|adoc|asciidoc|rst|txt)$", re.I)
 
+# Other toolkit skills' records at the repository root. They quote the code as it was (the analysis pages and
+# its knowledge graph, the HTTPS run's discovery, inventory and scans), so E2 and E3 do not count them; they are
+# listed as not scanned, and the key scan (E4) reads them. Only the file names those skills write: any other file
+# in these folders (code, a config, a .txt the agent put there) is judged like code. The folders are fixed, never
+# taken from the manifest (a key `analysis: app` must not hide app/).
+OTHER_SKILL_RECORDS = (
+    (re.compile(r"^codebase-analysis/(?:(?:[^/]+/)*[^/]+\.md|(?:components|status)\.json"
+                r"|knowledge/(?:graph\.json|symbol-index\.json|nodes\.csv|edges\.csv|chunks\.jsonl)"
+                r"|ledger/(?:inventory|baseline|session|layout-migration)\.json|ledger/citations\.tsv|impact/[^/]+\.json)$"),
+     "codebase-analysis/ (analyzing-a-codebase's pages, knowledge graph and ledger)",
+     "another skill's record of the code before the change: E2 and E3 do not count it, the key scan reads it; "
+     "refresh it with tracking-codebase-changes after the merge"),
+    (re.compile(r"^https-migration/(?:(?:discovery/)?[^/]+\.md"
+                r"|(?:changed-files|tests-before|tests-after|scan-strict|https-allowlist)\.txt)$"),
+     "https-migration/ (migrating-http-to-https's discovery, inventory, scans and summary)",
+     "another skill's record of the HTTPS run: E2 and E3 do not count it, the key scan reads it"),
+)
+
+
+def other_skill_record(relative: str) -> tuple[str, str] | None:
+    """(folder label, reason) when the file is a known record of another toolkit skill, else None."""
+    for pattern, label, reason in OTHER_SKILL_RECORDS:
+        if pattern.match(relative):
+            return label, reason
+    return None
+
 KEY_FILE_GLOBS = ("*.key", "*.p12", "*.pfx", "*.pkcs12", "*.jks", "*.jceks", "*.bks", "*.keystore",
                   "*.p8", "*.pk8", "id_rsa", "id_ecdsa", "id_ed25519", "id_dsa")
 STORE_PASSWORDS = ("", "changeit", "password", "secret")
@@ -1102,10 +1128,21 @@ def is_document(relative: str) -> bool:
     return True
 
 
+def code_files(repo: Path) -> Iterator[Path]:
+    """The code walk for E2 and E3, less other toolkit skills' records (OTHER_SKILL_RECORDS), each folder
+    listed as not scanned with the reason."""
+    for path in iter_files(repo):
+        other = other_skill_record(rel(repo.resolve(), path))
+        if other:
+            note_skip(*other)
+            continue
+        yield path
+
+
 def _scan_texts(repo: Path, records: bool) -> Iterator[tuple[Path, str | None]]:
     """(path, text) for every file of the code walk, then, with records=True, for every known
     record with its own fields blanked out (record_text)."""
-    for path in iter_files(repo):
+    for path in code_files(repo):
         yield path, read_text(path)
     if records:
         for path in iter_files(repo, purpose="records"):
@@ -2073,7 +2110,7 @@ def find_non_http_plaintext(repo: Path) -> list[dict[str, Any]]:
     {file, line, kind, text}. A JDBC or MongoDB URL that turns TLS on is left out; every other JDBC URL is
     listed, because whether it encrypts depends on the driver's defaults. Docs and comments are left out."""
     found = []
-    for path in iter_files(repo):
+    for path in code_files(repo):
         relative = rel(repo, path)
         if is_document(relative):
             continue
