@@ -2,7 +2,7 @@
 
 Phase 1 inventory. No source file was changed. Environment: **local** (example configs `config_app.json`, `config_node.json`, `oauth.config.example.json`).
 
-Confirmation of this inventory: pending (the owner confirms in a pull request comment before any source edit).
+Confirmed by: vishalc412, in a comment on this pull request on 2026-12-01
 
 ## Scope
 
@@ -85,3 +85,7 @@ No test suite exists, and nothing checks redirects, cookies or headers. Baseline
 4. **Manager link host (HTTP-006).** The link uses `localhost` for `0.0.0.0` (`manager.py:21-24`), which does not match a certificate name. Proposed: add a configured public base URL (or `server.public_url`) used for this link, falling back to the current host and port with `https` when TLS is on.
 5. **Redirect and HSTS.** With no proxy, an HTTP to HTTPS redirect would need a second plain listener in the application, which the skill advises against. Proposed: list redirect (308) and HSTS (`max-age` 300) as human actions at the termination point, or confirm a small redirect listener is wanted.
 6. **Wildcard CORS** (`app.py:41`) is a separate finding; reported, not changed.
+
+## Phase 2 line map
+
+The citations above are the pre-change lines. After the Phase 2 edit: `manager.py:21-29` (monitor link), `app.py:42-52` (TLS and cookie settings), `app.py:501-512` (listener), `app.py:451` (HTTP-003/004, unchanged), `app.py:343` (HTTP-005, unchanged).

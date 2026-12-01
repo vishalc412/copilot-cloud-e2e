@@ -3,6 +3,7 @@ import gzip
 import json
 import os
 import socket
+import ssl
 import threading
 import time
 from functools import wraps
@@ -37,6 +38,17 @@ if cookie_name:
 cookie_path = config['server'].get('cookie_path')
 if cookie_path:
     app.config['SESSION_COOKIE_PATH'] = cookie_path
+
+tls_cert = config['server'].get('tls_cert')
+tls_key = config['server'].get('tls_key')
+if bool(tls_cert) != bool(tls_key):
+    print('Both "server.tls_cert" and "server.tls_key" must be set to serve HTTPS.')
+    exit(1)
+public_url = config['server'].get('public_url')
+if tls_cert or (public_url and public_url.startswith('https://')):
+    app.config['SESSION_COOKIE_SECURE'] = True
+    app.config['SESSION_COOKIE_HTTPONLY'] = True
+    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 socket_io = SocketIO(app, cors_allowed_origins='*')
 session = requests.session()
@@ -487,6 +499,15 @@ collector.init()
 
 if __name__ == '__main__':
     try:
-        socket_io.run(app, host=config['server']['host'], port=config['server']['port'])
+        run_args = {}
+        if tls_cert:
+            if socket_io.async_mode in ('eventlet', 'gevent'):
+                run_args = {'certfile': tls_cert, 'keyfile': tls_key, 'ssl_version': ssl.PROTOCOL_TLS_SERVER}
+            else:
+                tls_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+                tls_context.minimum_version = ssl.TLSVersion.TLSv1_2
+                tls_context.load_cert_chain(tls_cert, tls_key)
+                run_args = {'ssl_context': tls_context}
+        socket_io.run(app, host=config['server']['host'], port=config['server']['port'], **run_args)
     finally:
         collector.clean_up()  # FIXME will not be called if in WSGI mode
