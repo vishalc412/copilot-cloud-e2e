@@ -252,7 +252,7 @@ def packet_gaps(f, start, end, docs, pages, rules, skips, all_sections, stamps=N
     for r in f["routes"]:
         if not (start <= r["line"] <= end) or r["methods"] == ["UI"] or coverage.skipped(skips, f["path"], r["path"]):
             continue
-        found = coverage.route_card(all_sections, r["methods"], r["path"])  # the gate's own rule (M1)
+        found = coverage.route_card(all_sections, r["methods"], r["path"], f["path"])  # the gate's own rule (M1)
         ok = found is not None and (not rules["sequence"] or "sequenceDiagram" in found[1])
         if not ok:
             gaps.append(("route", r, "no endpoint card in lld/api/ (heading with method and path, Request, Response%s)"

@@ -572,19 +572,25 @@ def find_card(page_sections, symbol: dict, symbols, path: str):
     return None
 
 
-def route_card(all_sections, methods, route):
+def route_card(all_sections, methods, route, source=None):
     """(page, body) of the endpoint card for a route, or None: the first section below the page title whose heading
     names the method and the path and whose body has a Request and a Response part. A heading that names the route
     without them (an HLD integrations section) is passed over. One rule for the gate, next.py and delta.py (code
-    audit 1.12.0, M1: next.py stopped at the HLD heading and printed the same packet until STOP)."""
+    audit 1.12.0, M1: next.py stopped at the HLD heading and printed the same packet until STOP).
+    With `source` (the file that declares the route), a card that cites that file wins over the first match: two
+    services may each serve `GET /` (live Copilot run, 1 Dec 2026: app.py's GET / was matched to manager.py's card)."""
     path = norm_route(route)
     pattern = re.compile(r"(?<![\w/{<:-])" + re.escape(path) + r"/?(?![\w/{<-])")
     wanted = [m for m in methods if m != "ANY"]
-    for doc, title, body, level in all_sections:
-        if level > 1 and pattern.search(title) and all(re.search(r"\b%s\b" % m, title) for m in wanted) \
-                and re.search(r"\brequest\b", body, re.I) and re.search(r"\bresponses?\b", body, re.I):
-            return doc, body
-    return None
+    found = [(doc, body) for doc, title, body, level in all_sections
+             if level > 1 and pattern.search(title) and all(re.search(r"\b%s\b" % m, title) for m in wanted)
+             and re.search(r"\brequest\b", body, re.I) and re.search(r"\bresponses?\b", body, re.I)]
+    if source and len(found) > 1:
+        cites = re.compile(r"(?<![\w./-])" + re.escape(strip_dot(source)) + r"(?::\d|`|\b)")
+        own = [card for card in found if cites.search(card[1])]
+        if own:
+            return own[0]
+    return found[0] if found else None
 
 
 def route_handler_symbol(symbols, route):
@@ -870,7 +876,7 @@ def main() -> None:
                     gaps["routes"].append("`%s` UI route `%s` (line %d) never mentioned" % (f["path"], r["path"], r["line"]))
                 continue
             card = False
-            found = route_card(all_sections, r["methods"], r["path"])
+            found = route_card(all_sections, r["methods"], r["path"], f["path"])
             if found:
                 _doc, body = found
                 card = True

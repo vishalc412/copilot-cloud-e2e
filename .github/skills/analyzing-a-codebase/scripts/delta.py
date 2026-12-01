@@ -420,8 +420,8 @@ def pages_by_source(docs):
     return page_for
 
 
-def endpoint_body(all_sections, methods, route):
-    found = coverage.route_card(all_sections, methods, route)  # the gate's own rule
+def endpoint_body(all_sections, methods, route, source=None):
+    found = coverage.route_card(all_sections, methods, route, source)  # the gate's own rule
     return found[1] if found else None
 
 
@@ -452,7 +452,7 @@ def is_open(item, now, docs, page_for, all_sections, rules) -> bool:
     if kind == "endpoint":
         if entry is None:
             return False
-        body = endpoint_body(all_sections, item["methods"], item["route"])
+        body = endpoint_body(all_sections, item["methods"], item["route"], item["path"])
         wanted_key = route_key({"methods": item["methods"], "path": item["route"]})
         live = [r for r in entry.get("routes", []) if route_key(r) == wanted_key]
         if not live:
@@ -494,7 +494,7 @@ def is_open(item, now, docs, page_for, all_sections, rules) -> bool:
         if any(route_key(r) == route_key({"methods": item["methods"], "path": item["route"]})
                for e in now.values() for r in e.get("routes", [])):
             return False
-        return endpoint_body(all_sections, item["methods"], item["route"]) is not None
+        return endpoint_body(all_sections, item["methods"], item["route"], item["path"]) is not None
     if kind == "remove-file":
         return path not in now and bool(pages)
     return False
