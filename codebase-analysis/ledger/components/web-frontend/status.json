@@ -1,0 +1,13 @@
+{
+ "component": "web-frontend",
+ "packets_done": 3,
+ "packets_total": 3,
+ "state": "COMPONENT_DONE",
+ "drift": {
+  "files_changed": 0,
+  "in_component": 0,
+  "files": []
+ },
+ "last_job_digest": "0ca2caf68953043f",
+ "updated": "2026-12-01T08:53:22"
+}
