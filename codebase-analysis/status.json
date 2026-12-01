@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "status": "DRAFT",
- "gate": "NOT RUN",
+ "status": "VERIFIED",
+ "gate": "PASS",
  "provenance": {
   "repository": "copilot-cloud-e2e",
   "remote": "vishalc412/copilot-cloud-e2e",
-  "commit": "665df66c79c867b2d1b6871445d9a06c1bf268a8",
-  "branch": "copilot/codebase-analysis-apply-verification-corrections",
+  "commit": "1409c3c47cea262110d6ff85ec5d9b2bc3325b26",
+  "branch": "copilot/recheck-whole-analysis",
   "baseline": {
    "recorded": "2026-12-01T09:49:54",
    "label": "start",
@@ -14,7 +14,7 @@
   },
   "toolkit_version": null,
   "analysis_fingerprint": "eff21d8959ff8d92",
-  "verified_fingerprint": "5beb1a84a00d6d58",
+  "verified_fingerprint": "eff21d8959ff8d92",
   "verifier_model": "GitHub Copilot cloud agent, claude-sonnet-5.5",
   "author_model": "Copilot Coding Agent; session model not recorded"
  },
@@ -23,7 +23,7 @@
   "date": "2026-12-01",
   "major_corrections": 0,
   "report": "verification-report.md",
-  "noted_outside_recheck": 0
+  "noted_outside_recheck": 2
  },
  "baseline": {
   "recorded": "2026-12-01T09:49:54",
@@ -57,9 +57,9 @@
   }
  },
  "reasons": [
-  "verdict PASS AFTER CORRECTIONS: apply the corrections, then have them re-checked",
-  "0 of 4 components verified"
+  "verdict PASS AFTER CORRECTIONS, after corrections 7 of 7 confirmed; the pages are the ones verified (fingerprint eff21d8959ff8d92); 2 minor item(s) noted outside the re-check, for the next full verification",
+  "coverage gate PASS at depth deep now; code matches the baseline of 2026-12-01T09:49:54"
  ],
  "notes": [],
- "checked": "2026-12-01T10:29:57"
+ "checked": "2026-12-01T10:36:14"
 }
