@@ -572,6 +572,13 @@ def find_card(page_sections, symbol: dict, symbols, path: str):
     return None
 
 
+def api_index_required(files, depth):
+    """lld/api/README.md, the index of every endpoint, when the code serves HTTP routes (live Copilot run, 1 Dec 2026:
+    the assembly wrote lld/api/<component>/ cards and no index, and nothing asked for it)."""
+    serves = any(r["methods"] != ["UI"] for f in files for r in f.get("routes", ()))
+    return ["lld/api/README.md"] if serves and depth != "survey" else []
+
+
 def route_card(all_sections, methods, route, source=None):
     """(page, body) of the endpoint card for a route, or None: the first section below the page title whose heading
     names the method and the path and whose body has a Request and a Response part. A heading that names the route
@@ -862,6 +869,8 @@ def main() -> None:
         for title, level, body, line in sections(text):
             all_sections.append((doc, title, body, level))
     for f in files:
+        if skipped(skips, f["path"], "*"):
+            continue  # a file excluded as a whole (a vendored, minified library) adds no routes (live Copilot run, 1 Dec 2026)
         for r in f["routes"]:
             counts["routes"][1] += 1
             path = norm_route(r["path"])
@@ -1034,7 +1043,7 @@ def main() -> None:
                                                          quoted=quoted)
                                 if g.startswith(owned + (ledger_dir,))]
 
-    for required in ([] if comp else REQUIRED[args.depth]):
+    for required in ([] if comp else REQUIRED[args.depth] + api_index_required(files, args.depth)):
         if required not in docs and not os.path.isfile(os.path.join(analysis_abs, required)):
             gaps["required"].append("`%s`" % required)
     mind = docs.get("00-mind-map.md", "")

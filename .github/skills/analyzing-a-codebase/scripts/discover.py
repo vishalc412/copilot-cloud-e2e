@@ -199,7 +199,8 @@ def issue_texts(repo, catalog):
         "When the code changed since the plan's baseline it prints NEXT DELTA first: the update of the whole analysis runs here,",
         "never in a component session. Continue until it prints DONE, then do its numbered steps in order.",
         "", STOP_RULES.replace("{name}", "").replace("{questions}", "%s/ledger/questions.md" % analysis), "",
-        "After DONE, request whole-repository verification in a fresh session, using a different model when available.", ""])
+        "After DONE, stop: do not verify the analysis or write verification-report.md here. The whole-repository",
+        "verification runs in a fresh session, using a different model when available.", ""])
     return texts
 
 

@@ -24,6 +24,10 @@
    (`ledger/issues/assemble.md`). It writes `hld/`, the mind map, `reference/`,
    the data dictionary, the front page and the knowledge graph, then runs the
    gate. The analysis is complete only when it prints `DONE`.
-7. After a re-plan, `discover.py` and `--board` list leftovers from the earlier
+7. A correction whose fix lies outside the component's folders (`components.md`,
+   the shared ledger) is not applied in the component: record it in the
+   component's revision log as deferred to the assembly, and list it in the
+   assembly task. The re-check counts it as deferred.
+8. After a re-plan, `discover.py` and `--board` list leftovers from the earlier
    plan. Move each out of the analysis folder, or move its pages into the
    component that now owns the files, before the assembly.

@@ -1030,14 +1030,22 @@ def main() -> None:
         ("8: HLD", [h for h in ("hld/01-system-context.md", "hld/02-architecture.md", "hld/03-integrations.md",
                                 "hld/04-data-architecture.md", "hld/05-key-flows.md", "hld/06-cross-cutting.md") if h not in docs], "Write: "),
         ("9: mind map, front page, reference", [h for h in ("00-mind-map.md", "README.md", "reference/glossary.md", "reference/configuration.md",
-                                                           "reference/risks-and-surprises.md", "reference/open-questions.md") if h not in docs], "Write: "),
-        ("10: knowledge base", [h for h in ("knowledge/AGENT-CONTEXT.md",) if h not in docs] +
+                                                           "reference/risks-and-surprises.md", "reference/open-questions.md")
+                                                if h not in docs] +
+         [h for h in coverage.api_index_required(source, args.depth) if h not in docs], "Write: "),
+        # Live Copilot run, 1 Dec 2026: "Do: knowledge/AGENT-CONTEXT.md, run ..." was printed 4 times and nothing was
+        # written. Name the template and the order.
+        ("10: knowledge base", (["Write knowledge/AGENT-CONTEXT.md from the template under '## knowledge/AGENT-CONTEXT.md' in "
+                                 "references/templates-records.md (rules in references/knowledge.md: facts and citations "
+                                 "from the finished pages, under 3,000 words)"] if "knowledge/AGENT-CONTEXT.md" not in docs else []) +
          ([] if os.path.isfile(os.path.join(analysis_abs, "knowledge", "graph.json")) else
-          ["run python3 -I %s --repo . --analysis %s%s" % (shown("knowledge.py"), analysis_arg(analysis), path_flags("exclude", excludes))]), "Do: "),
+          ["run python3 -I %s --repo . --analysis %s%s" % (shown("knowledge.py"), analysis_arg(analysis), path_flags("exclude", excludes))]),
+         "steps: "),
     ]
     for name, missing, text in steps:
         if missing:
-            detail = text + (", ".join(missing) if text.endswith(": ") else "")
+            detail = ("; then ".join(missing) + ".") if text == "steps: " else \
+                text + (", ".join(missing) if text.endswith(": ") else "")
             out = ["NEXT PASS %s" % name, "All %d packets are done." % total, detail,
                    "Read that pass's section in references/passes.md first. Then run next.py again."]
             return finish(out, analysis_abs, repo)
@@ -1066,8 +1074,13 @@ def main() -> None:
         verified = status.trusted(whole, status.fingerprint(analysis_abs))[0] == "ok"
         steps.append("status.py --write, then finish as SKILL.md says" + (
             "." if verified else " (the bible stays unverified until verifying-a-codebase-analysis passes)."))
+        # Live Copilot run, 1 Dec 2026: the assembly session ran its own "independent" verification and wrote
+        # verification-report.md (FAIL, no sample) into the author pull request.
+
         out = ["DONE", "coverage.py: result PASS at depth %s (pass 11, the gate, is done). Now, in this order:" % args.depth] + \
-              ["  %d. %s" % (number, step) for number, step in enumerate(steps, 1)]
+              ["  %d. %s" % (number, step) for number, step in enumerate(steps, 1)] + \
+              ["Then stop. Do not verify this analysis or write verification-report.md in this session: the whole "
+               "verification runs in a new session, on a different model when available."]
     else:
         SESSION["gate"] = "GAPS"
         out = ["NEXT PASS 11: quality gate", "coverage.py reports gaps; fix them from ledger/coverage-report.md, then run next.py again.", ""] + \

@@ -66,6 +66,7 @@ Never look up the version of the code; use the name the user gives.
 - **Other STOP**: report the reason and the input needed to resume.
 - **WAITING FOR ANSWERS / COMPONENT DONE**: follow the component workflow.
 - **DONE**: follow [finish](references/finish.md) and hand over to independent verification.
+  Never verify your own analysis or write `verification-report.md`: a separate session does that.
 
 Stop for missing inputs that block evidence, contradictory instructions in the
 source, or a request that would change or execute it. On exit, record

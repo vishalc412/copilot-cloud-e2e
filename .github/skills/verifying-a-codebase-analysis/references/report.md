@@ -24,7 +24,7 @@ From `coverage.py`, run by you: every measure in its table, and its result.
 
 A secret value in the analysis makes the verdict at most `PASS AFTER CORRECTIONS`, with its removal as the first correction.
 
-Whether the analysis counts as verified is decided by `status.py`, not by the front page: a `PASS` whose fingerprint matches the pages now. After `PASS AFTER CORRECTIONS` (or a `PASS` with corrections), the author applies them and a verifier re-checks every flagged statement and every changed one, fills "Earlier corrections re-confirmed", writes the line `After corrections: every flagged statement re-checked: X of Y confirmed.` under the header table, and replaces the fingerprint with the one of the pages it re-checked. `status.py` trusts a re-check only when X equals Y (a full round's own `PASS` may instead re-list the earlier items it could not confirm as `minor` corrections), and only after a round with accuracy of at least 95% (read from the full round its `Re-check of` row leads to; a report without that row is judged by its lowest Accuracy row). The skill's "Re-check after a revision" gives the steps: a bounded list, no new sample.
+Whether the analysis counts as verified is decided by `status.py`, not by the front page: a `PASS` whose fingerprint matches the pages now. After `PASS AFTER CORRECTIONS` (or a `PASS` with corrections), the author applies them and a verifier re-checks every flagged statement and every changed one, fills "Earlier corrections re-confirmed", writes the line `After corrections: every flagged statement re-checked: X of Y confirmed.` under the header table, and replaces the fingerprint with the one of the pages it re-checked. In component scope, a correction whose fix lies outside the component's folders (for example a count in `components.md`) may be left for the assembly: write `X of Y confirmed, Z deferred to the assembly.` and name each deferred item in the report; the author records it in the revision log. `status.py` trusts a re-check only when X equals Y (X + Z in component scope) (a full round's own `PASS` may instead re-list the earlier items it could not confirm as `minor` corrections), and only after a round with accuracy of at least 95% (read from the full round its `Re-check of` row leads to; a report without that row is judged by its lowest Accuracy row). The skill's "Re-check after a revision" gives the steps: a bounded list, no new sample.
 
 ## Report template
 
@@ -45,7 +45,7 @@ scores and add the re-checked claims under **Everything checked**.
 | Analysis snapshot | <file count, date, version given> |
 | Repository at verification | <file count, version given> |
 | Depth stated / depth found | |
-| Verified with | <assistant and model> |
+| Verified with | <assistant and model; when you cannot tell your own model, the one the issue text names, else `not stated`> |
 | Analysis produced with | <from the front page; component scope: from the issue text you were given, or `not stated` (never look it up with `gh`)> |
 | Sampling level | |
 | Date | |
