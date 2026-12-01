@@ -88,4 +88,4 @@ No test suite exists, and nothing checks redirects, cookies or headers. Baseline
 
 ## Phase 2 line map
 
-The citations above are the pre-change lines. After the Phase 2 edit: `manager.py:21-29` (monitor link), `app.py:42-52` (TLS and cookie settings), `app.py:501-521` (listener), `app.py:451` (HTTP-003/004, unchanged), `app.py:343` (HTTP-005, unchanged).
+The citations above are the pre-change lines. After the Phase 2 edit and the review fixes (`efaceb0`): `manager.py:22-32` (monitor link), `app.py:43-56` (TLS and cookie settings), `app.py:505-530` (listener), `app.py:456` (HTTP-003/004, unchanged), `app.py:348` (HTTP-005, unchanged).
