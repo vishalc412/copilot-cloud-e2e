@@ -58,7 +58,7 @@ sequenceDiagram
 
 ## 2. Poll remote host telemetry
 
-**Trigger:** at least one browser client keeps the status worker active in app mode. **Outcome:** the worker polls basic status by default, full status for subscribed hosts, caches host information and emits updates to Socket.IO rooms.
+**Trigger:** at least one browser client keeps the status worker active in app mode. **Outcome:** the worker polls basic status for hosts without a full-status room subscriber, requests full status for subscribed hosts, caches host information and emits updates to Socket.IO rooms (`app.py:376-390`).
 
 ```mermaid
 sequenceDiagram
@@ -67,13 +67,14 @@ sequenceDiagram
   participant Collector as node-collector
   participant Remote as remote monitor node
   participant Browser as web-frontend
+  Note over Worker,Remote: Remote handlers require requires_login, caller sends no explicit OAuth cookie or token
   loop Clients remain connected
     alt App mode
-      Worker->>Remote: GET /api/status or /api/full_status
+      Worker->>Remote: GET /api/status or /api/full_status with encrypted=1
       alt Remote request succeeds
         Remote-->>Worker: JSON or encrypted telemetry
         opt Host info is missing or status failed
-          Worker->>Remote: GET /api/info
+          Worker->>Remote: GET /api/info with encrypted=1
           Remote-->>Worker: Static host information
         end
         Worker-->>Browser: info, status and full_status events
@@ -95,7 +96,9 @@ sequenceDiagram
 | 6-7 | Turn connection, HTTP status, decrypt or parse failures into typed error objects; retry wait doubles up to 20. | `app.py:397-411`, `app.py:433-483` |
 | 8-10 | In non-app mode, the worker gets local status from the collector and emits it. | `app.py:336-353`, `collector.py:80-99` |
 
-**Failure paths:** the remote client uses a connect/read timeout tuple based on the configured interval; polling retains retry state and caps its wait counter. The direct manager restart request is a separate flow (`app.py:336-340`, `app.py:397-411`).
+**Authentication boundary:** remote telemetry handlers are decorated with `requires_login`; the polling call site passes a URL and timeout but no explicit OAuth cookie or token. Successful remote authentication therefore depends on external `auth_connect` behavior and is not established by this repository (`app.py:67-75`, `app.py:108-141`, `app.py:433-442`).
+
+**Failure paths:** the remote client uses a connect/read timeout tuple based on configured `monitor.interval`; non-200 responses, including an authorization rejection, become typed status errors, and the worker retains retry state with a cap of 20. The direct manager restart request is a separate flow (`app.py:336-340`, `app.py:397-411`, `app.py:443-460`).
 
 ## 3. Update and restart the monitor
 

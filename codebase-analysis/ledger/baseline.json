@@ -1,6 +1,6 @@
 {
 "tool": "analyzing-a-codebase/scripts/delta.py 1.8.0",
-"recorded": "2026-12-01T08:27:47",
+"recorded": "2026-12-01T09:49:54",
 "label": "start",
 "excludes": [],
 "depth": "deep",
@@ -13450,6 +13450,5 @@
 "routes": []
 }
 },
-"knowledge_after": null,
-"recorded_by": "discover.py"
+"knowledge_after": null
 }

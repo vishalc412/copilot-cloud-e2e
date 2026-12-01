@@ -32,4 +32,15 @@ Depth: deep. Snapshot: 73 files, 2026-12-01. Inventory: `ledger/inventory.json` 
 | excluded | 9 | 42 |
 
 ## Coverage from coverage.py
-Not run yet; Pass 11.
+
+| Measure | Done | Total | Share | Needed |
+| --- | --- | --- | --- | --- |
+| Source files with a page | 28 | 28 | 100.0% | 100% |
+| Symbols accounted for | 243 | 243 | 100.0% | 100% |
+| Functions with a full card (>= 1 lines) | 70 | 70 | 100.0% | 100% |
+| Routes with an endpoint card | 13 | 13 | 100.0% | 100% |
+| Citations that resolve | 2137 | 2137 | 100.0% | 100% |
+| Branch lines cited in their card | 177 | 177 | 100.0% | 95% |
+| Same-file calls drawn in call graphs | 30 | 30 | 100.0% | 95% |
+| LLD pages with knowledge-graph front matter | 31 | 31 | 100.0% | 100% |
+| Calls into other components cited on the calling card | 9 | 9 | 100.0% | 100% |

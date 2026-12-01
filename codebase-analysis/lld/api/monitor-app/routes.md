@@ -29,7 +29,7 @@ Handler: [`index`](../../monitor-app/app.md#index). Source: `app.py:90-93` <!-- 
 
 **Processing**: see [`index`](../../monitor-app/app.md#index). **Data**: reads the static `index.html` through Flask (`app.py:93`). **Outbound**: none in the handler (`app.py:90-93`).
 
-**Response**: the static file response; status and missing-file handling are delegated to Flask (`app.py:93`).
+**Response**: the handler returns the static-file response; status and missing-file handling are delegated to Flask (assumed: Flask response handling) (`app.py:93`).
 
 The sequence shows the handler and static-file call; decorator internals are external.
 

@@ -40,8 +40,63 @@ Searches below cover non-binary files in the current inventory (excluding the an
 | Build, deployment and test files | `Dockerfile*`, `docker-compose*`, `compose*.yml/yaml`, `Procfile`, `Jenkinsfile`, `Makefile`, Python build/test manifests, `*test*.py` | Repository outside `.git`, `.github` and `codebase-analysis`; `.github/workflows` checked separately | 0 matching files; `.github/workflows` absent |
 | Metrics and tracing instrumentation | `prometheus\|statsd\|opentelemetry\|jaeger\|zipkin\|tracing\|metrics\|newrelic\|datadog` | First-party Python, JavaScript, CoffeeScript, HTML and config files | 0 matches |
 
-The first-party matches describe HTTP and OAuth integration, REST requests, Socket.IO events, configuration access, route handlers, background threads and subprocesses already covered by the relevant component pages. Remaining matches are in the upstream README or vendored/minified dependencies and assets recorded in `ledger/not-documented.md`. The assistant-text hits are repository/product mentions in `README.md:1,4,11` and matches in vendored Semantic UI files (`static/css/semantic.min.css:51`, `static/js/semantic.min.js:11`); none addresses an AI assistant with instructions.
+The first-party matches describe HTTP and OAuth integration, REST requests, Socket.IO events, configuration access, route handlers, background threads and subprocesses already covered by the relevant component pages. Remaining matches are in the upstream README or vendored/minified dependencies and assets recorded in `ledger/not-documented.md`. The assistant-text hits are repository/product mentions in `README.md:1`, `README.md:4` and `README.md:11`, and matches in vendored Semantic UI files (`static/css/semantic.min.css:51`, `static/js/semantic.min.js:11`); inferred from the eight matches in three files, none addresses an AI assistant with instructions.
+
+
+
+## Reader test
+
+1. **Business problem and users:** `smonitor` lets operators view host telemetry and request host/server updates through a browser UI (`static/ui/home.html:46-83`, `static/ui/footer.html:14-16`). The system context and key flows describe the user's journey and the components involved (`hld/01-system-context.md` is an analysis-page link, not source evidence).
+2. **Runtime processes and technology:** `monitor-app` is a Flask/Socket.IO server, `manager` is a Flask restart service, `node-collector` is an imported Python library, and `web-frontend` is AngularJS/static browser content (`app.py:10-13`, `manager.py:1-6`, `collector.py:1-12`, `static/index.html:12-25`). `supervisor-conf-gen.py` is a script that writes Supervisor configuration (`supervisor-conf-gen.py:35-42`).
+3. **Where and how parts run:** The monitor binds `server.host`/`server.port`; the manager binds `manager.host`/`manager.port`, and self mode starts an `app.py` child (`app.py:490`, `manager.py:45-57`). The repository does not specify a required host topology, replica count or container deployment (inferred: the repository search in [Sweep](#sweep) found no matching deployment manifests).
+4. **Request routing and authorization:** Flask routes serve the UI, config, status and update actions; Socket.IO handlers manage client sessions and subscriptions (`app.py:90-181`, `app.py:184-308`). Most app-mode routes use `requires_login`, but `/api/self_restart` and manager routes have no handler-level check (`app.py:59-75`, `app.py:177-181`, `manager.py:15-42`).
+5. **Other systems and addressing:** The app polls remote monitor nodes over HTTP using `api_address`/`address` and `api_port`/`port`/`server.port`; its manager restart call uses configured `manager.host` and `manager.port` (`app.py:328-331`, `app.py:433-442`). It also invokes Git operations through `repository.py`, initializes external `auth_connect`, and may invoke local `supervisorctl` (`repository.py:4-15`, `app.py:67-71`, `manager.py:33-41`).
+6. **Data and stores:** Runtime settings are read from `config.json`, telemetry and retry/cache state is process-local, and the collector reads local host/driver information; generated Supervisor files are text outputs (`app.py:21-29`, `app.py:44-49`, `collector.py:18-23`, `pyacl.py:76-84`, `supervisor-conf-gen.py:35-42`). No first-party database schema or shared cache was found (inferred: persistent-store search in [Sweep](#sweep) had four hits, all third-party).
+7. **Ten important rules:** The business-rule tables in the component pages enumerate enforced behavior, including loopback/encrypted telemetry access, subscribed-host full status, capped retry delay, disk categorization, ACL result validation, manager restart modes, and frontend severity thresholds (`app.py:108-141`, `app.py:376-411`, `collector.py:143-191`, `pyacl.py:98-108`, `manager.py:29-40`, `static/js/app.js:68-79`). The page per rule is linked from [components](../codebase-analysis/README.md#components).
+8. **Configuration and secrets:** `monitor-app` and `manager` load `config.json` from the process working directory, and the browser receives selected settings through `/api/config` (`app.py:21-29`, `manager.py:8-10`, `app.py:96-105`). Session and Fernet key fields are `server.secret` and `security.secret`; the example OAuth client secret belongs to the external package configuration and its runtime loading is not established (`app.py:31-32`, `app.py:51-56`, `oauth.config.example.json:18-25`).
+9. **Slow or unavailable dependencies:** Remote polls use a connect/read timeout tuple, convert connection/status/decrypt/parse failures to typed error values, and increase per-host retry wait up to 20 (`app.py:336-340`, `app.py:397-411`, `app.py:443-483`). NVML/ACL initialization failures are logged and skipped; manager subprocess errors are caught by its restart handler (`collector.py:32-47`, `manager.py:33-41`).
+10. **Health signals:** Python logs are configured at INFO level, with selected transport loggers at WARNING; app handlers log client activity and worker timing (`loggers.py:1-10`, `app.py:208-209`, `app.py:356-362`). No metrics/tracing instrumentation or health-check endpoint was identified (inferred: first-party metrics/tracing search in [Sweep](#sweep) had zero matches; the route list is `app.py:90-181`).
+11. **Build, test and deployment:** Dependencies are listed in `requirements.txt` without pinned versions, while no repository build/deployment manifest or `.github/workflows` directory was found (inferred: searches recorded in [Sweep](#sweep)). The recorded Python test-file search found zero matching files; this does not establish external test coverage.
+12. **Largest route handler, empty/valid/invalid request:** `GET /api/check_update` takes no explicit handler arguments, fetches update labels and returns them as JSON on success; an exception returns JSON error with status 500 (`app.py:144-154`). An empty request is equivalent to the no-argument GET; request payload validation is not part of this handler.
+13. **One table and its writers:** The in-memory `clients` map is not a database table; `socket_connect` creates each client record with `short_id`, `address`, `hostname`, `user` and `user_agent` (`app.py:184-221`). That same handler assigns all five fields, while `socket_disconnect` removes the record (`app.py:220-231`).
+14. **One outside system and failure:** `manager.restart` calls local `supervisorctl restart smonitor` in supervisor mode; the handler catches subprocess exceptions and returns its error tuple (`manager.py:29-42`). No timeout argument is present in the cited `subprocess.run` call (inferred: inspected `manager.py:33-37`).
+15. **New-engineer surprises:** The browser confirmation does not secure the unprotected restart endpoints; remote and manager calls use HTTP; and the Supervisor generator names `smonitor.py` while self mode launches `app.py` (`static/js/app.js:431-436`, `app.py:177-181`, `manager.py:29-42`, `app.py:328-331`, `supervisor-conf-gen.py:18-23`, `manager.py:45-50`). See the prioritized [risks and surprises](../codebase-analysis/reference/risks-and-surprises.md).
+
+## Quality gate
+
+1. **Coverage:** PASS at deep depth: 28/28 source files, 243/243 symbols, 70/70 full function cards, 13/13 route cards and 2,239/2,239 citations. The final mark-sweep list has 30 candidates; the cited source supports all 30 without further qualification. Two earlier candidates were marked inferred after source review (`ledger/coverage-report.md`).
+2. **Depth audit:** PASS. The largest source files and their cards were reviewed for branch, value, field, call and error-path coverage; `loggers.py` and `repository.py` were also spot-checked. No further card or route defects were identified.
+3. **Reader test:** PASS; all 15 answers above name the analysis page or source evidence used.
+4. **Diagrams:** PASS by static pre-flight: 44 diagrams, five mind maps, maximum 19 flowchart nodes and 38 mind-map leaves. Required deployment, pipeline, data-model and lifecycle diagrams do not apply because the repository defines no corresponding manifests, schema or code-managed lifecycle. No Mermaid renderer was installed, so diagrams were not rendered.
+5. **Evidence and safety:** PASS for the every-tenth citation sample, business-rule rows, HLD diagram evidence and outbound integrations. Platform-name search found only two `.github/workflows` absence claims, both tied to the recorded search. Assistant-addressed text hits and their review are in [`run-notes.md`](run-notes.md); coverage reported no multi-range citations, self-citations, machine paths or unresolved citations.
+6. **Knowledge base:** PASS; `knowledge.py` reports 400 nodes, 789 edges and 397 chunks, with no front-matter names unmatched. The four unresolved calls are `acl.init` and `acl.rt.get_device_count` (external ACL API calls), `Exception.__new__` (runtime), and `self.__dict__.__str__` (built-in dictionary behavior in vendored bindings); none is a front-matter name. The 1,743-word agent context is below 3,000 words; Config and External node names have no duplicates. Smoke tests answered reader questions 1, 5 and 9 using `knowledge/AGENT-CONTEXT.md#what-the-system-is`, `hld/03-integrations.md#outbound-connections` and `hld/05-key-flows.md#2-poll-remote-host-telemetry`, with symbol-index lookups for the status and remote-request handlers.
+
+<!-- cites README.md@8b2300fe8aef7725e461377eb562e0786c842199 -->
+
+<!-- cites app.py@5affa67a1401b461ab9e91048648ea5414a5bbed -->
+
+<!-- cites collector.py@514f64300dad6e4590f02b7fe62df6de66da6cb1 -->
+
+<!-- cites loggers.py@dbf7ff188e1d5df0aaa9e3220f979dfa63e1a687 -->
+
+<!-- cites manager.py@7347ce3df1490ae0cbd23ab9eee90612272f7fed -->
+
+<!-- cites oauth.config.example.json@22944075a02cdb87a18359ddd7828126c433f87e -->
+
+<!-- cites pyacl.py@c105d7216d4b8b2ecde03ca0a92d75b8379fa3ae -->
+
+<!-- cites repository.py@9971e377e10a3bc25ee3dca59457f1fc16379ab6 -->
 
 <!-- cites static/css/semantic.min.css@66cec4045dec249500ad7452325ee7bd20bac532 -->
 
+<!-- cites static/index.html@9aa2ad762e0f95e4083b9e16da838e5003e0f965 -->
+
+<!-- cites static/js/app.js@8eda678b61802d475d69d150b02c62d2b9b7447f -->
+
 <!-- cites static/js/semantic.min.js@7efd12e18de2f755462cf80d71dd902f9c0a996b -->
+
+<!-- cites static/ui/footer.html@813d9c4d1f9f677b286dca6c8c019564e3083493 -->
+
+<!-- cites static/ui/home.html@9a3f00ce3739e0506a0a1ac3fceabdeeea121a52 -->
+
+<!-- cites supervisor-conf-gen.py@edbf617e3af22b5520a74a12fe1c357c3be68d65 -->

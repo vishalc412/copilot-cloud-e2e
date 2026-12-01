@@ -1,15 +1,15 @@
 # smonitor: system reference
 
-Status: DRAFT. NOT COMPLETE: 4 of 4 components done, 20 of 20 source files have a page, 36 inventoried source files including 16 unreadable, markup/style or deliberately skipped, whole-system pages present, gate not passed yet. Continue with next.py (in a new session when this one ends); do not report the analysis as complete. Not yet verified.
+Status: DRAFT. Whole-system assembly and the quality gate are complete; independent verification remains pending.
 
 | | |
 | --- | --- |
 | Depth | deep for all four components |
 | Version given by the user | Not specified |
 | Snapshot | 73 inventoried files, 7,165 source lines, 2026-12-01 |
-| Coverage | Pending Pass 11 `coverage.py` gate |
+| Coverage | 100.0% files, 100.0% symbols, 100.0% routes, 100.0% citations (`coverage.py`, 2026-12-01; PASS); whole-system gate completed by `next.py` |
 | Produced with | Copilot Coding Agent; session model not recorded |
-| Diagrams | Checked by reading only; no Mermaid renderer used |
+| Diagrams | Static syntax pre-flight passed; not rendered because no Mermaid CLI is installed |
 
 ## In two minutes
 
@@ -30,12 +30,14 @@ flowchart LR
   auth{{"auth_connect<br/>external OAuth package"}}
   gitremote{{"Git remote"}}
   supervisor{{"supervisorctl"}}
+  hostapis{{"Host metrics and accelerator APIs<br/>psutil, NVML and ACL"}}
   operator -->|"Uses browser UI"| frontend
-  frontend -->|"HTTP and Socket.IO"| app
+  frontend -->|"HTTP and Socket.IO<br/>page scheme, server.port"| app
   app -->|"In-process collection"| collector
-  app -->|"HTTP GET /restart"| manager
+  app -->|"HTTP GET /restart<br/>manager.host:manager.port"| manager
   manager -->|"Starts app.py child"| app
-  app -->|"HTTP info and status"| remote
+  app -->|"HTTP GET telemetry and update<br/>host api_port/port/server.port"| remote
+  collector -->|"In-process library and driver calls"| hostapis
   app -->|"OAuth calls"| auth
   app -.->|"git fetch and pull"| gitremote
   manager -->|"restart smonitor"| supervisor
@@ -43,9 +45,9 @@ flowchart LR
 
 | Element | Evidence |
 | --- | --- |
-| Browser and monitor API | `app.py:90-105`, `static/index.html:12-25` |
-| Local collector and remote polling | `app.py:101`, `app.py:336-353`, `app.py:376-411` |
-| Manager restart and external dependencies | `app.py:328-331`, `manager.py:29-50`, `repository.py:4-15` |
+| Browser and monitor API | `app.py:90-105`, `app.py:490`, `static/index.html:12-25` |
+| Local collector and remote polling | `app.py:101`, `app.py:336-353`, `app.py:376-411`, `app.py:433-442`, `config_app.json:19-25`, `collector.py:1-12`, `collector.py:26-47`, `pyacl.py:40-57` |
+| Manager restart and external dependencies | `app.py:328-331`, `manager.py:29-57`, `repository.py:4-15` |
 
 **Key line:** Treat `/api/self_restart` and manager `/restart` as unauthenticated server actions; a browser confirmation does not secure either handler (`app.py:177-181`, `manager.py:29-42`, [risk 1](reference/risks-and-surprises.md)).
 
@@ -117,11 +119,16 @@ One line per analysis document, in reading order.
 - [`reference/configuration.md`](reference/configuration.md)
 - [`reference/risks-and-surprises.md`](reference/risks-and-surprises.md)
 - [`reference/open-questions.md`](reference/open-questions.md)
+- [`knowledge/AGENT-CONTEXT.md`](knowledge/AGENT-CONTEXT.md)
+- [`knowledge/README.md`](knowledge/README.md)
 - [`progress.md`](progress.md)
 - [`ledger/coverage-ledger.md`](ledger/coverage-ledger.md)
+- [`ledger/coverage-report.md`](ledger/coverage-report.md)
+- [`ledger/lessons-candidates.md`](ledger/lessons-candidates.md)
 - [`ledger/not-documented.md`](ledger/not-documented.md)
 - [`ledger/symbol-checklist.md`](ledger/symbol-checklist.md)
 - [`ledger/next.md`](ledger/next.md)
+- [`run-notes.md`](run-notes.md)
 - [`ledger/issues/plan.md`](ledger/issues/plan.md)
 - [`ledger/issues/assemble.md`](ledger/issues/assemble.md)
 - [`ledger/issues/monitor-app.md`](ledger/issues/monitor-app.md)
@@ -159,19 +166,24 @@ One line per analysis document, in reading order.
 | Measure | Count |
 | --- | --- |
 | Components / source files / source lines | 4 / 36 / 7,165 |
-| Classes and functions documented / full cards | 243 symbols inventoried; card coverage pending Pass 11 |
-| Routes documented | 13 inventoried |
+| Classes and functions documented / full cards | 243 symbols accounted for; 70 of 70 functions have full cards |
+| Routes documented | 13 of 13 endpoint cards |
 | Outside systems / data stores / tables / input files | See [integrations](hld/03-integrations.md) and [data dictionary](lld/data-dictionary.md); no first-party database schema found |
-| Flows traced / diagrams | 3 HLD end-to-end flows; repository-wide diagram count pending |
-| Business rules | See component pages; consolidated total pending quality gate |
-| Statements marked inferred / assumed | To be counted during quality gate |
+| Flows traced / diagrams | 3 HLD end-to-end flows; 44 diagrams, including 5 mind maps and 15 sequence diagrams |
+| Business rules | 20 rows across the four component pages |
+| Statements marked inferred / assumed | 50 explicit marks across analysis pages, excluding progress and ledger records |
 | Risks and surprises / open questions | 14 risks and surprises / 0 recorded questions |
+| Knowledge graph / edges / chunks | 400 nodes / 789 edges / 397 chunks |
 
 <!-- cites app.py@5affa67a1401b461ab9e91048648ea5414a5bbed -->
 
 <!-- cites collector.py@514f64300dad6e4590f02b7fe62df6de66da6cb1 -->
 
+<!-- cites config_app.json@b824f45db61b467e0338d253d9f126fd879762ac -->
+
 <!-- cites manager.py@7347ce3df1490ae0cbd23ab9eee90612272f7fed -->
+
+<!-- cites pyacl.py@c105d7216d4b8b2ecde03ca0a92d75b8379fa3ae -->
 
 <!-- cites repository.py@9971e377e10a3bc25ee3dca59457f1fc16379ab6 -->
 

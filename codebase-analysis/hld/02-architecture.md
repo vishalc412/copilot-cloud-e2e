@@ -24,29 +24,45 @@ flowchart LR
   gitremote{{"Git remote<br/>external to repository"}}
   supervisor{{"supervisorctl<br/>local executable"}}
   conf[("supervisor-conf files<br/>generated text")]
+  runtimeconfig[("config.json<br/>runtime configuration")]
+  state[("Process memory<br/>caches and telemetry")]
+  gitdata[("Git working tree<br/>labels and update files")]
+  driverfile[("version.info<br/>host driver version")]
+  hostapis{{"Host metrics and accelerator APIs<br/>psutil, NVML and ACL"}}
   operator -->|"Uses browser"| web
-  web -->|"HTTP and Socket.IO; page-relative address"| app
+  web -->|"HTTP and Socket.IO<br/>page scheme, server.port"| app
   app -->|"In-process function calls"| collector
-  app -->|"HTTP /restart, manager.host and manager.port"| manager
+  app -->|"HTTP GET /restart<br/>manager.host:manager.port"| manager
   manager -->|"Local process spawn, app.py"| app
-  app -->|"HTTP status and info requests"| remote
+  app -->|"HTTP GET telemetry and update<br/>host api_port/port/server.port"| remote
   app -->|"In-process OAuth calls"| oauth
   app -.->|"git fetch and pull"| gitremote
   manager -->|"Local process, restart smonitor"| supervisor
   generator -->|"Writes two program files"| conf
+  app -->|"Reads at start-up"| runtimeconfig
+  manager -->|"Reads at import"| runtimeconfig
+  app -->|"Stores client, host and retry state"| state
+  collector -->|"Stores inventory and process records"| state
+  app -->|"Fetches labels and pulls updates"| gitdata
+  collector -->|"Reads optional version.info"| driverfile
+  collector -->|"In-process library and driver calls"| hostapis
 ```
 
 | Element | Evidence |
 | --- | --- |
 | Browser UI served and loaded | `app.py:90-93`, `static/index.html:12-25` |
-| UI to monitor API and Socket.IO | `static/js/app.js:390-403`, `static/js/app.js:690-693`, `app.py:184-185` |
+| UI to monitor API and Socket.IO | `static/js/app.js:390-403`, `static/js/app.js:690-693`, `app.py:184-185`, `app.py:490` |
 | Monitor app to collector | `app.py:101`, `app.py:111`, `app.py:123`, `app.py:135` |
-| Monitor app to manager | `app.py:328-331` |
+| Monitor app to manager | `app.py:328-331`, `manager.py:53-57` |
 | Manager to child and Supervisor | `manager.py:29-50` |
-| Monitor app to remote nodes | `app.py:376-411`, `app.py:433-442` |
+| Monitor app to remote nodes | `app.py:376-411`, `app.py:433-442`, `config_app.json:19-25` |
 | OAuth package calls | `app.py:67-71`, `app.py:102`, `app.py:184-189` |
 | Git operations | `repository.py:4-15` |
 | Generated configuration files | `supervisor-conf-gen.py:35-42` |
+| Monitor and manager runtime configuration | `app.py:21-29`, `manager.py:8-10` |
+| Monitor caches and collector inventory/process state | `app.py:44-49`, `app.py:334-430`, `collector.py:18-23`, `collector.py:348-364` |
+| Git working tree and refs | `repository.py:4-15` |
+| Host metrics, accelerator APIs and driver version file | `collector.py:1-12`, `collector.py:26-47`, `pyacl.py:6`, `pyacl.py:40-57`, `pyacl.py:76-84` |
 
 Shapes: rounded = person, rectangle = this system's units, cylinder = files, hexagon = outside dependencies. The inferred Git remote is dashed.
 
@@ -56,11 +72,11 @@ The repository defines source files and runtime configuration, not a prescribed 
 
 | Component | Packaged as | Built by | Started by | Port | Replicas, limits | Mounts and volumes | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `web-frontend` | Static files served by `monitor-app` | No build step is defined in the repository | Browser loads `/` | Same listener as monitor app | Not specified | Static files in the application tree | `app.py:90-93`, `static/index.html:12-25` |
-| `monitor-app` | Python source checkout | No build manifest; dependencies are listed without pins | Direct execution runs Socket.IO; manager can spawn `app.py` | `server.port` | Not specified | Reads `config.json` from current working directory | `app.py:21-29`, `app.py:486-492`, `manager.py:45-50`, `requirements.txt:1-9` |
-| `node-collector` | Python library imported by monitor app | Same source checkout | `app.py` calls `collector.init()` | None; in-process | One per monitor process in the shown flow | Reads host metrics and accelerator APIs | `app.py:486`, `collector.py:26-47` |
-| `manager` | Python source checkout | No build manifest; dependencies are listed without pins | Direct execution runs Flask; may spawn monitor in self mode | `manager.host`, `manager.port` | Not specified | Reads `config.json`; no configured volume | `manager.py:8-10`, `manager.py:45-57`, `requirements.txt:1-9` |
-| `supervisor-conf-gen.py` | Python script | No build manifest | Direct execution writes the two config files | None | Not specified | Writes `supervisor-conf/` under current working directory | `supervisor-conf-gen.py:35-42` |
+| `web-frontend` | Static files served by `monitor-app` | No in-repository build step is specified (inferred: build/deployment file search in `progress.md` found zero matches) | Browser loads `/` | Same listener as monitor app | Not specified | Static files in the application tree | `app.py:90-93`, `static/index.html:12-25` |
+| `monitor-app` | Python source checkout | No in-repository build manifest is specified (inferred: build/deployment file search in `progress.md` found zero matches); dependencies are listed without pins | Direct execution runs Socket.IO; manager can spawn `app.py` | `server.port` | Not specified | Reads `config.json` from current working directory | `app.py:21-29`, `app.py:486-492`, `manager.py:45-50`, `requirements.txt:1-9` |
+| `node-collector` | Python library imported by monitor app | Same source checkout | `app.py` calls `collector.init()` | No separate listener (inferred: imported and called within monitor process) | One per monitor process in the shown flow | Reads host metrics and accelerator APIs | `app.py:486`, `collector.py:26-47` |
+| `manager` | Python source checkout | No in-repository build manifest is specified (inferred: build/deployment file search in `progress.md` found zero matches); dependencies are listed without pins | Direct execution runs Flask; may spawn monitor in self mode | `manager.host`, `manager.port` | Not specified | Reads `config.json`; no configured volume is shown (inferred: deployment search in `progress.md` found zero volume manifests) | `manager.py:8-10`, `manager.py:45-57`, `requirements.txt:1-9` |
+| `supervisor-conf-gen.py` | Python script | No in-repository build manifest is specified (inferred: build/deployment file search in `progress.md` found zero matches) | Direct execution writes the two config files | Not applicable; script has no listener | Not specified | Writes `supervisor-conf/` under current working directory | `supervisor-conf-gen.py:35-42` |
 
 Direct listener addresses and ports are configuration values; sample manager values are `localhost:6999`, while deployment-specific monitor values are not fixed in source (`app.py:490`, `manager.py:56-57`, `config_app.json:7-11`, `config_node.json:7-11`). The code also supports a Supervisor-managed restart mode (`manager.py:34-37`).
 

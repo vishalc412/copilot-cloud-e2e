@@ -45,7 +45,7 @@ Runtime configuration is loaded from `config.json` in the process working direct
 | `oauth.client.admin_group_path` | Example administrator-group route pattern. | Example path contains `<int:gid>`; runtime consumption not established here. | External `auth_connect` behavior unknown. | `oauth.config.example.json` | No |
 | `ProgramFiles` | Windows environment variable used by vendored NVML bindings to locate `nvml.dll`. | `C:/Program Files` when unset. | Vendored `pynvml.py` | Process environment; not configured by this repository. | No |
 
-`server.secret`, `security.secret`, and `oauth.client.secret` are sensitive fields; supply values through a protected runtime configuration, never copy example values into analysis or logs. The inspected first-party Python and browser code does not read environment variables; `ProgramFiles` is read by vendored `pynvml.py` (`pynvml.py:651`).
+`server.secret`, `security.secret`, and `oauth.client.secret` are sensitive fields; this reference omits their values. The inspected first-party Python and browser code does not read environment variables; `ProgramFiles` is read by vendored `pynvml.py` (`pynvml.py:651`).
 
 The complete example-file structures are in [`config_app.json`](../lld/data-dictionary.md#configuration-files), [`config_node.json`](../lld/data-dictionary.md#configuration-files) and [`oauth.config.example.json`](../lld/data-dictionary.md#configuration-files); those files are documented without reproducing secret values. Runtime reads and fallback selection are described in the [data dictionary](../lld/data-dictionary.md#configuration-files) (`app.py:21-39`, `app.py:51-75`, `app.py:372-375`, `app.py:433-438`, `manager.py:8-10`).
 

@@ -88,7 +88,7 @@ flowchart TB
 
 | Store or file | Reads | Writes | Evidence |
 | --- | --- | --- | --- |
-| `config.json` | Server, security, manager and monitor configuration | None in these modules | `app.py:21-24`, `app.py:51-53`, `app.py:328-331` |
+| `config.json` | Server, security, manager and monitor configuration | No writes are shown in these modules (inferred: inspected app.py, repository.py and loggers.py) | `app.py:21-24`, `app.py:51-53`, `app.py:328-331` |
 | `clients`, `host_info`, retry maps | Socket clients, cached host info and retry state | In-memory updates and removals | `app.py:44-49`, `app.py:207`, `app.py:228-229`, `app.py:391-411` |
 | Repository working tree and refs | Describe labels | Fetch and pull subprocesses | `repository.py:4-15` |
 

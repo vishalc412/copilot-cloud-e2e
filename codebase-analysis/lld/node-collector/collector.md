@@ -4,7 +4,7 @@ kind: module
 component: node-collector
 source: collector.py
 summary: Collect static host information and basic or detailed host and accelerator status.
-uses: [symbol:repository.get_head, symbol:pyacl.acl_init, symbol:pyacl.acl_shutdown]
+uses: [symbol:get_head, symbol:acl_init, symbol:acl_shutdown]
 ---
 
 # collector
@@ -256,7 +256,7 @@ Source: `collector.py:135-217` <!-- code: 5dc2e82bb127 -->
 **Steps**
 1. Read memory and swap, enumerate disks, skip CD-ROM and loop devices, group mount points by device and retain name and filesystem type (`collector.py:136-157`).
 2. Create private disk state. For each device read usage at its first mount point; classify Linux `/` as system and `/boot/efi` as boot, Windows `C:\` as system, and remaining devices as others. Sum other-device totals (`collector.py:158-192`).
-3. Represent others as a total only when the sum is positive. Save CPU counts and brand, memory/swap totals, classified disk totals, sorted devices and boot time in public inventory (`collector.py:193-217`).
+3. Represent others as a total only when the sum is positive (inferred from the positive-total branch). Save CPU counts and brand, memory/swap totals, classified disk totals, sorted devices and boot time in public inventory (`collector.py:193-217`).
 
 **Pseudo-code**
 ```text

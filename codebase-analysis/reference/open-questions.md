@@ -2,8 +2,8 @@
 
 ## Repository owners
 
-No `Q-001` or later questions were recorded in `ledger/questions.md` or in the component handoffs. The component review explicitly identified no person-only question for `node-collector`; the other handoffs contain findings and risks that can be documented from source, not questions requiring an owner response (`lld/manager/README.md:114-120`, `lld/monitor-app/README.md:140-147`, `lld/node-collector/README.md:165-170`, `lld/web-frontend/README.md:211-215`).
+The `node-collector` handoff's question assessment is “none identified” (inferred: its whole-system section records risks, data exposure and glossary entries, but no question for a maintainer to answer). The other component handoff sections list integration, risk, surprise or glossary findings for assembly ([manager](../lld/manager/README.md#for-the-whole-system-pages), [monitor-app](../lld/monitor-app/README.md#for-the-whole-system-pages), [web-frontend](../lld/web-frontend/README.md#for-the-whole-system-pages)).
 
 ## External maintainers
 
-No questions recorded.
+No external-maintainer question was identified.

@@ -1,0 +1,3871 @@
+{
+ "symbols": {
+  "symbol:app.py#_dummy_requires_login": {
+   "name": "_dummy_requires_login",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    59,
+    64
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#_dummy_requires_login"
+   ],
+   "chunks": [
+    "lld/monitor-app/app.md#_dummy_requires_login",
+    "lld/monitor-app/app.md#index"
+   ]
+  },
+  "symbol:app.py#_encrypt": {
+   "name": "_encrypt",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    78,
+    81
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#_encrypt"
+   ],
+   "chunks": [
+    "lld/monitor-app/app.md#_encrypt",
+    "lld/monitor-app/app.md#get_full_status",
+    "lld/monitor-app/app.md#get_static_info",
+    "lld/monitor-app/app.md#get_status",
+    "lld/monitor-app/app.md#index"
+   ]
+  },
+  "symbol:app.py#_decrypt": {
+   "name": "_decrypt",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    84,
+    87
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#_decrypt"
+   ],
+   "chunks": [
+    "lld/monitor-app/app.md#_decrypt",
+    "lld/monitor-app/app.md#_get_remote_data",
+    "lld/monitor-app/app.md#index"
+   ]
+  },
+  "symbol:app.py#index": {
+   "name": "index",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    90,
+    93
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#index-1"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#index-1",
+    "lld/web-frontend/README.md#structure"
+   ]
+  },
+  "symbol:app.py#get_config": {
+   "name": "get_config",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    96,
+    105
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#get_config"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apiconfig",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/monitor-app/app.md#get_config",
+    "lld/monitor-app/app.md#index"
+   ]
+  },
+  "symbol:app.py#get_static_info": {
+   "name": "get_static_info",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    108,
+    117
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#get_static_info"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apiconfig",
+    "lld/api/monitor-app/routes.md#get-apiinfo",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#_check_update",
+    "lld/monitor-app/app.md#_encrypt",
+    "lld/monitor-app/app.md#get_config",
+    "lld/monitor-app/app.md#get_static_info",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#socket_connect",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/collector.md#get_static_info"
+   ]
+  },
+  "symbol:app.py#get_status": {
+   "name": "get_status",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    120,
+    129
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#get_status"
+   ],
+   "chunks": [
+    "knowledge/AGENT-CONTEXT.md#domain-vocabulary",
+    "lld/api/monitor-app/routes.md#get-apistatus",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#_encrypt",
+    "lld/monitor-app/app.md#_status_worker",
+    "lld/monitor-app/app.md#get_status",
+    "lld/monitor-app/app.md#index",
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/collector.md#_get_status_acl",
+    "lld/node-collector/collector.md#_get_status_nvml",
+    "lld/node-collector/collector.md#_get_status_psutil",
+    "lld/node-collector/collector.md#get_status"
+   ]
+  },
+  "symbol:app.py#get_full_status": {
+   "name": "get_full_status",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    132,
+    141
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#get_full_status"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apifull_status",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#_encrypt",
+    "lld/monitor-app/app.md#_status_worker",
+    "lld/monitor-app/app.md#get_full_status",
+    "lld/monitor-app/app.md#index",
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/collector.md#_get_full_status_acl",
+    "lld/node-collector/collector.md#_get_full_status_nvml",
+    "lld/node-collector/collector.md#_get_full_status_psutil",
+    "lld/node-collector/collector.md#get_full_status"
+   ]
+  },
+  "symbol:app.py#check_update": {
+   "name": "check_update",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    144,
+    154
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#check_update"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apicheck_update",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/monitor-app/app.md#_check_update",
+    "lld/monitor-app/app.md#check_update",
+    "lld/monitor-app/app.md#index"
+   ]
+  },
+  "symbol:app.py#self_update": {
+   "name": "self_update",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    157,
+    174
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#self_update"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apiself_update",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/app.md#_check_update",
+    "lld/monitor-app/app.md#_restart",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#self_update",
+    "lld/monitor-app/repository.md#pull"
+   ]
+  },
+  "symbol:app.py#self_restart": {
+   "name": "self_restart",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    177,
+    181
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#self_restart"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apiself_restart",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/monitor-app/app.md#_restart",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#self_restart"
+   ]
+  },
+  "symbol:app.py#socket_connect": {
+   "name": "socket_connect",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    184,
+    221
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#socket_connect"
+   ],
+   "chunks": [
+    "lld/monitor-app/README.md#modules",
+    "lld/monitor-app/app.md#_status_worker",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#socket_connect",
+    "progress.md#reader-test-part2"
+   ]
+  },
+  "symbol:app.py#socket_disconnect": {
+   "name": "socket_disconnect",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    224,
+    232
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#socket_disconnect"
+   ],
+   "chunks": [
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#socket_disconnect",
+    "progress.md#reader-test-part2"
+   ]
+  },
+  "symbol:app.py#socket_enable_full_status": {
+   "name": "socket_enable_full_status",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    235,
+    244
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#socket_enable_full_status"
+   ],
+   "chunks": [
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#socket_enable_full_status"
+   ]
+  },
+  "symbol:app.py#socket_disable_full_status": {
+   "name": "socket_disable_full_status",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    247,
+    258
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#socket_disable_full_status"
+   ],
+   "chunks": [
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#socket_disable_full_status"
+   ]
+  },
+  "symbol:app.py#socket_update": {
+   "name": "socket_update",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    261,
+    308
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#socket_update"
+   ],
+   "chunks": [
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/app.md#_get_remote_data",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#self_update",
+    "lld/monitor-app/app.md#socket_update"
+   ]
+  },
+  "symbol:app.py#gen_sec_secret": {
+   "name": "gen_sec_secret",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    311,
+    317
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#gen_sec_secret"
+   ],
+   "chunks": [
+    "lld/monitor-app/README.md#public-interface",
+    "lld/monitor-app/app.md#gen_sec_secret",
+    "lld/monitor-app/app.md#index"
+   ]
+  },
+  "symbol:app.py#_check_update": {
+   "name": "_check_update",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    320,
+    325
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#_check_update"
+   ],
+   "chunks": [
+    "lld/monitor-app/app.md#_check_update",
+    "lld/monitor-app/app.md#check_update",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#self_update",
+    "lld/monitor-app/repository.md#fetch"
+   ]
+  },
+  "symbol:app.py#_restart": {
+   "name": "_restart",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    328,
+    331
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#_restart"
+   ],
+   "chunks": [
+    "lld/api/manager/routes.md#get-restart",
+    "lld/api/monitor-app/routes.md#get-apiself_update",
+    "lld/manager/README.md#business-rules",
+    "lld/manager/README.md#modules",
+    "lld/manager/README.md#public-interface",
+    "lld/manager/manager.md#_restart",
+    "lld/manager/manager.md#index",
+    "lld/manager/manager.md#module-level-code",
+    "lld/manager/manager.md#restart",
+    "lld/monitor-app/app.md#_restart",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#self_restart",
+    "lld/monitor-app/app.md#self_update"
+   ]
+  },
+  "symbol:app.py#_status_worker": {
+   "name": "_status_worker",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    334,
+    362
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#_status_worker"
+   ],
+   "chunks": [
+    "lld/monitor-app/README.md#modules",
+    "lld/monitor-app/app.md#_collect_remote_status",
+    "lld/monitor-app/app.md#_status_worker",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#socket_connect"
+   ]
+  },
+  "symbol:app.py#_collect_remote_status": {
+   "name": "_collect_remote_status",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    365,
+    430
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#_collect_remote_status"
+   ],
+   "chunks": [
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/app.md#_collect_remote_status",
+    "lld/monitor-app/app.md#_get_remote_data",
+    "lld/monitor-app/app.md#_status_worker",
+    "lld/monitor-app/app.md#index"
+   ]
+  },
+  "symbol:app.py#_get_remote_data": {
+   "name": "_get_remote_data",
+   "kind": "function",
+   "file": "app.py",
+   "lines": [
+    433,
+    483
+   ],
+   "pages": [
+    "lld/monitor-app/app.md"
+   ],
+   "card": [
+    "lld/monitor-app/app.md#_get_remote_data"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apiinfo",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/data-dictionary.md#status-and-enum-values",
+    "lld/monitor-app/README.md#modules",
+    "lld/monitor-app/app.md#_collect_remote_status",
+    "lld/monitor-app/app.md#_decrypt",
+    "lld/monitor-app/app.md#_get_remote_data",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#socket_update"
+   ]
+  },
+  "symbol:collector.py#init": {
+   "name": "init",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    26,
+    47
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#init"
+   ],
+   "chunks": [
+    "hld/02-architecture.md#deployment-and-process-start",
+    "knowledge/AGENT-CONTEXT.md#components",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#module-level-code",
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/README.md#node-collector",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/__init__.md#declaration-groups",
+    "lld/node-collector/collector.md#_update_acl_static_info",
+    "lld/node-collector/collector.md#_update_nvml_static_info",
+    "lld/node-collector/collector.md#_update_package_info",
+    "lld/node-collector/collector.md#_update_platform_info",
+    "lld/node-collector/collector.md#_update_psutil_static_info",
+    "lld/node-collector/collector.md#init",
+    "lld/node-collector/pyacl.md#acl_init",
+    "lld/web-frontend/README.md#business-rules",
+    "lld/web-frontend/README.md#modules",
+    "lld/web-frontend/README.md#public-interface",
+    "lld/web-frontend/activity-detector.md#activitydetectoroptions"
+   ]
+  },
+  "symbol:collector.py#clean_up": {
+   "name": "clean_up",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    50,
+    73
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#clean_up"
+   ],
+   "chunks": [
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#module-level-code",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/README.md#surprises",
+    "lld/node-collector/collector.md#clean_up",
+    "lld/node-collector/pyacl.md#acl_shutdown"
+   ]
+  },
+  "symbol:collector.py#get_static_info": {
+   "name": "get_static_info",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    76,
+    77
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#get_static_info"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apiconfig",
+    "lld/api/monitor-app/routes.md#get-apiinfo",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#_check_update",
+    "lld/monitor-app/app.md#_encrypt",
+    "lld/monitor-app/app.md#get_config",
+    "lld/monitor-app/app.md#get_static_info",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#socket_connect",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/collector.md#get_static_info"
+   ]
+  },
+  "symbol:collector.py#get_status": {
+   "name": "get_status",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    80,
+    86
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#get_status"
+   ],
+   "chunks": [
+    "knowledge/AGENT-CONTEXT.md#domain-vocabulary",
+    "lld/api/monitor-app/routes.md#get-apistatus",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#_encrypt",
+    "lld/monitor-app/app.md#_status_worker",
+    "lld/monitor-app/app.md#get_status",
+    "lld/monitor-app/app.md#index",
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/collector.md#_get_status_acl",
+    "lld/node-collector/collector.md#_get_status_nvml",
+    "lld/node-collector/collector.md#_get_status_psutil",
+    "lld/node-collector/collector.md#get_status"
+   ]
+  },
+  "symbol:collector.py#get_full_status": {
+   "name": "get_full_status",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    89,
+    99
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#get_full_status"
+   ],
+   "chunks": [
+    "lld/api/monitor-app/routes.md#get-apifull_status",
+    "lld/api/monitor-app/routes.md#http-endpoints",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/monitor-app/README.md#business-rules",
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#_encrypt",
+    "lld/monitor-app/app.md#_status_worker",
+    "lld/monitor-app/app.md#get_full_status",
+    "lld/monitor-app/app.md#index",
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/collector.md#_get_full_status_acl",
+    "lld/node-collector/collector.md#_get_full_status_nvml",
+    "lld/node-collector/collector.md#_get_full_status_psutil",
+    "lld/node-collector/collector.md#get_full_status"
+   ]
+  },
+  "symbol:collector.py#_update_package_info": {
+   "name": "_update_package_info",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    102,
+    108
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_update_package_info"
+   ],
+   "chunks": [
+    "lld/monitor-app/repository.md#get_head",
+    "lld/monitor-app/repository.md#summary",
+    "lld/node-collector/collector.md#_update_package_info",
+    "lld/node-collector/collector.md#init"
+   ]
+  },
+  "symbol:collector.py#_update_platform_info": {
+   "name": "_update_platform_info",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    111,
+    132
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_update_platform_info"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_update_platform_info",
+    "lld/node-collector/collector.md#init"
+   ]
+  },
+  "symbol:collector.py#_update_psutil_static_info": {
+   "name": "_update_psutil_static_info",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    135,
+    217
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_update_psutil_static_info"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/collector.md#_update_psutil_static_info",
+    "lld/node-collector/collector.md#init"
+   ]
+  },
+  "symbol:collector.py#_update_nvml_static_info": {
+   "name": "_update_nvml_static_info",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    220,
+    249
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_update_nvml_static_info"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_update_nvml_static_info",
+    "lld/node-collector/collector.md#init"
+   ]
+  },
+  "symbol:collector.py#_update_acl_static_info": {
+   "name": "_update_acl_static_info",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    252,
+    276
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_update_acl_static_info"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_update_acl_static_info",
+    "lld/node-collector/collector.md#init",
+    "lld/node-collector/pyacl.md#get_acl_version",
+    "lld/node-collector/pyacl.md#get_device_count",
+    "lld/node-collector/pyacl.md#get_device_memory_info",
+    "lld/node-collector/pyacl.md#get_device_name",
+    "lld/node-collector/pyacl.md#get_driver_version"
+   ]
+  },
+  "symbol:collector.py#_get_status_psutil": {
+   "name": "_get_status_psutil",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    279,
+    315
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_get_status_psutil"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/collector.md#_get_status_psutil",
+    "lld/node-collector/collector.md#get_status"
+   ]
+  },
+  "symbol:collector.py#_get_full_status_psutil": {
+   "name": "_get_full_status_psutil",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    318,
+    421
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_get_full_status_psutil"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/collector.md#_get_full_status_psutil",
+    "lld/node-collector/collector.md#get_full_status"
+   ]
+  },
+  "symbol:collector.py#_get_status_nvml": {
+   "name": "_get_status_nvml",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    424,
+    440
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_get_status_nvml"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_status_nvml",
+    "lld/node-collector/collector.md#get_status"
+   ]
+  },
+  "symbol:collector.py#_get_full_status_nvml": {
+   "name": "_get_full_status_nvml",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    443,
+    499
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_get_full_status_nvml"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_full_status_nvml",
+    "lld/node-collector/collector.md#get_full_status"
+   ]
+  },
+  "symbol:collector.py#_get_status_acl": {
+   "name": "_get_status_acl",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    502,
+    517
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_get_status_acl"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_status_acl",
+    "lld/node-collector/collector.md#get_status",
+    "lld/node-collector/pyacl.md#get_device_memory_info",
+    "lld/node-collector/pyacl.md#get_device_utilization_rates"
+   ]
+  },
+  "symbol:collector.py#_get_full_status_acl": {
+   "name": "_get_full_status_acl",
+   "kind": "function",
+   "file": "collector.py",
+   "lines": [
+    520,
+    549
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/collector.md"
+   ],
+   "card": [
+    "lld/node-collector/collector.md#_get_full_status_acl"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_full_status_acl",
+    "lld/node-collector/collector.md#get_full_status",
+    "lld/node-collector/pyacl.md#get_device_memory_info",
+    "lld/node-collector/pyacl.md#get_device_utilization_rates"
+   ]
+  },
+  "symbol:loggers.py#get_logger": {
+   "name": "get_logger",
+   "kind": "function",
+   "file": "loggers.py",
+   "lines": [
+    9,
+    10
+   ],
+   "pages": [
+    "lld/monitor-app/loggers.md"
+   ],
+   "card": [
+    "lld/monitor-app/loggers.md#get_logger"
+   ],
+   "chunks": [
+    "hld/03-integrations.md#dependency-matrix",
+    "lld/monitor-app/README.md#modules",
+    "lld/monitor-app/loggers.md#get_logger",
+    "lld/monitor-app/loggers.md#index",
+    "lld/monitor-app/loggers.md#summary",
+    "lld/node-collector/README.md#outbound-calls"
+   ]
+  },
+  "symbol:manager.py#get_index": {
+   "name": "get_index",
+   "kind": "function",
+   "file": "manager.py",
+   "lines": [
+    15,
+    26
+   ],
+   "pages": [
+    "lld/api/manager/routes.md",
+    "lld/manager/README.md",
+    "lld/manager/manager.md"
+   ],
+   "card": [
+    "lld/manager/manager.md#get_index"
+   ],
+   "chunks": [
+    "lld/api/manager/routes.md#get-",
+    "lld/api/manager/routes.md#manager-endpoints",
+    "lld/manager/README.md#business-rules",
+    "lld/manager/README.md#modules",
+    "lld/manager/manager.md#get_index",
+    "lld/manager/manager.md#index"
+   ]
+  },
+  "symbol:manager.py#restart": {
+   "name": "restart",
+   "kind": "function",
+   "file": "manager.py",
+   "lines": [
+    29,
+    42
+   ],
+   "pages": [
+    "lld/api/manager/routes.md",
+    "lld/manager/README.md",
+    "lld/manager/manager.md"
+   ],
+   "card": [
+    "lld/manager/manager.md#restart"
+   ],
+   "chunks": [
+    "lld/api/manager/routes.md#get-restart",
+    "lld/api/manager/routes.md#manager-endpoints",
+    "lld/manager/README.md#business-rules",
+    "lld/manager/README.md#modules",
+    "lld/manager/manager.md#_restart",
+    "lld/manager/manager.md#index",
+    "lld/manager/manager.md#restart",
+    "progress.md#reader-test-part2"
+   ]
+  },
+  "symbol:manager.py#_restart": {
+   "name": "_restart",
+   "kind": "function",
+   "file": "manager.py",
+   "lines": [
+    45,
+    50
+   ],
+   "pages": [
+    "lld/api/manager/routes.md",
+    "lld/manager/README.md",
+    "lld/manager/manager.md"
+   ],
+   "card": [
+    "lld/manager/manager.md#_restart"
+   ],
+   "chunks": [
+    "lld/api/manager/routes.md#get-restart",
+    "lld/api/monitor-app/routes.md#get-apiself_update",
+    "lld/manager/README.md#business-rules",
+    "lld/manager/README.md#modules",
+    "lld/manager/README.md#public-interface",
+    "lld/manager/manager.md#_restart",
+    "lld/manager/manager.md#index",
+    "lld/manager/manager.md#module-level-code",
+    "lld/manager/manager.md#restart",
+    "lld/monitor-app/app.md#_restart",
+    "lld/monitor-app/app.md#index",
+    "lld/monitor-app/app.md#self_restart",
+    "lld/monitor-app/app.md#self_update"
+   ]
+  },
+  "symbol:pyacl.py#ACLError": {
+   "name": "ACLError",
+   "kind": "class",
+   "file": "pyacl.py",
+   "lines": [
+    13,
+    14
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#aclerror"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#errors-and-resilience",
+    "lld/node-collector/README.md#main-types",
+    "lld/node-collector/README.md#outbound-calls",
+    "lld/node-collector/collector.md#init",
+    "lld/node-collector/pyacl.md#_reset_device",
+    "lld/node-collector/pyacl.md#_set_device",
+    "lld/node-collector/pyacl.md#acl_init",
+    "lld/node-collector/pyacl.md#acl_shutdown",
+    "lld/node-collector/pyacl.md#aclerror",
+    "lld/node-collector/pyacl.md#ensure_loaded",
+    "lld/node-collector/pyacl.md#get_acl_version",
+    "lld/node-collector/pyacl.md#get_device_count",
+    "lld/node-collector/pyacl.md#get_device_memory_info",
+    "lld/node-collector/pyacl.md#get_device_name",
+    "lld/node-collector/pyacl.md#get_device_utilization_rates",
+    "lld/node-collector/pyacl.md#pyacl"
+   ]
+  },
+  "symbol:pyacl.py#ACLDeviceUtilizationRate": {
+   "name": "ACLDeviceUtilizationRate",
+   "kind": "class",
+   "file": "pyacl.py",
+   "lines": [
+    17,
+    21
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#acldeviceutilizationrate"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#main-types",
+    "lld/node-collector/pyacl.md#acldeviceutilizationrate",
+    "lld/node-collector/pyacl.md#get_device_utilization_rates"
+   ]
+  },
+  "symbol:pyacl.py#ACLDeviceUtilizationRate.__init__": {
+   "name": "ACLDeviceUtilizationRate.__init__",
+   "kind": "method",
+   "file": "pyacl.py",
+   "lines": [
+    18,
+    21
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pyacl.py#ACLDeviceMemoryInfo": {
+   "name": "ACLDeviceMemoryInfo",
+   "kind": "class",
+   "file": "pyacl.py",
+   "lines": [
+    24,
+    27
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#acldevicememoryinfo"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#main-types",
+    "lld/node-collector/pyacl.md#acldevicememoryinfo",
+    "lld/node-collector/pyacl.md#get_device_memory_info"
+   ]
+  },
+  "symbol:pyacl.py#ACLDeviceMemoryInfo.__init__": {
+   "name": "ACLDeviceMemoryInfo.__init__",
+   "kind": "method",
+   "file": "pyacl.py",
+   "lines": [
+    25,
+    27
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pyacl.py#ensure_loaded": {
+   "name": "ensure_loaded",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    30,
+    37
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#ensure_loaded"
+   ],
+   "chunks": [
+    "knowledge/AGENT-CONTEXT.md#rules-the-code-enforces",
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/pyacl.md#ensure_loaded"
+   ]
+  },
+  "symbol:pyacl.py#acl_init": {
+   "name": "acl_init",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    40,
+    57
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#acl_init"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/collector.md#init",
+    "lld/node-collector/pyacl.md#acl_init"
+   ]
+  },
+  "symbol:pyacl.py#acl_shutdown": {
+   "name": "acl_shutdown",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    60,
+    73
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#acl_shutdown"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#clean_up",
+    "lld/node-collector/pyacl.md#_reset_device",
+    "lld/node-collector/pyacl.md#acl_shutdown"
+   ]
+  },
+  "symbol:pyacl.py#get_driver_version": {
+   "name": "get_driver_version",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    76,
+    84
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#get_driver_version"
+   ],
+   "chunks": [
+    "lld/data-dictionary.md#files-read-and-written",
+    "lld/node-collector/README.md#data",
+    "lld/node-collector/collector.md#_update_acl_static_info",
+    "lld/node-collector/pyacl.md#get_driver_version"
+   ]
+  },
+  "symbol:pyacl.py#get_acl_version": {
+   "name": "get_acl_version",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    87,
+    95
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#get_acl_version"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_update_acl_static_info",
+    "lld/node-collector/pyacl.md#ensure_loaded",
+    "lld/node-collector/pyacl.md#get_acl_version"
+   ]
+  },
+  "symbol:pyacl.py#get_device_count": {
+   "name": "get_device_count",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    98,
+    108
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#get_device_count"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#business-rules",
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/collector.md#_update_acl_static_info",
+    "lld/node-collector/pyacl.md#ensure_loaded",
+    "lld/node-collector/pyacl.md#get_device_count",
+    "progress.md#quality-gate"
+   ]
+  },
+  "symbol:pyacl.py#_set_device": {
+   "name": "_set_device",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    110,
+    117
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#_set_device"
+   ],
+   "chunks": [
+    "lld/node-collector/pyacl.md#_set_device",
+    "lld/node-collector/pyacl.md#get_device_memory_info"
+   ]
+  },
+  "symbol:pyacl.py#_reset_device": {
+   "name": "_reset_device",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    119,
+    128
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#_reset_device"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#surprises",
+    "lld/node-collector/pyacl.md#_reset_device",
+    "lld/node-collector/pyacl.md#acl_shutdown",
+    "lld/node-collector/pyacl.md#surprises"
+   ]
+  },
+  "symbol:pyacl.py#get_device_name": {
+   "name": "get_device_name",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    131,
+    137
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#get_device_name"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_update_acl_static_info",
+    "lld/node-collector/pyacl.md#ensure_loaded",
+    "lld/node-collector/pyacl.md#get_device_name"
+   ]
+  },
+  "symbol:pyacl.py#get_device_memory_info": {
+   "name": "get_device_memory_info",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    140,
+    151
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#get_device_memory_info"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/collector.md#_get_full_status_acl",
+    "lld/node-collector/collector.md#_get_status_acl",
+    "lld/node-collector/collector.md#_update_acl_static_info",
+    "lld/node-collector/pyacl.md#_set_device",
+    "lld/node-collector/pyacl.md#acldevicememoryinfo",
+    "lld/node-collector/pyacl.md#ensure_loaded",
+    "lld/node-collector/pyacl.md#get_device_memory_info"
+   ]
+  },
+  "symbol:pyacl.py#get_device_utilization_rates": {
+   "name": "get_device_utilization_rates",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    154,
+    167
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#get_device_utilization_rates"
+   ],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_full_status_acl",
+    "lld/node-collector/collector.md#_get_status_acl",
+    "lld/node-collector/pyacl.md#acldeviceutilizationrate",
+    "lld/node-collector/pyacl.md#ensure_loaded",
+    "lld/node-collector/pyacl.md#get_device_utilization_rates"
+   ]
+  },
+  "symbol:pyacl.py#get_running_processes": {
+   "name": "get_running_processes",
+   "kind": "function",
+   "file": "pyacl.py",
+   "lines": [
+    170,
+    172
+   ],
+   "pages": [
+    "lld/node-collector/README.md",
+    "lld/node-collector/pyacl.md"
+   ],
+   "card": [
+    "lld/node-collector/pyacl.md#get_running_processes"
+   ],
+   "chunks": [
+    "lld/node-collector/pyacl.md#ensure_loaded",
+    "lld/node-collector/pyacl.md#get_running_processes"
+   ]
+  },
+  "symbol:pynvml.py#NVMLError_Uninitialized": {
+   "name": "NVMLError_Uninitialized",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    238,
+    239
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#NVMLError_NotSupported": {
+   "name": "NVMLError_NotSupported",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    243,
+    244
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_full_status_nvml"
+   ]
+  },
+  "symbol:pynvml.py#NVMLError": {
+   "name": "NVMLError",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    247,
+    289
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "lld/node-collector/README.md#outbound-calls",
+    "lld/node-collector/collector.md#init"
+   ]
+  },
+  "symbol:pynvml.py#NVMLError.__new__": {
+   "name": "NVMLError.__new__",
+   "kind": "method",
+   "file": "pynvml.py",
+   "lines": [
+    271,
+    280
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "progress.md#quality-gate",
+    "run-notes.md#whole-system-quality-gate"
+   ]
+  },
+  "symbol:pynvml.py#NVMLError.__str__": {
+   "name": "NVMLError.__str__",
+   "kind": "method",
+   "file": "pynvml.py",
+   "lines": [
+    281,
+    287
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#NVMLError.__eq__": {
+   "name": "NVMLError.__eq__",
+   "kind": "method",
+   "file": "pynvml.py",
+   "lines": [
+    288,
+    289
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#_extractNVMLErrorsAsClasses": {
+   "name": "_extractNVMLErrorsAsClasses",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    291,
+    315
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#_nvmlCheckReturn": {
+   "name": "_nvmlCheckReturn",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    318,
+    321
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#_nvmlGetFunctionPointer": {
+   "name": "_nvmlGetFunctionPointer",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    325,
+    343
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlFriendlyObject": {
+   "name": "nvmlFriendlyObject",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    349,
+    354
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlFriendlyObject.__init__": {
+   "name": "nvmlFriendlyObject.__init__",
+   "kind": "method",
+   "file": "pynvml.py",
+   "lines": [
+    350,
+    352
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "lld/node-collector/pyacl.md#acldevicememoryinfo",
+    "lld/node-collector/pyacl.md#acldeviceutilizationrate"
+   ]
+  },
+  "symbol:pynvml.py#nvmlFriendlyObject.__str__": {
+   "name": "nvmlFriendlyObject.__str__",
+   "kind": "method",
+   "file": "pynvml.py",
+   "lines": [
+    353,
+    354
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlStructToFriendlyObject": {
+   "name": "nvmlStructToFriendlyObject",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    356,
+    363
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlFriendlyObjectToStruct": {
+   "name": "nvmlFriendlyObjectToStruct",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    366,
+    371
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#struct_c_nvmlUnit_t": {
+   "name": "struct_c_nvmlUnit_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    374,
+    375
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#_PrintableStructure": {
+   "name": "_PrintableStructure",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    378,
+    409
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#_PrintableStructure.__str__": {
+   "name": "_PrintableStructure.__str__",
+   "kind": "method",
+   "file": "pynvml.py",
+   "lines": [
+    398,
+    409
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlUnitInfo_t": {
+   "name": "c_nvmlUnitInfo_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    411,
+    417
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlLedState_t": {
+   "name": "c_nvmlLedState_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    419,
+    423
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlPSUInfo_t": {
+   "name": "c_nvmlPSUInfo_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    425,
+    431
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlUnitFanInfo_t": {
+   "name": "c_nvmlUnitFanInfo_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    433,
+    437
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlUnitFanSpeeds_t": {
+   "name": "c_nvmlUnitFanSpeeds_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    439,
+    443
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#struct_c_nvmlDevice_t": {
+   "name": "struct_c_nvmlDevice_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    446,
+    447
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlPciInfo_t": {
+   "name": "nvmlPciInfo_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    450,
+    471
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlMemory_t": {
+   "name": "c_nvmlMemory_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    473,
+    479
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlBAR1Memory_t": {
+   "name": "c_nvmlBAR1Memory_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    481,
+    487
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlProcessInfo_t": {
+   "name": "c_nvmlProcessInfo_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    499,
+    504
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlBridgeChipInfo_t": {
+   "name": "c_nvmlBridgeChipInfo_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    506,
+    510
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlBridgeChipHierarchy_t": {
+   "name": "c_nvmlBridgeChipHierarchy_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    512,
+    516
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlEccErrorCounts_t": {
+   "name": "c_nvmlEccErrorCounts_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    518,
+    524
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlUtilization_t": {
+   "name": "c_nvmlUtilization_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    526,
+    531
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlHwbcEntry_t": {
+   "name": "c_nvmlHwbcEntry_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    534,
+    538
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlValue_t": {
+   "name": "c_nvmlValue_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    540,
+    546
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlSample_t": {
+   "name": "c_nvmlSample_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    548,
+    552
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlViolationTime_t": {
+   "name": "c_nvmlViolationTime_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    554,
+    558
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#struct_c_nvmlEventSet_t": {
+   "name": "struct_c_nvmlEventSet_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    561,
+    562
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlEventData_t": {
+   "name": "c_nvmlEventData_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    597,
+    603
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#c_nvmlAccountingStats_t": {
+   "name": "c_nvmlAccountingStats_t",
+   "kind": "class",
+   "file": "pynvml.py",
+   "lines": [
+    605,
+    614
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlInit": {
+   "name": "nvmlInit",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    617,
+    632
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "lld/node-collector/collector.md#init"
+   ]
+  },
+  "symbol:pynvml.py#_LoadNvmlLibrary": {
+   "name": "_LoadNvmlLibrary",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    634,
+    661
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlShutdown": {
+   "name": "nvmlShutdown",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    663,
+    677
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "lld/node-collector/collector.md#clean_up"
+   ]
+  },
+  "symbol:pynvml.py#nvmlErrorString": {
+   "name": "nvmlErrorString",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    680,
+    684
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlSystemGetNVMLVersion": {
+   "name": "nvmlSystemGetNVMLVersion",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    687,
+    692
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlSystemGetProcessName": {
+   "name": "nvmlSystemGetProcessName",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    695,
+    700
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlSystemGetDriverVersion": {
+   "name": "nvmlSystemGetDriverVersion",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    702,
+    707
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlSystemGetHicVersion": {
+   "name": "nvmlSystemGetHicVersion",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    710,
+    731
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetCount": {
+   "name": "nvmlUnitGetCount",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    734,
+    739
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetHandleByIndex": {
+   "name": "nvmlUnitGetHandleByIndex",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    741,
+    747
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetUnitInfo": {
+   "name": "nvmlUnitGetUnitInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    749,
+    754
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetLedState": {
+   "name": "nvmlUnitGetLedState",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    756,
+    761
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetPsuInfo": {
+   "name": "nvmlUnitGetPsuInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    763,
+    768
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetTemperature": {
+   "name": "nvmlUnitGetTemperature",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    770,
+    775
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetFanSpeedInfo": {
+   "name": "nvmlUnitGetFanSpeedInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    777,
+    782
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetDeviceCount": {
+   "name": "nvmlUnitGetDeviceCount",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    785,
+    793
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitGetDevices": {
+   "name": "nvmlUnitGetDevices",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    795,
+    802
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetCount": {
+   "name": "nvmlDeviceGetCount",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    805,
+    810
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetHandleByIndex": {
+   "name": "nvmlDeviceGetHandleByIndex",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    812,
+    818
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetHandleBySerial": {
+   "name": "nvmlDeviceGetHandleBySerial",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    820,
+    826
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetHandleByUUID": {
+   "name": "nvmlDeviceGetHandleByUUID",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    828,
+    834
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetHandleByPciBusId": {
+   "name": "nvmlDeviceGetHandleByPciBusId",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    836,
+    842
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetName": {
+   "name": "nvmlDeviceGetName",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    844,
+    849
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetBoardId": {
+   "name": "nvmlDeviceGetBoardId",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    851,
+    856
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetMultiGpuBoard": {
+   "name": "nvmlDeviceGetMultiGpuBoard",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    858,
+    863
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetBrand": {
+   "name": "nvmlDeviceGetBrand",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    865,
+    870
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetSerial": {
+   "name": "nvmlDeviceGetSerial",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    872,
+    877
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetCpuAffinity": {
+   "name": "nvmlDeviceGetCpuAffinity",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    879,
+    885
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetCpuAffinity": {
+   "name": "nvmlDeviceSetCpuAffinity",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    887,
+    891
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceClearCpuAffinity": {
+   "name": "nvmlDeviceClearCpuAffinity",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    893,
+    897
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetMinorNumber": {
+   "name": "nvmlDeviceGetMinorNumber",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    899,
+    904
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetUUID": {
+   "name": "nvmlDeviceGetUUID",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    906,
+    911
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetInforomVersion": {
+   "name": "nvmlDeviceGetInforomVersion",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    913,
+    919
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetInforomImageVersion": {
+   "name": "nvmlDeviceGetInforomImageVersion",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    922,
+    927
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetInforomConfigurationChecksum": {
+   "name": "nvmlDeviceGetInforomConfigurationChecksum",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    930,
+    935
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceValidateInforom": {
+   "name": "nvmlDeviceValidateInforom",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    938,
+    942
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetDisplayMode": {
+   "name": "nvmlDeviceGetDisplayMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    944,
+    949
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetDisplayActive": {
+   "name": "nvmlDeviceGetDisplayActive",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    951,
+    956
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPersistenceMode": {
+   "name": "nvmlDeviceGetPersistenceMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    959,
+    964
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPciInfo": {
+   "name": "nvmlDeviceGetPciInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    966,
+    971
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetClockInfo": {
+   "name": "nvmlDeviceGetClockInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    973,
+    978
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetMaxClockInfo": {
+   "name": "nvmlDeviceGetMaxClockInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    981,
+    986
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetApplicationsClock": {
+   "name": "nvmlDeviceGetApplicationsClock",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    989,
+    994
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetDefaultApplicationsClock": {
+   "name": "nvmlDeviceGetDefaultApplicationsClock",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    997,
+    1002
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetSupportedMemoryClocks": {
+   "name": "nvmlDeviceGetSupportedMemoryClocks",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1005,
+    1030
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetSupportedGraphicsClocks": {
+   "name": "nvmlDeviceGetSupportedGraphicsClocks",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1033,
+    1058
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetFanSpeed": {
+   "name": "nvmlDeviceGetFanSpeed",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1060,
+    1065
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetTemperature": {
+   "name": "nvmlDeviceGetTemperature",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1067,
+    1072
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetTemperatureThreshold": {
+   "name": "nvmlDeviceGetTemperatureThreshold",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1074,
+    1079
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPowerState": {
+   "name": "nvmlDeviceGetPowerState",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1082,
+    1087
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPerformanceState": {
+   "name": "nvmlDeviceGetPerformanceState",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1089,
+    1094
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPowerManagementMode": {
+   "name": "nvmlDeviceGetPowerManagementMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1096,
+    1101
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPowerManagementLimit": {
+   "name": "nvmlDeviceGetPowerManagementLimit",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1103,
+    1108
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPowerManagementLimitConstraints": {
+   "name": "nvmlDeviceGetPowerManagementLimitConstraints",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1111,
+    1117
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPowerManagementDefaultLimit": {
+   "name": "nvmlDeviceGetPowerManagementDefaultLimit",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1120,
+    1125
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetEnforcedPowerLimit": {
+   "name": "nvmlDeviceGetEnforcedPowerLimit",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1129,
+    1134
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPowerUsage": {
+   "name": "nvmlDeviceGetPowerUsage",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1136,
+    1141
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetGpuOperationMode": {
+   "name": "nvmlDeviceGetGpuOperationMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1144,
+    1150
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetCurrentGpuOperationMode": {
+   "name": "nvmlDeviceGetCurrentGpuOperationMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1153,
+    1154
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPendingGpuOperationMode": {
+   "name": "nvmlDeviceGetPendingGpuOperationMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1157,
+    1158
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetMemoryInfo": {
+   "name": "nvmlDeviceGetMemoryInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1160,
+    1165
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_status_nvml"
+   ]
+  },
+  "symbol:pynvml.py#nvmlDeviceGetBAR1MemoryInfo": {
+   "name": "nvmlDeviceGetBAR1MemoryInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1167,
+    1172
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetComputeMode": {
+   "name": "nvmlDeviceGetComputeMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1174,
+    1179
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetEccMode": {
+   "name": "nvmlDeviceGetEccMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1181,
+    1187
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetCurrentEccMode": {
+   "name": "nvmlDeviceGetCurrentEccMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1190,
+    1191
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPendingEccMode": {
+   "name": "nvmlDeviceGetPendingEccMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1194,
+    1195
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetTotalEccErrors": {
+   "name": "nvmlDeviceGetTotalEccErrors",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1197,
+    1203
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetDetailedEccErrors": {
+   "name": "nvmlDeviceGetDetailedEccErrors",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1206,
+    1212
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetMemoryErrorCounter": {
+   "name": "nvmlDeviceGetMemoryErrorCounter",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1215,
+    1224
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetUtilizationRates": {
+   "name": "nvmlDeviceGetUtilizationRates",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1226,
+    1231
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_status_nvml"
+   ]
+  },
+  "symbol:pynvml.py#nvmlDeviceGetEncoderUtilization": {
+   "name": "nvmlDeviceGetEncoderUtilization",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1233,
+    1239
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetDecoderUtilization": {
+   "name": "nvmlDeviceGetDecoderUtilization",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1241,
+    1247
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPcieReplayCounter": {
+   "name": "nvmlDeviceGetPcieReplayCounter",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1249,
+    1254
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetDriverModel": {
+   "name": "nvmlDeviceGetDriverModel",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1256,
+    1262
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetCurrentDriverModel": {
+   "name": "nvmlDeviceGetCurrentDriverModel",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1265,
+    1266
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPendingDriverModel": {
+   "name": "nvmlDeviceGetPendingDriverModel",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1269,
+    1270
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetVbiosVersion": {
+   "name": "nvmlDeviceGetVbiosVersion",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1273,
+    1278
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetComputeRunningProcesses": {
+   "name": "nvmlDeviceGetComputeRunningProcesses",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1281,
+    1313
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": [
+    "lld/node-collector/collector.md#_get_status_nvml"
+   ]
+  },
+  "symbol:pynvml.py#nvmlDeviceGetGraphicsRunningProcesses": {
+   "name": "nvmlDeviceGetGraphicsRunningProcesses",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1315,
+    1347
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetAutoBoostedClocksEnabled": {
+   "name": "nvmlDeviceGetAutoBoostedClocksEnabled",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1349,
+    1355
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlUnitSetLedState": {
+   "name": "nvmlUnitSetLedState",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1359,
+    1363
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetPersistenceMode": {
+   "name": "nvmlDeviceSetPersistenceMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1365,
+    1369
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetComputeMode": {
+   "name": "nvmlDeviceSetComputeMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1371,
+    1375
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetEccMode": {
+   "name": "nvmlDeviceSetEccMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1377,
+    1381
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceClearEccErrorCounts": {
+   "name": "nvmlDeviceClearEccErrorCounts",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1383,
+    1387
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetDriverModel": {
+   "name": "nvmlDeviceSetDriverModel",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1389,
+    1393
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetAutoBoostedClocksEnabled": {
+   "name": "nvmlDeviceSetAutoBoostedClocksEnabled",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1395,
+    1399
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetDefaultAutoBoostedClocksEnabled": {
+   "name": "nvmlDeviceSetDefaultAutoBoostedClocksEnabled",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1402,
+    1406
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetApplicationsClocks": {
+   "name": "nvmlDeviceSetApplicationsClocks",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1410,
+    1414
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceResetApplicationsClocks": {
+   "name": "nvmlDeviceResetApplicationsClocks",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1417,
+    1421
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetPowerManagementLimit": {
+   "name": "nvmlDeviceSetPowerManagementLimit",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1424,
+    1428
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetGpuOperationMode": {
+   "name": "nvmlDeviceSetGpuOperationMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1431,
+    1435
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlEventSetCreate": {
+   "name": "nvmlEventSetCreate",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1438,
+    1443
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceRegisterEvents": {
+   "name": "nvmlDeviceRegisterEvents",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1446,
+    1450
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetSupportedEventTypes": {
+   "name": "nvmlDeviceGetSupportedEventTypes",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1453,
+    1458
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlEventSetWait": {
+   "name": "nvmlEventSetWait",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1462,
+    1467
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlEventSetFree": {
+   "name": "nvmlEventSetFree",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1470,
+    1474
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceOnSameBoard": {
+   "name": "nvmlDeviceOnSameBoard",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1477,
+    1482
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetCurrPcieLinkGeneration": {
+   "name": "nvmlDeviceGetCurrPcieLinkGeneration",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1485,
+    1490
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetMaxPcieLinkGeneration": {
+   "name": "nvmlDeviceGetMaxPcieLinkGeneration",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1493,
+    1498
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetCurrPcieLinkWidth": {
+   "name": "nvmlDeviceGetCurrPcieLinkWidth",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1501,
+    1506
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetMaxPcieLinkWidth": {
+   "name": "nvmlDeviceGetMaxPcieLinkWidth",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1509,
+    1514
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetSupportedClocksThrottleReasons": {
+   "name": "nvmlDeviceGetSupportedClocksThrottleReasons",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1517,
+    1522
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetCurrentClocksThrottleReasons": {
+   "name": "nvmlDeviceGetCurrentClocksThrottleReasons",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1525,
+    1530
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetIndex": {
+   "name": "nvmlDeviceGetIndex",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1533,
+    1538
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetAccountingMode": {
+   "name": "nvmlDeviceGetAccountingMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1541,
+    1546
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetAccountingMode": {
+   "name": "nvmlDeviceSetAccountingMode",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1548,
+    1552
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceClearAccountingPids": {
+   "name": "nvmlDeviceClearAccountingPids",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1554,
+    1558
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetAccountingStats": {
+   "name": "nvmlDeviceGetAccountingStats",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1560,
+    1568
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetAccountingPids": {
+   "name": "nvmlDeviceGetAccountingPids",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1570,
+    1576
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetAccountingBufferSize": {
+   "name": "nvmlDeviceGetAccountingBufferSize",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1578,
+    1583
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetRetiredPages": {
+   "name": "nvmlDeviceGetRetiredPages",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1585,
+    1606
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetRetiredPagesPendingStatus": {
+   "name": "nvmlDeviceGetRetiredPagesPendingStatus",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1608,
+    1613
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetAPIRestriction": {
+   "name": "nvmlDeviceGetAPIRestriction",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1615,
+    1620
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceSetAPIRestriction": {
+   "name": "nvmlDeviceSetAPIRestriction",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1622,
+    1626
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetBridgeChipInfo": {
+   "name": "nvmlDeviceGetBridgeChipInfo",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1628,
+    1633
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetSamples": {
+   "name": "nvmlDeviceGetSamples",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1635,
+    1653
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetViolationStatus": {
+   "name": "nvmlDeviceGetViolationStatus",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1655,
+    1663
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetPcieThroughput": {
+   "name": "nvmlDeviceGetPcieThroughput",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1665,
+    1670
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlSystemGetTopologyGpuSet": {
+   "name": "nvmlSystemGetTopologyGpuSet",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1672,
+    1686
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetTopologyNearestGpus": {
+   "name": "nvmlDeviceGetTopologyNearestGpus",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1688,
+    1703
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:pynvml.py#nvmlDeviceGetTopologyCommonAncestor": {
+   "name": "nvmlDeviceGetTopologyCommonAncestor",
+   "kind": "function",
+   "file": "pynvml.py",
+   "lines": [
+    1705,
+    1710
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:repository.py#get_head": {
+   "name": "get_head",
+   "kind": "function",
+   "file": "repository.py",
+   "lines": [
+    4,
+    5
+   ],
+   "pages": [
+    "lld/monitor-app/repository.md"
+   ],
+   "card": [
+    "lld/monitor-app/repository.md#get_head"
+   ],
+   "chunks": [
+    "hld/03-integrations.md#dependency-matrix",
+    "lld/monitor-app/README.md#modules",
+    "lld/monitor-app/README.md#public-interface",
+    "lld/monitor-app/README.md#responsibility",
+    "lld/monitor-app/repository.md#get_head",
+    "lld/monitor-app/repository.md#index",
+    "lld/node-collector/README.md#outbound-calls",
+    "lld/node-collector/collector.md#_update_package_info"
+   ]
+  },
+  "symbol:repository.py#fetch": {
+   "name": "fetch",
+   "kind": "function",
+   "file": "repository.py",
+   "lines": [
+    8,
+    11
+   ],
+   "pages": [
+    "lld/monitor-app/repository.md"
+   ],
+   "card": [
+    "lld/monitor-app/repository.md#fetch"
+   ],
+   "chunks": [
+    "hld/03-integrations.md#outbound-connections",
+    "lld/api/monitor-app/routes.md#get-apicheck_update",
+    "lld/api/monitor-app/routes.md#get-apiself_update",
+    "lld/data-dictionary.md#files-read-and-written",
+    "lld/monitor-app/README.md#modules",
+    "lld/monitor-app/app.md#_check_update",
+    "lld/monitor-app/repository.md#fetch",
+    "lld/monitor-app/repository.md#index",
+    "lld/monitor-app/repository.md#surprises",
+    "progress.md#sweep"
+   ]
+  },
+  "symbol:repository.py#pull": {
+   "name": "pull",
+   "kind": "function",
+   "file": "repository.py",
+   "lines": [
+    14,
+    15
+   ],
+   "pages": [
+    "lld/monitor-app/repository.md"
+   ],
+   "card": [
+    "lld/monitor-app/repository.md#pull"
+   ],
+   "chunks": [
+    "hld/03-integrations.md#outbound-connections",
+    "lld/api/monitor-app/routes.md#get-apiself_update",
+    "lld/data-dictionary.md#files-read-and-written",
+    "lld/monitor-app/README.md#modules",
+    "lld/monitor-app/app.md#self_update",
+    "lld/monitor-app/repository.md#index",
+    "lld/monitor-app/repository.md#pull"
+   ]
+  },
+  "symbol:supervisor-conf-gen.py#_generate_conf": {
+   "name": "_generate_conf",
+   "kind": "function",
+   "file": "supervisor-conf-gen.py",
+   "lines": [
+    6,
+    14
+   ],
+   "pages": [
+    "lld/manager/README.md",
+    "lld/manager/supervisor-conf-gen.md"
+   ],
+   "card": [
+    "lld/manager/supervisor-conf-gen.md#_generate_conf"
+   ],
+   "chunks": [
+    "lld/manager/README.md#modules",
+    "lld/manager/supervisor-conf-gen.md#_generate_conf",
+    "lld/manager/supervisor-conf-gen.md#generate_main_conf",
+    "lld/manager/supervisor-conf-gen.md#generate_manager_conf",
+    "lld/manager/supervisor-conf-gen.md#index"
+   ]
+  },
+  "symbol:supervisor-conf-gen.py#generate_main_conf": {
+   "name": "generate_main_conf",
+   "kind": "function",
+   "file": "supervisor-conf-gen.py",
+   "lines": [
+    17,
+    23
+   ],
+   "pages": [
+    "lld/manager/README.md",
+    "lld/manager/supervisor-conf-gen.md"
+   ],
+   "card": [
+    "lld/manager/supervisor-conf-gen.md#generate_main_conf"
+   ],
+   "chunks": [
+    "lld/manager/README.md#modules",
+    "lld/manager/supervisor-conf-gen.md#_generate_conf",
+    "lld/manager/supervisor-conf-gen.md#generate_main_conf",
+    "lld/manager/supervisor-conf-gen.md#index"
+   ]
+  },
+  "symbol:supervisor-conf-gen.py#generate_manager_conf": {
+   "name": "generate_manager_conf",
+   "kind": "function",
+   "file": "supervisor-conf-gen.py",
+   "lines": [
+    26,
+    32
+   ],
+   "pages": [
+    "lld/manager/README.md",
+    "lld/manager/supervisor-conf-gen.md"
+   ],
+   "card": [
+    "lld/manager/supervisor-conf-gen.md#generate_manager_conf"
+   ],
+   "chunks": [
+    "lld/manager/README.md#modules",
+    "lld/manager/supervisor-conf-gen.md#_generate_conf",
+    "lld/manager/supervisor-conf-gen.md#generate_manager_conf",
+    "lld/manager/supervisor-conf-gen.md#index"
+   ]
+  },
+  "symbol:static/js/activity-detector.js#setState": {
+   "name": "setState",
+   "kind": "function",
+   "file": "static/js/activity-detector.js",
+   "lines": [
+    67,
+    77
+   ],
+   "pages": [
+    "lld/web-frontend/activity-detector.md"
+   ],
+   "card": [
+    "lld/web-frontend/activity-detector.md#setstatenewstate"
+   ],
+   "chunks": [
+    "lld/web-frontend/README.md#modules",
+    "lld/web-frontend/activity-detector.md#index",
+    "lld/web-frontend/activity-detector.md#setstatenewstate"
+   ]
+  },
+  "symbol:static/js/activity-detector.js#handleUserActivityEvent": {
+   "name": "handleUserActivityEvent",
+   "kind": "function",
+   "file": "static/js/activity-detector.js",
+   "lines": [
+    78,
+    83
+   ],
+   "pages": [
+    "lld/web-frontend/activity-detector.md"
+   ],
+   "card": [
+    "lld/web-frontend/activity-detector.md#handleuseractivityeventevent"
+   ],
+   "chunks": [
+    "lld/web-frontend/activity-detector.md#handleuseractivityeventevent",
+    "lld/web-frontend/activity-detector.md#index"
+   ]
+  },
+  "symbol:static/js/activity-detector.js#handleUserInactivityEvent": {
+   "name": "handleUserInactivityEvent",
+   "kind": "function",
+   "file": "static/js/activity-detector.js",
+   "lines": [
+    84,
+    87
+   ],
+   "pages": [
+    "lld/web-frontend/activity-detector.md"
+   ],
+   "card": [
+    "lld/web-frontend/activity-detector.md#handleuserinactivityevent"
+   ],
+   "chunks": [
+    "lld/web-frontend/activity-detector.md#handleuserinactivityevent",
+    "lld/web-frontend/activity-detector.md#index"
+   ]
+  },
+  "symbol:static/js/activity-detector.js#handleVisibilityChangeEvent": {
+   "name": "handleVisibilityChangeEvent",
+   "kind": "function",
+   "file": "static/js/activity-detector.js",
+   "lines": [
+    88,
+    95
+   ],
+   "pages": [
+    "lld/web-frontend/activity-detector.md"
+   ],
+   "card": [
+    "lld/web-frontend/activity-detector.md#handlevisibilitychangeevent"
+   ],
+   "chunks": [
+    "lld/web-frontend/activity-detector.md#handlevisibilitychangeevent",
+    "lld/web-frontend/activity-detector.md#index"
+   ]
+  },
+  "symbol:static/js/activity-detector.js#init": {
+   "name": "init",
+   "kind": "function",
+   "file": "static/js/activity-detector.js",
+   "lines": [
+    96,
+    114
+   ],
+   "pages": [
+    "lld/web-frontend/activity-detector.md"
+   ],
+   "card": [
+    "lld/web-frontend/activity-detector.md#initfirststate"
+   ],
+   "chunks": [
+    "hld/02-architecture.md#deployment-and-process-start",
+    "knowledge/AGENT-CONTEXT.md#components",
+    "lld/data-dictionary.md#in-memory-data-and-payloads",
+    "lld/monitor-app/README.md#outbound-calls",
+    "lld/monitor-app/app.md#module-level-code",
+    "lld/node-collector/README.md#modules",
+    "lld/node-collector/README.md#node-collector",
+    "lld/node-collector/README.md#public-interface",
+    "lld/node-collector/__init__.md#declaration-groups",
+    "lld/node-collector/collector.md#_update_acl_static_info",
+    "lld/node-collector/collector.md#_update_nvml_static_info",
+    "lld/node-collector/collector.md#_update_package_info",
+    "lld/node-collector/collector.md#_update_platform_info",
+    "lld/node-collector/collector.md#_update_psutil_static_info",
+    "lld/node-collector/collector.md#init",
+    "lld/node-collector/pyacl.md#acl_init",
+    "lld/web-frontend/README.md#business-rules",
+    "lld/web-frontend/README.md#modules",
+    "lld/web-frontend/README.md#public-interface",
+    "lld/web-frontend/activity-detector.md#activitydetectoroptions"
+   ]
+  },
+  "symbol:static/js/activity-detector.js#on": {
+   "name": "on",
+   "kind": "function",
+   "file": "static/js/activity-detector.js",
+   "lines": [
+    115,
+    116
+   ],
+   "pages": [
+    "lld/web-frontend/activity-detector.md"
+   ],
+   "card": [
+    "lld/web-frontend/activity-detector.md#oneventname-listener"
+   ],
+   "chunks": [
+    "lld/web-frontend/README.md#modules",
+    "lld/web-frontend/activity-detector.md#activitydetectoroptions",
+    "lld/web-frontend/activity-detector.md#index",
+    "lld/web-frontend/activity-detector.md#off",
+    "lld/web-frontend/activity-detector.md#oneventname-listener"
+   ]
+  },
+  "symbol:static/js/activity-detector.js#off": {
+   "name": "off",
+   "kind": "function",
+   "file": "static/js/activity-detector.js",
+   "lines": [
+    117,
+    128
+   ],
+   "pages": [
+    "lld/web-frontend/activity-detector.md"
+   ],
+   "card": [
+    "lld/web-frontend/activity-detector.md#off"
+   ],
+   "chunks": [
+    "lld/web-frontend/activity-detector.md#index",
+    "lld/web-frontend/activity-detector.md#off"
+   ]
+  },
+  "symbol:static/js/activity-detector.js#stop": {
+   "name": "stop",
+   "kind": "function",
+   "file": "static/js/activity-detector.js",
+   "lines": [
+    129,
+    154
+   ],
+   "pages": [
+    "lld/web-frontend/activity-detector.md"
+   ],
+   "card": [
+    "lld/web-frontend/activity-detector.md#stop"
+   ],
+   "chunks": [
+    "lld/node-collector/README.md#modules",
+    "lld/web-frontend/README.md#modules",
+    "lld/web-frontend/activity-detector.md#activitydetectoroptions",
+    "lld/web-frontend/activity-detector.md#call-graph",
+    "lld/web-frontend/activity-detector.md#index",
+    "lld/web-frontend/activity-detector.md#stop"
+   ]
+  },
+  "symbol:static/js/angular-route.min.js#z": {
+   "name": "z",
+   "kind": "function",
+   "file": "static/js/angular-route.min.js",
+   "lines": [
+    13,
+    17
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#ab": {
+   "name": "ab",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    10,
+    34
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#jc": {
+   "name": "jc",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    35,
+    51
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#yf": {
+   "name": "yf",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    52,
+    53
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#Yc": {
+   "name": "Yc",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    54,
+    59
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#ca": {
+   "name": "ca",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    60,
+    109
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#h": {
+   "name": "h",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    110,
+    128
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#Id": {
+   "name": "Id",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    129,
+    133
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#Qf": {
+   "name": "Qf",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    134,
+    188
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  },
+  "symbol:static/js/angular.min.js#n": {
+   "name": "n",
+   "kind": "function",
+   "file": "static/js/angular.min.js",
+   "lines": [
+    189,
+    334
+   ],
+   "pages": [],
+   "card": [],
+   "chunks": []
+  }
+ },
+ "routes": {
+  "route:GET /": {
+   "file": "manager.py",
+   "line": 15,
+   "handler": "get_index",
+   "card": [
+    "lld/api/manager/routes.md#get-",
+    "lld/api/monitor-app/routes.md#get-",
+    "lld/web-frontend/static__js__app.coffee.md#home-screen-"
+   ]
+  },
+  "route:GET /api/config": {
+   "file": "app.py",
+   "line": 96,
+   "handler": "get_config",
+   "card": [
+    "lld/api/monitor-app/routes.md#get-apiconfig"
+   ]
+  },
+  "route:GET /api/info": {
+   "file": "app.py",
+   "line": 108,
+   "handler": "get_static_info",
+   "card": [
+    "lld/api/monitor-app/routes.md#get-apiinfo"
+   ]
+  },
+  "route:GET /api/status": {
+   "file": "app.py",
+   "line": 120,
+   "handler": "get_status",
+   "card": [
+    "lld/api/monitor-app/routes.md#get-apistatus"
+   ]
+  },
+  "route:GET /api/full_status": {
+   "file": "app.py",
+   "line": 132,
+   "handler": "get_full_status",
+   "card": [
+    "lld/api/monitor-app/routes.md#get-apifull_status"
+   ]
+  },
+  "route:GET /api/check_update": {
+   "file": "app.py",
+   "line": 144,
+   "handler": "check_update",
+   "card": [
+    "lld/api/monitor-app/routes.md#get-apicheck_update"
+   ]
+  },
+  "route:GET /api/self_update": {
+   "file": "app.py",
+   "line": 157,
+   "handler": "self_update",
+   "card": [
+    "lld/api/monitor-app/routes.md#get-apiself_update"
+   ]
+  },
+  "route:GET /api/self_restart": {
+   "file": "app.py",
+   "line": 177,
+   "handler": "self_restart",
+   "card": [
+    "lld/api/monitor-app/routes.md#get-apiself_restart"
+   ]
+  },
+  "route:GET /restart": {
+   "file": "manager.py",
+   "line": 29,
+   "handler": "restart",
+   "card": [
+    "lld/api/manager/routes.md#get-restart"
+   ]
+  },
+  "route:UI /": {
+   "file": "static/js/semantic.min.js",
+   "line": 11,
+   "handler": "",
+   "card": [
+    "lld/api/manager/routes.md#get-",
+    "lld/api/monitor-app/routes.md#get-",
+    "lld/web-frontend/static__js__app.coffee.md#home-screen-"
+   ]
+  },
+  "route:UI History enabled, but no path was specified": {
+   "file": "static/js/semantic.min.js",
+   "line": 11,
+   "handler": "",
+   "card": []
+  },
+  "route:UI /engine.io": {
+   "file": "static/js/socket.io.min.js",
+   "line": 6,
+   "handler": "",
+   "card": []
+  }
+ }
+}
