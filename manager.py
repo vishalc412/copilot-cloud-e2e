@@ -4,6 +4,7 @@ import sys
 import threading
 
 from flask import Flask, jsonify
+from markupsafe import escape
 
 app = Flask(__name__)
 with open('config.json') as f:
@@ -18,12 +19,17 @@ def get_index():
     info = "mode=%s" % mode
     if mode == 'self' and process is not None:
         info += " monitor_pid=%s" % str(process.pid)
-    host = config['server']['host']
-    if host == '0.0.0.0':
-        host = 'localhost'  # Windows-compatible
-    monitor_address = 'http://%s:%d' % (host, config['server']['port'])
+    public_url = config['server'].get('public_url')
+    if public_url and public_url.lower().startswith('https://'):
+        monitor_address = public_url.rstrip('/')
+    else:
+        host = config['server']['host']
+        if host == '0.0.0.0':
+            host = 'localhost'  # Windows-compatible
+        scheme = 'https' if config['server'].get('tls_cert') and config['server'].get('tls_key') else 'http'
+        monitor_address = '%s://%s:%d' % (scheme, host, config['server']['port'])
     return "<html><body><h1>SMonitor Manager</h1><p>%s</p><p>Monitor Server: <a href='%s'>%s</a></p></body></html>" % \
-           (info, monitor_address, monitor_address)
+           (info, escape(monitor_address), escape(monitor_address))
 
 
 @app.route('/restart')

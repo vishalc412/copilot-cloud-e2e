@@ -3,9 +3,11 @@ import gzip
 import json
 import os
 import socket
+import ssl
 import threading
 import time
 from functools import wraps
+from urllib.parse import urlparse
 
 import requests
 from cryptography.fernet import Fernet, InvalidToken
@@ -37,6 +39,21 @@ if cookie_name:
 cookie_path = config['server'].get('cookie_path')
 if cookie_path:
     app.config['SESSION_COOKIE_PATH'] = cookie_path
+
+tls_cert = config['server'].get('tls_cert')
+tls_key = config['server'].get('tls_key')
+if bool(tls_cert) != bool(tls_key):
+    print('Both "server.tls_cert" and "server.tls_key" must be set to serve HTTPS.')
+    exit(1)
+public_url = config['server'].get('public_url')
+if tls_cert and public_url and urlparse(public_url.strip()).scheme.lower() == 'http':
+    print('"server.public_url" uses the plain HTTP scheme but "server.tls_cert" is set: the listener serves HTTPS, '
+          'so "server.public_url" must start with https.')
+    exit(1)
+if tls_cert or (public_url and public_url.lower().startswith('https://')):
+    app.config['SESSION_COOKIE_SECURE'] = True
+    app.config['SESSION_COOKIE_HTTPONLY'] = True
+    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 socket_io = SocketIO(app, cors_allowed_origins='*')
 session = requests.session()
@@ -487,6 +504,27 @@ collector.init()
 
 if __name__ == '__main__':
     try:
-        socket_io.run(app, host=config['server']['host'], port=config['server']['port'])
+        if tls_cert:
+            if socket_io.async_mode == 'eventlet':
+                import eventlet
+                import eventlet.wsgi
+                from eventlet.green import ssl as green_ssl
+                tls_context = green_ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            else:
+                tls_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            tls_context.minimum_version = ssl.TLSVersion.TLSv1_2
+            tls_context.load_cert_chain(tls_cert, tls_key)
+            if socket_io.async_mode == 'eventlet':
+                # resolve the address family like SocketIO.run does, so an IPv6 host such as '::' works
+                addresses = socket.getaddrinfo(config['server']['host'], config['server']['port'])
+                if not addresses:
+                    raise RuntimeError('Could not resolve host to a valid address')
+                listener = eventlet.listen(addresses[0][4], addresses[0][0])
+                eventlet.wsgi.server(tls_context.wrap_socket(listener, server_side=True), app)
+            else:
+                socket_io.run(app, host=config['server']['host'], port=config['server']['port'],
+                              ssl_context=tls_context)
+        else:
+            socket_io.run(app, host=config['server']['host'], port=config['server']['port'])
     finally:
         collector.clean_up()  # FIXME will not be called if in WSGI mode
