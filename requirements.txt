@@ -1,0 +1,9 @@
+flask
+flask-socketio
+psutil
+requests
+distro
+py-cpuinfo
+cryptography
+eventlet
+gunicorn

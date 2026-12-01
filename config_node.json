@@ -1,0 +1,20 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8999,
+    "secret": "ChangeThis"
+  },
+  "manager": {
+    "host": "localhost",
+    "port": 6999,
+    "mode": "self"
+  },
+  "security": {
+    "secret": "secretsecretsecretsecretsecretse"
+  },
+  "monitor": {
+    "mode": "node",
+    "site_name": "My Host",
+    "interval": 3
+  }
+}

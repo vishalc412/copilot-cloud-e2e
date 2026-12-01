@@ -1,0 +1,14 @@
+# Lessons: verifying-a-codebase-analysis
+
+The slips earlier runs made, each with what to do instead and what enforces it. Read this once at the start of a run. The shared format is described in the improving-the-skills skill (references/input-formats.md).
+
+| Id | Seen | The slip | Do this instead | Enforced by |
+| --- | --- | --- | --- | --- |
+| VC-L01 | live run, pull requests 82, 90, 51, 55 and 71 | The verifier shrank its own sample or carried results from an earlier round | Judge every row the fixed rule draws, with its lines opened in this round; carry nothing | check: status.py --report-lint, "nothing is carried"; test: test_status.sh "report lint: results carried from an earlier round are flagged" |
+| VC-L02 | live run, verification rounds 6 and 7 | The scores were typed and did not follow from the counts (89.0% for 1143 of 1285) | Recompute accuracy and citation quality from the counts and run the report lint | check: status.py --report-lint, scores recomputed; test: test_status.sh "report lint: 1143 of 1285 written as 89.0% is flagged (88.9%)" |
+| VC-L03 | bible-mode-b runs 1 and 6; verification round 3 | An unescaped pipe in a cell shifted the columns of the Corrections table | Escape a pipe inside a cell as a backslash and a pipe, and keep the template's column order and weights | check: status.py --report-lint, cell count and weight; test: test_status.sh "report lint: an unescaped pipe in a Corrections row is flagged" |
+| VC-L04 | independent review R32 | A reviewer used source control to undo the time stamp the gate writes into the author's coverage report | Run coverage.py with --report verification-coverage.md or --report -, never with the default report | rule |
+| VC-L05 | pull requests 27, 33, 37 and 39 | The second verifier read the first report's summary before judging | Rename the earlier report first and judge before opening it | rule |
+| VC-L06 | live run, verification rounds 4-7 (97.9% to 92.3% on unchanged text) | The rule for judging marks changed between rounds | Judge marks by evidence.md as written, the same way every round | rule |
+| VC-L07 | live run, transcript part 3 (three verifier sessions wrote a scratch copy) | A scratch copy of a report was written outside the analysis folder | Write only the report and the coverage reports this skill names | check: guard.sh refuses a write outside the workspace or under a temporary folder in Claude Code when the example hook is enabled; test: test_guard.sh "refused: heredoc into a temporary folder" |
+| VC-L08 | live run, transcript part 3 (git run 8 times, three never disclosed) | An agent ran git although the guardrails forbid it, even only to look | Never run git or gh, not even to read | check: guard.sh refuses git and gh in Claude Code when the example hook is enabled; test: test_guard.sh "refused: git status after a semicolon" |
