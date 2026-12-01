@@ -8,7 +8,7 @@ every Markdown file in the analysis folder, and reports:
   - classes and functions never named on their file's page
   - functions with no full card (heading, Steps, citation; at deep also pseudo-code and every branch cited)
   - routes with no endpoint card (a heading naming the path, Request and Response parts)
-  - build, deployment, configuration and data files never mentioned
+  - build, deployment, configuration, data, template and style files never mentioned on a page
   - citations (`path:line` in backticks) whose file or lines do not exist
   - opaque claim numbers such as C-154 in reader-facing text
   - template placeholders left behind
@@ -890,12 +890,21 @@ def main() -> None:
                 where = "mentioned but no endpoint card" if path in all_text else "never mentioned"
                 gaps["routes"].append("`%s` `%s` -> `%s` (line %d): %s" % (f["path"], label, r["handler"], r["line"], where))
 
-    for f in ([] if comp else files):
+    # Whole run: build, deployment, configuration and data files are described by the assembly's pages, so they are
+    # checked there. A component's own templates and styles are its UI code: its component check names them too
+    # (live Copilot run, 1 Dec 2026: a 649-line Angular template passed every check unmentioned).
+    # Only the analysis's pages count as a mention: the plan (progress.md, components.md) and the ledger name every
+    # file by construction, so a mention there documents nothing (live Copilot run, 1 Dec 2026).
+    page_text = "\n".join(text for doc, text in docs.items()
+                           if not doc.startswith("ledger/") and doc not in ("progress.md", "components.md"))
+    for f in files:
+        if comp and f["lang"] not in ("css", "html"):
+            continue
         if f["kind"] in ("build", "deploy", "config", "data") or f["lang"] in ("css", "html"):
             if skipped(skips, f["path"], "*"):
                 continue
-            if f["path"] not in all_text and not ("`%s`" % os.path.basename(f["path"]) in all_text
-                                                   and len(basenames[os.path.basename(f["path"])]) == 1):
+            if f["path"] not in page_text and not ("`%s`" % os.path.basename(f["path"]) in page_text
+                                                    and len(basenames[os.path.basename(f["path"])]) == 1):
                 gaps["mentions"].append("`%s` (%s)" % (f["path"], f["kind"]))
 
     all_calls = []
@@ -1070,7 +1079,7 @@ def main() -> None:
                     ("plainlines", "line numbers written as words, not as a `path:N` citation"))
     for key, why in (("required", "required files missing"), ("mindmap", "mind map missing"),
                      ("unread", "files that may be code but that the gate cannot check (not read, or a language it does not know)"),
-                     ("mentions", "build, deployment, configuration or data files never mentioned"),
+                     ("mentions", "build, deployment, configuration, data, template or style files never mentioned on a page"),
                      ("opaque", "opaque claim numbers in reader-facing text"),
                      ("placeholders", "template placeholders left"),
                      ("stale", "cards written from code that has changed since"),
@@ -1121,7 +1130,7 @@ def main() -> None:
         ("Call-graph edges missing", "callgraph", "Draw the module's call graph: a flowchart with one edge per call."),
         ("LLD pages without front matter", "frontmatter", "Start the page with the front matter block from output-templates.md."),
         ("Routes without an endpoint card", "routes", "Add an endpoint card in `lld/api/` with Request and Response parts."),
-        ("Build, deployment, configuration and data files never mentioned", "mentions", "Describe each where it belongs (architecture, configuration, data dictionary)."),
+        ("Build, deployment, configuration, data, template and style files never mentioned on a page", "mentions", "Describe each where it belongs (architecture, configuration, data dictionary; a template or style on its component's pages). A mention in progress.md, components.md or the ledger does not count."),
         ("Citations that do not resolve", "citations", "Open the file and correct the path or the lines."),
         ("Citations with a file name outside that file's own page", "short", "Write the path from the repository root."),
         ("Opaque claim numbers", "opaque", "Replace with a `path:line` citation and plain words."),

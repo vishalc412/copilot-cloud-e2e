@@ -742,9 +742,12 @@ def selected_components(progress, names):
     if len(scope) != 1 or len(choices) != 1:
         raise ValueError("Write one 'Components: all' or 'Components: name, name' line under '## Scope'.")
     choice = choices[0].strip().replace("`", "")
-    if re.match(r"(?i)all\b", choice):
+    # 'all', or 'all (a note)'; a component name is matched exactly first ('all-tools' is a valid name). Fable N2.
+    if choice not in names and re.fullmatch(r"(?i)all(\s*\(.*\))?", choice):
         return None
-    selected = [name.strip() for name in choice.split(",") if name.strip()]
+    selected = [name.strip() for name in choice.split(",")]
+    if not any(selected) or not all(selected):  # 'Components:' with nothing, or 'a, , b' (Fable N3)
+        raise ValueError("Write one 'Components: all' or 'Components: name, name' line under '## Scope'.")
     unknown = [name for name in selected if name not in names]
     if unknown:
         raise ValueError("Unknown component scope in progress.md: %s." % ", ".join(P(name) for name in unknown))
@@ -891,6 +894,20 @@ def main() -> None:
            or delta_job(repo, analysis, excludes, files, args.depth, comp, owns if comp else None))
     if job:
         return finish(job, analysis_abs, repo)
+
+    if rows and not comp:
+        # A file added after the plan belongs to no component: a packet for it would write lld/<folder>/, a folder
+        # no component owns (Fable N1). The plan comes first, then discovery, then the update.
+        orphans = [f["path"] for f in components.planned_files(files)
+                   if f["path"] not in comp_of and not coverage.skipped(skips, f["path"], "*")]
+        if orphans:
+            shown_paths = ", ".join(inventory.plain_name(p) for p in orphans[:20]) + (" ..." if len(orphans) > 20 else "")
+            return finish(["NEXT PASS 2b: discovery",
+                           inventory.one_line("%d source file%s in no component of the plan: %s" %
+                                              (len(orphans), "" if len(orphans) == 1 else "s", shown_paths)),
+                           "Add each to a component in the `## Components` table of %s/progress.md (or list it in "
+                           "ledger/not-documented.md with a reason), run discover.py, then next.py again." % analysis],
+                          analysis_abs, repo)
 
     source = [f for f in components.planned_files(files) if not coverage.skipped(skips, f["path"], "*")
               and (comp is None or comp_of.get(f["path"]) == comp)]
