@@ -1,0 +1,13 @@
+{
+ "component": "manager",
+ "packets_done": 0,
+ "packets_total": 2,
+ "state": "NEXT",
+ "drift": {
+  "files_changed": 0,
+  "in_component": 0,
+  "files": []
+ },
+ "last_job_digest": "37ef2c5c98755dc9",
+ "updated": "2026-12-01T08:32:02"
+}
