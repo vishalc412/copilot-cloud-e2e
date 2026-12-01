@@ -1,0 +1,12 @@
+http://opensource.org/licenses/MIT
+http://github.com/semantic-org/semantic-ui/
+http://www.semantic-ui.com/
+http://momentjs.com/guides/
+http://angularjs.org
+http://errors.angularjs.org/
+http://www.w3.org/2000/svg
+http://www.w3.org/1999/02/22-rdf-syntax-ns#
+http://www.w3.org/Graphics/SVG/1.1/DTD/
+http://purl.org/dc/elements/1.1/
+http://creativecommons.org/ns#
+http://blogs.msdn.com/b/ieinternals/

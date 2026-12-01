@@ -1,0 +1,5 @@
+Command: python3 -m py_compile app.py collector.py manager.py pyacl.py loggers.py repository.py supervisor-conf-gen.py
+Run before any source edit (Phase 1 baseline).
+Output: (none)
+Exit code: 0
+Tests: 0 (the repository has no test suite; the command only byte-compiles the seven files)
