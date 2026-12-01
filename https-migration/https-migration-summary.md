@@ -42,7 +42,7 @@ Files changed (`https-migration/changed-files.txt`): `app.py`, `manager.py`, `RE
 
 | Row | Change | Check | Result |
 | --- | --- | --- | --- |
-| HTTP-001 | Optional `server.tls_cert`, `server.tls_key`: the listener serves TLS 1.2 or later when both are set, plain HTTP when unset (`app.py:501-512`). Only one of the two set stops start-up. Unset in `config_app.json` and `config_node.json`. | Build command | pass |
+| HTTP-001 | Optional `server.tls_cert`, `server.tls_key`: the listener serves TLS 1.2 or later when both are set, plain HTTP when unset (`app.py:501-521`); an explicit TLS 1.2 minimum is set on the `SSLContext` in every branch (eventlet: its green `SSLContext` with a hand-built listener; other modes: `ssl_context`). Only one of the two set stops start-up. Unset in `config_app.json` and `config_node.json`. | Build command | pass |
 | HTTP-001 | Session cookie `Secure`, `HttpOnly`, `SameSite=Lax` when TLS is on or `public_url` is `https` (`app.py:48-52`) | Cookies check | not run |
 | HTTP-002 | No client change: the Socket.IO client has no scheme and follows the page (`static/js/app.coffee:259-262`) | Serves TLS check | not run |
 | HTTP-006 | Manager link built from `server.public_url`; without it, the old host and port, with `https` when `tls_cert` and `tls_key` are set; `localhost` substitution only without `public_url` (`manager.py:21-29`) | Build command | pass |
@@ -53,9 +53,17 @@ Checks (Phase 3, `scripts/find-http-urls.sh` output in `https-migration/scan-str
 - Tests (build command, `https-migration/tests-after.txt`): pass. 0 tests before and after; the repository has no test suite and no test was added.
 - Outbound verification, strict scan: fail. Exit 1 only for the 2 redirect-following lines of the mutual-TLS rows above; 0 disabled-verification lines.
 - No leftovers: 4 plain-http lines remain, all accounted for: `app.py:343`, `app.py:451`, `oauth.config.example.json:8`, `oauth.config.example.json:21`.
-- Redirect, Form POST, Serves TLS, Scheme header, No redirect loop, Old protocols off, HSTS, Cookies, Configuration alone: not run. Flask and Flask-SocketIO are not installed here, the application was not run and no connection was made; no certificate exists yet.
+- In this session: Redirect, Form POST, Serves TLS, Scheme header, No redirect loop, Old protocols off, HSTS, Cookies, Configuration alone: not run (Flask not installed here, the application was not run and no connection was made). See the developer-machine evidence below.
 
 Deployment order: the TLS listener and the redirect must be live before the `Secure` cookie ships; with `tls_cert` set the cookie is Secure at once, and it is not sent over plain HTTP.
+
+Evidence from the developer machine (run by the owner on 2026-12-01, not from this session; node mode, eventlet 0.41.3, Flask-SocketIO from `requirements.txt`, throwaway local CA with a `localhost`/`127.0.0.1` server certificate, listener `127.0.0.1:18999`). This ran the earlier listener code that relied on the library default minimum; the explicit TLS 1.2 minimum added after it is built and compiled here, and not yet run:
+- Serves TLS: pass (`curl --cacert ca.crt https://localhost:18999/api/info` returned 200, `ssl_verify_result` 0).
+- Plain HTTP on the TLS port: pass (no HTTP answer).
+- Old protocols off: pass (`openssl s_client -tls1` and `-tls1_1` with `-cipher DEFAULT:@SECLEVEL=0`: server alert 'protocol version'); TLS 1.2 and 1.3 negotiate with 'Verify return code: 0'.
+- Client-side certificate verification: pass (curl without the CA exited 60).
+- Cookies: not applicable in node mode (no session cookie set); app mode not run (`auth_connect` not checked out).
+- Redirect, HSTS: human actions, as decided. Configuration alone: not run. Re-run Serves TLS and Old protocols off on the developer machine against the explicit-minimum listener.
 
 Human actions:
 1. Issue the certificate and key (for local, the test CA created by `local-tls-up.sh` of the mutual-TLS skill, on the developer machine); set `server.tls_cert`, `server.tls_key`, `server.public_url` in `config.json`; never commit keys.

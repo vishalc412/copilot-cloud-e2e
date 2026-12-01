@@ -499,15 +499,23 @@ collector.init()
 
 if __name__ == '__main__':
     try:
-        run_args = {}
         if tls_cert:
-            if socket_io.async_mode in ('eventlet', 'gevent'):
-                run_args = {'certfile': tls_cert, 'keyfile': tls_key, 'ssl_version': ssl.PROTOCOL_TLS_SERVER}
+            if socket_io.async_mode == 'eventlet':
+                import eventlet
+                import eventlet.wsgi
+                from eventlet.green import ssl as green_ssl
+                tls_context = green_ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             else:
                 tls_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-                tls_context.minimum_version = ssl.TLSVersion.TLSv1_2
-                tls_context.load_cert_chain(tls_cert, tls_key)
-                run_args = {'ssl_context': tls_context}
-        socket_io.run(app, host=config['server']['host'], port=config['server']['port'], **run_args)
+            tls_context.minimum_version = ssl.TLSVersion.TLSv1_2
+            tls_context.load_cert_chain(tls_cert, tls_key)
+            if socket_io.async_mode == 'eventlet':
+                listener = eventlet.listen((config['server']['host'], config['server']['port']))
+                eventlet.wsgi.server(tls_context.wrap_socket(listener, server_side=True), app)
+            else:
+                socket_io.run(app, host=config['server']['host'], port=config['server']['port'],
+                              ssl_context=tls_context)
+        else:
+            socket_io.run(app, host=config['server']['host'], port=config['server']['port'])
     finally:
         collector.clean_up()  # FIXME will not be called if in WSGI mode
