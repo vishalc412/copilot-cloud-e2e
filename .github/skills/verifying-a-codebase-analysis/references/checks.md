@@ -101,6 +101,8 @@ Done when every selected row has one verdict from the vocabulary table, and each
 
 For each sampled row, read the sentence, table row or step it supports, open the cited lines, and give one of the first five verdicts in the vocabulary table.
 
+- Judge what the cited lines do, not whether the statement's names appear in them. Finding the identifiers is not a verdict: a row you did not read is not judged. If the sample is too large for this session, judge fewer rows, record the rows left, and say so in Limits; never mark unread rows `Confirmed` (live Copilot run, 1 Dec 2026: about 350 of 797 rows were accepted by name match).
+
 - A true statement that leaves out something that matters is `Confirmed`, plus an `Omission` row.
 - A statement about what a document says: check the document says it, and whether the code agrees.
 - A statement of absence ("no retry"): search the component for the missing thing first. A statement citing a search: repeat the search.

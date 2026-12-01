@@ -59,6 +59,21 @@ VERDICT = re.compile(r"^\|[ \t]*Verdict[ \t]*\|[ \t]*(?:\*+[ \t]*)?(PASS AFTER C
 VERDICT_ROW = re.compile(r"^\|[ \t]*Verdict[ \t]*\|", re.M | re.I)
 REPORT_DATE = re.compile(r"^\|[ \t]*Date[ \t]*\|[ \t]*(\d{4}-\d{2}-\d{2}(?:[T ][\d:]{1,12})?)", re.M)
 FINGERPRINT_ROW = re.compile(r"^\|[ \t]*Analysis fingerprint[ \t]*\|[ \t]*`?([0-9a-f]{16})`?", re.M | re.I)
+# A component re-check may leave a correction only the coordinator can apply (components.md, the ledger) for the
+# assembly: "..., X of Y confirmed, Z deferred to the assembly" (live Copilot run, 1 Dec 2026, L12). Bounded.
+DEFERRED_LINE = re.compile(r"After corrections:[^\n]{0,300}?confirmed[ \t,;]{0,5}(?:and[ \t]{1,5})?(\d{1,6})[ \t]{1,10}"
+                           r"deferred to the assembly", re.I)
+
+
+def deferred_count(visible: str) -> int:
+    match = DEFERRED_LINE.search(visible)
+    return int(match.group(1)) if match else 0
+
+
+def component_report(path) -> bool:
+    return bool(path) and "/ledger/components/" in str(path).replace(os.sep, "/")
+
+
 RECHECK_LINE = re.compile(r"After corrections:[^\n]{0,300}?\b(\d{1,6})[ \t]{1,10}of[ \t]{1,10}(\d{1,6})[ \t]{1,10}confirmed", re.I)
 ACCURACY_ROW = re.compile(r"^\|[ \t]*Accuracy[^|\n]{0,200}\|[ \t]*(\d{1,3}(?:\.\d{1,6})?)[ \t]*%", re.M | re.I)
 RECHECK_MIN_ACCURACY = 95.0  # a re-check judges a bounded list: only after a round as accurate as a PASS needs
@@ -293,7 +308,8 @@ def report_facts(path):
                 if line.lstrip().startswith("|") and not re.match(r"^\|\s*(#|-{3}|none\s*\|)", line.strip(), re.I))
     return {"accuracy": accuracy, "noted": noted, "chained": chained, "verdict": verdict.upper() if verdict else "UNREADABLE (the report needs exactly one Verdict row, holding one verdict)", "date": date.group(1) if date else "", "majors": majors,
             "fingerprint": printed.group(1) if printed else None,
-            "recheck": (int(recheck.group(1)), int(recheck.group(2))) if recheck else None, "report": path}
+            "recheck": (int(recheck.group(1)), int(recheck.group(2))) if recheck else None, "report": path,
+            "deferred": deferred_count(visible) if component_report(path) else 0}
 
 
 def section(text, title):
@@ -311,6 +327,9 @@ def verdict_rejection(facts):
         return "no verification report"
     verdict = facts["verdict"]
     recheck = facts["recheck"]
+    deferred = facts.get("deferred", 0) if component_report(facts.get("report")) else 0
+    if recheck and deferred and recheck[0] + deferred <= recheck[1]:
+        recheck = (recheck[0] + deferred, recheck[1])  # deferred to the assembly counts as answered, in component scope only
     if verdict not in ("PASS", "PASS AFTER CORRECTIONS"):
         return "verdict %s" % verdict
     if recheck and recheck[0] > recheck[1]:
@@ -338,7 +357,10 @@ def trusted(facts, current):
         return "no", rejection
     verdict = facts["verdict"]
     open_items = ""
-    if facts["recheck"] and facts["recheck"][0] < facts["recheck"][1]:
+    if facts["recheck"] and facts.get("deferred") and component_report(facts.get("report")):
+        open_items = "; %d of %d earlier corrections confirmed, %d deferred to the assembly" % (
+            facts["recheck"] + (facts["deferred"],))
+    elif facts["recheck"] and facts["recheck"][0] < facts["recheck"][1]:
         # The verdict rule only allows an incomplete re-check on a full PASS with minor corrections.
         open_items = "; %d of %d earlier corrections confirmed, the rest re-listed as minor corrections" % facts["recheck"]
     if not facts["fingerprint"]:
