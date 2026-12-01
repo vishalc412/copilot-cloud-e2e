@@ -12,6 +12,7 @@ Applied from verification-report.md, fingerprint cb42008a833be1d5, of 2026-12-01
 | N-04 | `hld/03-integrations.md`, `reference/risks-and-surprises.md` | Documented the manager's rendered plain-HTTP monitor link as a browser link rather than a manager network call; corrected the frontend function anchor. | "`#human_size`" | `manager.py:21-25`, `static/js/app.js:49-66`, `lld/web-frontend/static__js__app.js.md:89-91` | Yes |
 | N-05 | `README.md`, `hld/01-system-context.md`, `hld/02-architecture.md` | Labeled Git remote edges with Git protocol and unspecified scheme/port, without claiming a transport scheme. | "git fetch and pull" | `repository.py:4-15` | Yes |
 | N-06 | `verification-report.md` | Removed the prior author-session verification artifact as requested; its auth-mode and bookkeeping findings are retained above as V-001 and V-002 for correction. Independent whole-repository verification is deferred to a separate post-merge session. | none | `app.py:59-75`, `ledger/coverage-report.md` | Yes |
+| N-07 | `README.md`, `progress.md`, `ledger/coverage-ledger.md`, `lld/monitor-app/app.md` | Documented 10 HTTP routes with 10 endpoint cards, explaining that the gate's 13 matches include 3 UI-route false positives in excluded minified vendor files; qualified all seven login-decorated route labels as enforced only in app mode. | "13 of 13 endpoint cards"; "13/13 route cards"; "Login-decorated HTTP route" | `app.py:59-75`, `app.py:90-181`, `manager.py:15-42`, `static/js/semantic.min.js:11`, `static/js/socket.io.min.js:6` | Yes |
 
 ## Statements added
 

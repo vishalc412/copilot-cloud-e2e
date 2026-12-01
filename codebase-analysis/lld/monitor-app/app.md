@@ -235,7 +235,7 @@ Source: `app.py:90-93` <!-- code: d3b5e31dfd1a -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/` |
+| Kind | Login-decorated HTTP route `/` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch (`app.py:90-92`). |
 | Calls | `app.send_static_file` (`app.py:93`). |
 | Inputs | No explicit arguments (`app.py:92`). |
@@ -258,7 +258,7 @@ Source: `app.py:96-105` <!-- code: c28f4fa818aa -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/config` |
+| Kind | Login-decorated HTTP route `/api/config` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch (`app.py:96-98`). |
 | Calls | `collector.get_static_info`, optionally `oauth.get_user` and `user.to_dict`, `jsonify` (`app.py:101-105`). |
 | Inputs | Global monitor/server configuration, static package info and optional OAuth user (`app.py:99-104`). |
@@ -292,7 +292,7 @@ Source: `app.py:108-117` <!-- code: dcdab8e49b91 -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/info` |
+| Kind | Login-decorated HTTP route `/api/info` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch; remote polling requests this path (`app.py:108-110`, `app.py:393-394`). |
 | Calls | `collector.get_static_info`, `_encrypt`, `Response`, `jsonify` (`app.py:111-117`). |
 | Inputs | Query argument `encrypted` and `request.remote_addr` (`app.py:113-116`). |
@@ -326,7 +326,7 @@ Source: `app.py:120-129` <!-- code: 6c8f4b17aee6 -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/status` |
+| Kind | Login-decorated HTTP route `/api/status` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch; remote polling requests this path (`app.py:120-122`, `app.py:388-390`). |
 | Calls | `collector.get_status`, `_encrypt`, `Response`, `jsonify` (`app.py:123-129`). |
 | Inputs | Query argument `encrypted` and `request.remote_addr` (`app.py:125-128`). |
@@ -360,7 +360,7 @@ Source: `app.py:132-141` <!-- code: 09316e472a15 -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/full_status` |
+| Kind | Login-decorated HTTP route `/api/full_status` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch; remote polling requests this path (`app.py:132-134`, `app.py:380-381`). |
 | Calls | `collector.get_full_status`, `_encrypt`, `Response`, `jsonify` (`app.py:135-141`). |
 | Inputs | Query argument `encrypted` and `request.remote_addr` (`app.py:137-140`). |
@@ -394,7 +394,7 @@ Source: `app.py:144-154` <!-- code: 14279f4a4033 -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/check_update` |
+| Kind | Login-decorated HTTP route `/api/check_update` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch (`app.py:144-146`). |
 | Calls | `_check_update`, logger, `jsonify` (`app.py:147-154`). |
 | Inputs | No explicit arguments (`app.py:146`). |
@@ -427,7 +427,7 @@ Source: `app.py:157-174` <!-- code: 48f963a3fb3d -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/self_update` |
+| Kind | Login-decorated HTTP route `/api/self_update` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch; `socket_update` requests the path on a remote host (`app.py:157-159`, `app.py:274-275`). |
 | Calls | `_check_update`, optionally `repository.pull`, `socket_io.start_background_task` with `_restart`, logger, `jsonify` (`app.py:160-174`). |
 | Inputs | Labels returned by `_check_update` (`app.py:162`). |

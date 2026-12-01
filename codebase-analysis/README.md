@@ -7,7 +7,9 @@ Status: DRAFT. Whole-system assembly and the coverage gate are complete; indepen
 | Depth | deep for all four components |
 | Version given by the user | Not specified |
 | Snapshot | 73 inventoried files, 7,165 source lines, 2026-12-01 |
-| Coverage | 28/28 source files with a page, 100.0% symbols, 100.0% routes, 2,294/2,294 citations (`coverage.py`, 2026-12-01; PASS); the inventory separately lists 36 source-file entries |
+| Coverage | 28/28 source files with a page, 100.0% symbols, 10/10 HTTP routes with endpoint cards, 2,308/2,308 citations (`coverage.py`, 2026-12-01; PASS); the inventory separately lists 36 source-file entries |
+
+The source defines 10 HTTP routes and all 10 have endpoint cards. The coverage gate reports 13 route matches because it also matches 3 UI-route strings in excluded minified vendor files (`static/js/semantic.min.js:11` twice and `static/js/socket.io.min.js:6`).
 | Produced with | Copilot Coding Agent; session model not recorded |
 | Diagrams | Static syntax pre-flight passed; not rendered because no Mermaid CLI is installed |
 
@@ -169,7 +171,7 @@ One line per analysis document, in reading order.
 | --- | --- |
 | Components / inventoried source-file entries / source lines | 4 / 36 / 7,165 |
 | Classes and functions documented / full cards | 243 symbols accounted for; 70 of 70 functions have full cards |
-| Routes documented | 13 of 13 endpoint cards |
+| Routes documented | 10 of 10 HTTP routes have endpoint cards |
 | Outside systems / data stores / tables / input files | See [integrations](hld/03-integrations.md) and [data dictionary](lld/data-dictionary.md); no first-party database schema found |
 | Flows traced / diagrams | 3 HLD end-to-end flows; 44 diagrams, including 5 mind maps and 15 sequence diagrams |
 | Business rules | 20 rows across the four component pages |
@@ -190,5 +192,9 @@ One line per analysis document, in reading order.
 <!-- cites repository.py@9971e377e10a3bc25ee3dca59457f1fc16379ab6 -->
 
 <!-- cites static/index.html@9aa2ad762e0f95e4083b9e16da838e5003e0f965 -->
+
+<!-- cites static/js/semantic.min.js@7efd12e18de2f755462cf80d71dd902f9c0a996b -->
+
+<!-- cites static/js/socket.io.min.js@7738dec17d5c0c701fb6c94b59f02706c3fab511 -->
 
 <!-- cites static/ui/home.html@9a3f00ce3739e0506a0a1ac3fceabdeeea121a52 -->

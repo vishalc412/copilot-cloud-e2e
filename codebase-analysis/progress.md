@@ -1,7 +1,7 @@
 # Progress
 
 Repository: copilot-cloud-e2e. Date: 2026-12-01. Depth: deep.
-Inventory: 73 files, 36 entries classified as source, 7,165 source lines, 243 symbols, 13 routes.
+Inventory: 73 files, 36 entries classified as source, 7,165 source lines, 243 symbols, 10 HTTP routes with 10 endpoint cards. The coverage gate also reports 13 route matches, including 3 false UI-route matches in excluded minified vendor files (`static/js/semantic.min.js:11` twice; `static/js/socket.io.min.js:6`).
 
 ## Scope
 
@@ -18,7 +18,7 @@ Components: all
 
 ## Next step
 
-Assembly is complete. Refresh the knowledge graph and analysis status after the requested documentation corrections. Whole-repository verification is reserved for a separate session after this pull request is merged.
+Assembly is complete; the knowledge graph and analysis status are refreshed. Whole-repository verification in a separate session after this pull request is merged is next.
 
 ## Sweep
 
@@ -64,7 +64,7 @@ The first-party matches describe HTTP and OAuth integration, REST requests, Sock
 
 ## Quality gate
 
-1. **Coverage:** PASS at deep depth: 28/28 source files with a page, 243/243 symbols, 70/70 full function cards, 13/13 route cards and 2,294/2,294 citations. The inventory separately records 36 entries classified as source; the coverage gate's source-file count is the subset it requires to have pages. The latest list has 31 mark-sweep candidates; the 30 previously reviewed candidates remain source-supported, and the added authentication-mode candidate is supported by `app.py:67-75`.
+1. **Coverage:** PASS at deep depth: 28/28 source files with a page, 243/243 symbols, 70/70 full function cards, 10/10 HTTP routes with endpoint cards and 2,308/2,308 citations. The coverage gate reports 13 route matches because it also matches 3 UI-route strings in excluded minified vendor files (`static/js/semantic.min.js:11` twice; `static/js/socket.io.min.js:6`). The inventory separately records 36 entries classified as source; the coverage gate's source-file count is the subset it requires to have pages. The latest list has 38 mark-sweep candidates: 30 previously reviewed candidates, the authentication-mode candidate, and seven repeated route labels; all are source-supported by their citations.
 2. **Depth audit:** PASS. The largest source files and their cards were reviewed for branch, value, field, call and error-path coverage; `loggers.py` and `repository.py` were also spot-checked. No further card or route defects were identified.
 3. **Reader test:** PASS; all 15 answers above name the analysis page or source evidence used.
 4. **Diagrams:** PASS by static pre-flight: 44 diagrams, five mind maps, maximum 19 flowchart nodes and 38 mind-map leaves. Required deployment, pipeline, data-model and lifecycle diagrams do not apply because the repository defines no corresponding manifests, schema or code-managed lifecycle. No Mermaid renderer was installed, so diagrams were not rendered.
@@ -94,6 +94,8 @@ The first-party matches describe HTTP and OAuth integration, REST requests, Sock
 <!-- cites static/js/app.js@8eda678b61802d475d69d150b02c62d2b9b7447f -->
 
 <!-- cites static/js/semantic.min.js@7efd12e18de2f755462cf80d71dd902f9c0a996b -->
+
+<!-- cites static/js/socket.io.min.js@7738dec17d5c0c701fb6c94b59f02706c3fab511 -->
 
 <!-- cites static/ui/footer.html@813d9c4d1f9f677b286dca6c8c019564e3083493 -->
 

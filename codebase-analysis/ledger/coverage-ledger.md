@@ -38,9 +38,15 @@ Depth: deep. Snapshot: 73 files, 2026-12-01. Inventory: `ledger/inventory.json` 
 | Source files with a page | 28 | 28 | 100.0% | 100% |
 | Symbols accounted for | 243 | 243 | 100.0% | 100% |
 | Functions with a full card (>= 1 lines) | 70 | 70 | 100.0% | 100% |
-| Routes with an endpoint card | 13 | 13 | 100.0% | 100% |
-| Citations that resolve | 2294 | 2294 | 100.0% | 100% |
+| HTTP routes with an endpoint card | 10 | 10 | 100.0% | 100% |
+| Citations that resolve | 2308 | 2308 | 100.0% | 100% |
 | Branch lines cited in their card | 177 | 177 | 100.0% | 95% |
 | Same-file calls drawn in call graphs | 30 | 30 | 100.0% | 95% |
 | LLD pages with knowledge-graph front matter | 32 | 32 | 100.0% | 100% |
 | Calls into other components cited on the calling card | 9 | 9 | 100.0% | 100% |
+
+The coverage gate detects 13 route matches; 3 are false UI-route matches in excluded minified vendor files (`static/js/semantic.min.js:11` twice and `static/js/socket.io.min.js:6`). The source defines 10 HTTP routes, all with endpoint cards.
+
+<!-- cites static/js/semantic.min.js@7efd12e18de2f755462cf80d71dd902f9c0a996b -->
+
+<!-- cites static/js/socket.io.min.js@7738dec17d5c0c701fb6c94b59f02706c3fab511 -->
