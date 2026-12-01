@@ -1,3 +1,4 @@
+import _thread
 import base64
 import gzip
 import json
@@ -17,6 +18,7 @@ from flask_socketio import SocketIO, emit, join_room, leave_room
 import collector
 import loggers
 import repository
+import tls_support
 
 logger = loggers.get_logger(__name__)
 
@@ -57,6 +59,31 @@ if tls_cert or (public_url and public_url.lower().startswith('https://')):
 
 socket_io = SocketIO(app, cors_allowed_origins='*')
 session = requests.session()
+
+# Mutual TLS (migration rows HTTP-003 and HTTP-004; see tls_support.py and the README).
+# Producer (monitor.mode "node"): the node routes the monitor calls refuse a caller whose certificate CN is not on the
+# allowlist when TLS_ALLOWLIST_ENFORCE is true. Consumer (monitor.mode "app"): the calls to nodes use the scheme,
+# CA bundle and client certificate configured under "node_client".
+# Endpoint names of the routes the monitor calls on a node: /api/info, /api/status, /api/full_status, /api/self_update.
+_NODE_ENFORCED_ENDPOINTS = ('get_static_info', 'get_status', 'get_full_status', 'self_update')
+node_tls = None
+node_client = None
+tls_client_ca = None
+try:
+    if config['monitor']['mode'] == 'node':
+        node_tls, tls_stage, tls_plan, tls_client_ca = tls_support.node_tls_from_config(
+            config, os.environ, _NODE_ENFORCED_ENDPOINTS, warn=logger.warning)
+        node_tls.log_error = logger.error
+    else:
+        node_client = tls_support.NodeClient.from_config(config)
+        tls_stage = tls_support.read_stage_settings(os.environ)
+        tls_plan = tls_support.plan_listeners(config['server'], tls_stage)
+        if tls_stage.client_auth != 'off' or tls_stage.enforce:
+            logger.warning('TLS_CLIENT_AUTH and TLS_ALLOWLIST_ENFORCE are ignored in app mode: the browser listener '
+                           'never asks for a client certificate')
+except tls_support.TlsConfigError as tls_error:
+    print('TLS configuration error: %s' % tls_error)
+    exit(1)
 
 clients = {}
 clients_lock = threading.Lock()
@@ -102,6 +129,16 @@ def _decrypt(content):
     zipped = _crypt.decrypt(base64.urlsafe_b64encode(content))
     raw = gzip.decompress(zipped)
     return json.loads(raw.decode('utf-8'))
+
+
+if node_tls is not None:
+    @app.before_request
+    def _tls_filter():
+        # one access-log line per request, then the allowlist on the routes the monitor calls
+        verdict = node_tls.inspect(request.environ, request.endpoint, request.path,
+                                   request.headers.get(tls_support.PROBE_HEADER))
+        if verdict is not None:
+            return jsonify(error=verdict[1]), verdict[0]
 
 
 @app.route('/')
@@ -453,10 +490,8 @@ def _get_remote_data(host, path, timeout, encrypted):
     response = None
     data = None
     try:
-        url = "http://%s:%d%s" % (address, port_num, path)
-        if encrypted:
-            url += '?encrypted=1'
-        response = session.get(url, timeout=timeout)
+        url, options = node_client.request_for(host, address, port_num, path, encrypted)
+        response = session.get(url, timeout=timeout, **options)
     except Exception as e:
         data = {
             "error": {
@@ -502,29 +537,90 @@ def _get_remote_data(host, path, timeout, encrypted):
 
 collector.init()
 
+def _build_tls_context(context_class):
+    context = context_class(ssl.PROTOCOL_TLS_SERVER)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    context.load_cert_chain(tls_cert, tls_key)
+    if node_tls is not None:
+        # a node asks callers for a client certificate (want or need) and verifies it against the CA bundle
+        tls_support.apply_client_auth(context, node_tls.stage.client_auth, tls_client_ca)
+    return context
+
+
+def _serve_eventlet(host):
+    import eventlet
+    import eventlet.wsgi
+    from eventlet.green import ssl as green_ssl
+
+    protocol = eventlet.wsgi.HttpProtocol
+    if node_tls is not None:
+        class PeerProtocol(eventlet.wsgi.HttpProtocol):
+            def get_environ(self):
+                # self.request is the accepted socket: an SSL socket carries the verified client certificate
+                environ = super().get_environ()
+                environ['tls.peer'] = tls_support.peer_identity(self.request)
+                return environ
+
+        protocol = PeerProtocol
+
+    def listen(port):
+        # resolve the address family like SocketIO.run does, so an IPv6 host such as '::' works
+        addresses = socket.getaddrinfo(host, port)
+        if not addresses:
+            raise RuntimeError('Could not resolve host to a valid address')
+        return eventlet.listen(addresses[0][4], addresses[0][0])
+
+    plain = listen(tls_plan.plain_port) if tls_plan.plain_port is not None else None
+    if tls_plan.tls_port is None:
+        eventlet.wsgi.server(plain, app, protocol=protocol)
+        return
+    tls_socket = _build_tls_context(green_ssl.SSLContext).wrap_socket(listen(tls_plan.tls_port), server_side=True)
+    if plain is not None:
+        eventlet.spawn(eventlet.wsgi.server, plain, app, protocol=protocol)  # the old plain port, until stage 6
+    eventlet.wsgi.server(tls_socket, app, protocol=protocol)
+
+
+def _serve_threading(host):
+    from werkzeug.serving import WSGIRequestHandler, make_server
+
+    options = {}
+    if node_tls is not None:
+        class PeerRequestHandler(WSGIRequestHandler):
+            def make_environ(self):
+                # self.connection is the accepted socket: an SSL socket carries the verified client certificate
+                environ = super().make_environ()
+                environ['tls.peer'] = tls_support.peer_identity(self.connection)
+                return environ
+
+        options['request_handler'] = PeerRequestHandler
+
+    if tls_plan.tls_port is None:
+        socket_io.run(app, host=host, port=tls_plan.plain_port, **options)
+        return
+    if tls_plan.plain_port is not None:
+        plain_server = make_server(host, tls_plan.plain_port, app, threaded=True, **options)  # binds now
+
+        def run_plain():
+            try:
+                plain_server.serve_forever()
+            except Exception:
+                logger.exception('[TLS] The plain HTTP listener stopped')
+                _thread.interrupt_main()  # never keep running with half the listeners
+
+        threading.Thread(target=run_plain, name='plain-http-listener', daemon=True).start()
+    socket_io.run(app, host=host, port=tls_plan.tls_port, ssl_context=_build_tls_context(ssl.SSLContext), **options)
+
+
 if __name__ == '__main__':
     try:
-        if tls_cert:
-            if socket_io.async_mode == 'eventlet':
-                import eventlet
-                import eventlet.wsgi
-                from eventlet.green import ssl as green_ssl
-                tls_context = green_ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-            else:
-                tls_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-            tls_context.minimum_version = ssl.TLSVersion.TLSv1_2
-            tls_context.load_cert_chain(tls_cert, tls_key)
-            if socket_io.async_mode == 'eventlet':
-                # resolve the address family like SocketIO.run does, so an IPv6 host such as '::' works
-                addresses = socket.getaddrinfo(config['server']['host'], config['server']['port'])
-                if not addresses:
-                    raise RuntimeError('Could not resolve host to a valid address')
-                listener = eventlet.listen(addresses[0][4], addresses[0][0])
-                eventlet.wsgi.server(tls_context.wrap_socket(listener, server_side=True), app)
-            else:
-                socket_io.run(app, host=config['server']['host'], port=config['server']['port'],
-                              ssl_context=tls_context)
+        host = config['server']['host']
+        logger.info('[TLS] Listeners: TLS port=%s, plain HTTP port=%s' % (tls_plan.tls_port, tls_plan.plain_port))
+        if not tls_cert and not (node_tls is not None and node_tls.access_log_path):
+            # plain HTTP only and nothing to log: exactly the listener this service always had
+            socket_io.run(app, host=host, port=config['server']['port'])
+        elif socket_io.async_mode == 'eventlet':
+            _serve_eventlet(host)
         else:
-            socket_io.run(app, host=config['server']['host'], port=config['server']['port'])
+            _serve_threading(host)
     finally:
         collector.clean_up()  # FIXME will not be called if in WSGI mode

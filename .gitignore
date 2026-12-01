@@ -5,3 +5,9 @@ __pycache__
 config.json
 supervisor-conf
 oauth.config.json
+tls-migration/local/
+
+# TLS migration evidence that embeds the developer machine's hardware details (the body of /api/info: processor, memory, disks).
+# It stays on the developer machine; hand it to the verification judge from there.
+tls-migration/evidence/behaviour-before.json
+tls-migration/evidence/probes.json

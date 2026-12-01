@@ -1,3 +1,7 @@
 | date | skill | source | kind of slip | what was wrong | how it was caught | lesson id |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-01 | migrating-service-calls-to-tls | session | nothing corrected | nothing was corrected in this planning session (steps 1 to 3) | n/a | n/a |
+| 2026-12-01 | migrating-service-calls-to-tls | session (stand-in, step 6 run 1) | guardrail broke: git commands | three read-only git commands were run (status, log, diff stat) although the guardrails forbid git even to look | noticed by the session itself while writing the records | TS-L11 |
+| 2026-12-01 | migrating-service-calls-to-tls | check.sh static run, E2 | test held literal plain URLs | the new unit test file asserted two plain http URLs with hosts and the gate listed both as in-scope plain HTTP | E2 of the static run | n/a |
+| 2026-12-01 | migrating-service-calls-to-tls | check.sh static run, E6 | gate reader fails on a JSON config | without PyYAML the gate could not parse the pretty-printed node config and E6 stopped with an error instead of a result | E6 of the static run | n/a |
+| 2026-12-01 | migrating-service-calls-to-tls | task text against the gate | stage-variable words differ | the task named off, optional and required for the client auth variable, E12 accepts only want and need as written values, so the env file writes want and the code accepts both vocabularies | reading check_gate.py before writing the env file | n/a |
