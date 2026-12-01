@@ -1,0 +1,9339 @@
+{
+ "generated": "2026-12-01T08:27:17",
+ "tool": "analyzing-a-codebase/scripts/inventory.py 1.8.0",
+ "totals": {
+  "files": 73,
+  "source_files": 36,
+  "source_lines": 7165,
+  "symbols": 243,
+  "routes": 13,
+  "by_kind": {
+   "other": 30,
+   "doc": 3,
+   "source": 36,
+   "config": 3,
+   "build": 1
+  }
+ },
+ "excluded": [
+  {
+   "path": ".git",
+   "reason": "generated, vendored or tool folder"
+  },
+  {
+   "path": "codebase-analysis",
+   "reason": "the analysis output"
+  },
+  {
+   "path": ".github/skills/analyzing-a-codebase",
+   "reason": "this toolkit"
+  },
+  {
+   "path": ".github/skills/discovering-http-communication",
+   "reason": "this toolkit"
+  },
+  {
+   "path": ".github/skills/migrating-http-to-https",
+   "reason": "this toolkit"
+  },
+  {
+   "path": ".github/skills/reviewing-codebase-shortcomings",
+   "reason": "this toolkit"
+  },
+  {
+   "path": ".github/skills/verifying-a-codebase-analysis",
+   "reason": "this toolkit"
+  }
+ ],
+ "files": [
+  {
+   "path": ".gitignore",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 7,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": ".gitmodules",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 3,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "LICENSE.md",
+   "kind": "doc",
+   "lang": null,
+   "binary": false,
+   "lines": 21,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "README.md",
+   "kind": "doc",
+   "lang": null,
+   "binary": false,
+   "lines": 12,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "README.upstream.md",
+   "kind": "doc",
+   "lang": null,
+   "binary": false,
+   "lines": 155,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "app.py",
+   "kind": "source",
+   "lang": "python",
+   "binary": false,
+   "lines": 492,
+   "symbols": [
+    {
+     "name": "_dummy_requires_login",
+     "qualname": "_dummy_requires_login",
+     "kind": "function",
+     "start": 59,
+     "end": 64,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "wraps",
+       "line": 60
+      },
+      {
+       "name": "f",
+       "line": 62
+      }
+     ]
+    },
+    {
+     "name": "_encrypt",
+     "qualname": "_encrypt",
+     "kind": "function",
+     "start": 78,
+     "end": 81,
+     "size": 4,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "().encode",
+       "line": 79
+      },
+      {
+       "name": "json.dumps",
+       "line": 79
+      },
+      {
+       "name": "gzip.compress",
+       "line": 80
+      },
+      {
+       "name": "base64.urlsafe_b64decode",
+       "line": 81
+      },
+      {
+       "name": "_crypt.encrypt",
+       "line": 81
+      }
+     ]
+    },
+    {
+     "name": "_decrypt",
+     "qualname": "_decrypt",
+     "kind": "function",
+     "start": 84,
+     "end": 87,
+     "size": 4,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_crypt.decrypt",
+       "line": 85
+      },
+      {
+       "name": "base64.urlsafe_b64encode",
+       "line": 85
+      },
+      {
+       "name": "gzip.decompress",
+       "line": 86
+      },
+      {
+       "name": "json.loads",
+       "line": 87
+      },
+      {
+       "name": "raw.decode",
+       "line": 87
+      }
+     ]
+    },
+    {
+     "name": "index",
+     "qualname": "index",
+     "kind": "function",
+     "start": 90,
+     "end": 93,
+     "size": 4,
+     "decorators": [
+      "app.route",
+      "requires_login"
+     ],
+     "branches": [],
+     "calls": [
+      {
+       "name": "app.send_static_file",
+       "line": 93
+      }
+     ]
+    },
+    {
+     "name": "get_config",
+     "qualname": "get_config",
+     "kind": "function",
+     "start": 96,
+     "end": 105,
+     "size": 10,
+     "decorators": [
+      "app.route",
+      "requires_login"
+     ],
+     "branches": [
+      {
+       "kind": "ternary",
+       "line": 102,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 103,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "dict",
+       "line": 99
+      },
+      {
+       "name": "collector.get_static_info",
+       "line": 101
+      },
+      {
+       "name": "oauth.get_user",
+       "line": 102
+      },
+      {
+       "name": "user.to_dict",
+       "line": 104
+      },
+      {
+       "name": "jsonify",
+       "line": 105
+      }
+     ]
+    },
+    {
+     "name": "get_static_info",
+     "qualname": "get_static_info",
+     "kind": "function",
+     "start": 108,
+     "end": 117,
+     "size": 10,
+     "decorators": [
+      "app.route",
+      "requires_login"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 113,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 115,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "collector.get_static_info",
+       "line": 111
+      },
+      {
+       "name": "request.args.get",
+       "line": 113
+      },
+      {
+       "name": "Response",
+       "line": 114
+      },
+      {
+       "name": "_encrypt",
+       "line": 114
+      },
+      {
+       "name": "jsonify",
+       "line": 116
+      }
+     ]
+    },
+    {
+     "name": "get_status",
+     "qualname": "get_status",
+     "kind": "function",
+     "start": 120,
+     "end": 129,
+     "size": 10,
+     "decorators": [
+      "app.route",
+      "requires_login"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 125,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 127,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "collector.get_status",
+       "line": 123
+      },
+      {
+       "name": "request.args.get",
+       "line": 125
+      },
+      {
+       "name": "Response",
+       "line": 126
+      },
+      {
+       "name": "_encrypt",
+       "line": 126
+      },
+      {
+       "name": "jsonify",
+       "line": 128
+      }
+     ]
+    },
+    {
+     "name": "get_full_status",
+     "qualname": "get_full_status",
+     "kind": "function",
+     "start": 132,
+     "end": 141,
+     "size": 10,
+     "decorators": [
+      "app.route",
+      "requires_login"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 137,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 139,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "collector.get_full_status",
+       "line": 135
+      },
+      {
+       "name": "request.args.get",
+       "line": 137
+      },
+      {
+       "name": "Response",
+       "line": 138
+      },
+      {
+       "name": "_encrypt",
+       "line": 138
+      },
+      {
+       "name": "jsonify",
+       "line": 140
+      }
+     ]
+    },
+    {
+     "name": "check_update",
+     "qualname": "check_update",
+     "kind": "function",
+     "start": 144,
+     "end": 154,
+     "size": 11,
+     "decorators": [
+      "app.route",
+      "requires_login"
+     ],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 151,
+       "detail": "Exception"
+      }
+     ],
+     "calls": [
+      {
+       "name": "logger.info",
+       "line": 147
+      },
+      {
+       "name": "_check_update",
+       "line": 149
+      },
+      {
+       "name": "jsonify",
+       "line": 150
+      },
+      {
+       "name": "str",
+       "line": 152
+      },
+      {
+       "name": "logger.error",
+       "line": 153
+      }
+     ]
+    },
+    {
+     "name": "self_update",
+     "qualname": "self_update",
+     "kind": "function",
+     "start": 157,
+     "end": 174,
+     "size": 18,
+     "decorators": [
+      "app.route",
+      "requires_login"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 163,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 166,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 169,
+       "detail": "Exception"
+      }
+     ],
+     "calls": [
+      {
+       "name": "logger.info",
+       "line": 160
+      },
+      {
+       "name": "_check_update",
+       "line": 162
+      },
+      {
+       "name": "socket_io.start_background_task",
+       "line": 168
+      },
+      {
+       "name": "jsonify",
+       "line": 165
+      },
+      {
+       "name": "repository.pull",
+       "line": 167
+      },
+      {
+       "name": "str",
+       "line": 170
+      },
+      {
+       "name": "logger.error",
+       "line": 171
+      }
+     ]
+    },
+    {
+     "name": "self_restart",
+     "qualname": "self_restart",
+     "kind": "function",
+     "start": 177,
+     "end": 181,
+     "size": 5,
+     "decorators": [
+      "app.route"
+     ],
+     "branches": [],
+     "calls": [
+      {
+       "name": "logger.info",
+       "line": 179
+      },
+      {
+       "name": "socket_io.start_background_task",
+       "line": 180
+      },
+      {
+       "name": "jsonify",
+       "line": 181
+      }
+     ]
+    },
+    {
+     "name": "socket_connect",
+     "qualname": "socket_connect",
+     "kind": "function",
+     "start": 184,
+     "end": 221,
+     "size": 38,
+     "decorators": [
+      "socket_io.on"
+     ],
+     "branches": [
+      {
+       "kind": "ternary",
+       "line": 187,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 188,
+       "detail": "oauth.OAuthError"
+      },
+      {
+       "kind": "if",
+       "line": 195,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 197,
+       "detail": ""
+      },
+      {
+       "kind": "ternary",
+       "line": 204,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 211,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 213,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 219,
+       "detail": "socket.herror"
+      }
+     ],
+     "calls": [
+      {
+       "name": "oauth.get_user",
+       "line": 187
+      },
+      {
+       "name": "get",
+       "line": 195
+      },
+      {
+       "name": "request.headers.get",
+       "line": 199
+      },
+      {
+       "name": "logger.info",
+       "line": 208
+      },
+      {
+       "name": "request.environ.get",
+       "line": 196
+      },
+      {
+       "name": "user.to_dict",
+       "line": 204
+      },
+      {
+       "name": "socket_io.start_background_task",
+       "line": 212
+      },
+      {
+       "name": "len",
+       "line": 209
+      },
+      {
+       "name": "emit",
+       "line": 214
+      },
+      {
+       "name": "collector.get_static_info",
+       "line": 216
+      },
+      {
+       "name": "socket.gethostbyaddr",
+       "line": 218
+      },
+      {
+       "name": "socket_io.emit",
+       "line": 221
+      }
+     ]
+    },
+    {
+     "name": "socket_disconnect",
+     "qualname": "socket_disconnect",
+     "kind": "function",
+     "start": 224,
+     "end": 232,
+     "size": 9,
+     "decorators": [
+      "socket_io.on"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 228,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 230,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "logger.info",
+       "line": 232
+      },
+      {
+       "name": "socket_io.emit",
+       "line": 231
+      },
+      {
+       "name": "len",
+       "line": 232
+      }
+     ]
+    },
+    {
+     "name": "socket_enable_full_status",
+     "qualname": "socket_enable_full_status",
+     "kind": "function",
+     "start": 235,
+     "end": 244,
+     "size": 10,
+     "decorators": [
+      "socket_io.on"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 237,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "join_room",
+       "line": 238
+      },
+      {
+       "name": "len",
+       "line": 239
+      },
+      {
+       "name": "logger.info",
+       "line": 240
+      },
+      {
+       "name": "get",
+       "line": 239
+      }
+     ]
+    },
+    {
+     "name": "socket_disable_full_status",
+     "qualname": "socket_disable_full_status",
+     "kind": "function",
+     "start": 247,
+     "end": 258,
+     "size": 12,
+     "decorators": [
+      "socket_io.on"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 249,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "leave_room",
+       "line": 250
+      },
+      {
+       "name": "len",
+       "line": 251
+      },
+      {
+       "name": "logger.info",
+       "line": 252
+      },
+      {
+       "name": "get",
+       "line": 251
+      }
+     ]
+    },
+    {
+     "name": "socket_update",
+     "qualname": "socket_update",
+     "kind": "function",
+     "start": 261,
+     "end": 308,
+     "size": 48,
+     "decorators": [
+      "socket_io.on"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 263,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 267,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 268,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 269,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 272,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 274,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 276,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 277,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 281,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 283,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 286,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 288,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 291,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 296,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "logger.error",
+       "line": 264
+      },
+      {
+       "name": "_get_remote_data",
+       "line": 275
+      },
+      {
+       "name": "result.get",
+       "line": 276
+      },
+      {
+       "name": "emit",
+       "line": 308
+      },
+      {
+       "name": "range",
+       "line": 283
+      },
+      {
+       "name": "time.sleep",
+       "line": 284
+      },
+      {
+       "name": "host_info.get",
+       "line": 285
+      }
+     ]
+    },
+    {
+     "name": "gen_sec_secret",
+     "qualname": "gen_sec_secret",
+     "kind": "function",
+     "start": 311,
+     "end": 317,
+     "size": 7,
+     "decorators": [
+      "app.cli.command"
+     ],
+     "branches": [],
+     "calls": [
+      {
+       "name": "secrets.token_bytes",
+       "line": 315
+      },
+      {
+       "name": "base64.urlsafe_b64encode",
+       "line": 316
+      },
+      {
+       "name": "print",
+       "line": 317
+      },
+      {
+       "name": "encoded.decode",
+       "line": 317
+      }
+     ]
+    },
+    {
+     "name": "_check_update",
+     "qualname": "_check_update",
+     "kind": "function",
+     "start": 320,
+     "end": 325,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "repository.fetch",
+       "line": 321
+      },
+      {
+       "name": "collector.get_static_info",
+       "line": 324
+      }
+     ]
+    },
+    {
+     "name": "_restart",
+     "qualname": "_restart",
+     "kind": "function",
+     "start": 328,
+     "end": 331,
+     "size": 4,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "time.sleep",
+       "line": 329
+      },
+      {
+       "name": "logger.info",
+       "line": 330
+      },
+      {
+       "name": "requests.get",
+       "line": 331
+      }
+     ]
+    },
+    {
+     "name": "_status_worker",
+     "qualname": "_status_worker",
+     "kind": "function",
+     "start": 334,
+     "end": 362,
+     "size": 29,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 343,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 345,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 349,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 356,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "logger.info",
+       "line": 336
+      },
+      {
+       "name": "min",
+       "line": 340
+      },
+      {
+       "name": "time.time",
+       "line": 344
+      },
+      {
+       "name": "_collect_remote_status",
+       "line": 346
+      },
+      {
+       "name": "socket_io.server.manager.rooms.get",
+       "line": 348
+      },
+      {
+       "name": "socket_io.sleep",
+       "line": 357
+      },
+      {
+       "name": "logger.warning",
+       "line": 359
+      },
+      {
+       "name": "rooms.get",
+       "line": 349
+      },
+      {
+       "name": "collector.get_full_status",
+       "line": 350
+      },
+      {
+       "name": "socket_io.emit",
+       "line": 351
+      },
+      {
+       "name": "collector.get_status",
+       "line": 354
+      }
+     ]
+    },
+    {
+     "name": "_collect_remote_status",
+     "qualname": "_collect_remote_status",
+     "kind": "function",
+     "start": 365,
+     "end": 430,
+     "size": 66,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 372,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 373,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 376,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 378,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 380,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 382,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 393,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 397,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 398,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 407,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 410,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 412,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 413,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 415,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 417,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 425,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 427,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 429,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "socket_io.server.manager.rooms.get",
+       "line": 369
+      },
+      {
+       "name": "time.time",
+       "line": 371
+      },
+      {
+       "name": "host_retry.get",
+       "line": 375
+      },
+      {
+       "name": "host_info.get",
+       "line": 392
+      },
+      {
+       "name": "full_status_map.items",
+       "line": 417
+      },
+      {
+       "name": "info_map.clear",
+       "line": 419
+      },
+      {
+       "name": "status_map.clear",
+       "line": 420
+      },
+      {
+       "name": "full_status_map.clear",
+       "line": 421
+      },
+      {
+       "name": "rooms.get",
+       "line": 378
+      },
+      {
+       "name": "_get_remote_data",
+       "line": 381
+      },
+      {
+       "name": "socket_io.emit",
+       "line": 414
+      },
+      {
+       "name": "min",
+       "line": 399
+      }
+     ]
+    },
+    {
+     "name": "_get_remote_data",
+     "qualname": "_get_remote_data",
+     "kind": "function",
+     "start": 433,
+     "end": 483,
+     "size": 51,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 440,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 443,
+       "detail": "Exception"
+      },
+      {
+       "kind": "if",
+       "line": 451,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 452,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 463,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 467,
+       "detail": "InvalidToken"
+      },
+      {
+       "kind": "except",
+       "line": 475,
+       "detail": "Exception"
+      }
+     ],
+     "calls": [
+      {
+       "name": "host.get",
+       "line": 434
+      },
+      {
+       "name": "session.get",
+       "line": 442
+      },
+      {
+       "name": "str",
+       "line": 448
+      },
+      {
+       "name": "_decrypt",
+       "line": 464
+      },
+      {
+       "name": "json.loads",
+       "line": 466
+      },
+      {
+       "name": "content.decode",
+       "line": 466
+      }
+     ]
+    },
+    {
+     "name": "(imports)",
+     "qualname": "(imports)",
+     "kind": "imports",
+     "start": 0,
+     "end": 0,
+     "size": 0,
+     "decorators": [],
+     "imports": [
+      {
+       "module": "base64",
+       "name": null,
+       "as": "base64",
+       "line": 1
+      },
+      {
+       "module": "gzip",
+       "name": null,
+       "as": "gzip",
+       "line": 2
+      },
+      {
+       "module": "json",
+       "name": null,
+       "as": "json",
+       "line": 3
+      },
+      {
+       "module": "os",
+       "name": null,
+       "as": "os",
+       "line": 4
+      },
+      {
+       "module": "socket",
+       "name": null,
+       "as": "socket",
+       "line": 5
+      },
+      {
+       "module": "threading",
+       "name": null,
+       "as": "threading",
+       "line": 6
+      },
+      {
+       "module": "time",
+       "name": null,
+       "as": "time",
+       "line": 7
+      },
+      {
+       "module": "functools",
+       "name": "wraps",
+       "as": "wraps",
+       "line": 8
+      },
+      {
+       "module": "requests",
+       "name": null,
+       "as": "requests",
+       "line": 10
+      },
+      {
+       "module": "cryptography.fernet",
+       "name": "Fernet",
+       "as": "Fernet",
+       "line": 11
+      },
+      {
+       "module": "cryptography.fernet",
+       "name": "InvalidToken",
+       "as": "InvalidToken",
+       "line": 11
+      },
+      {
+       "module": "flask",
+       "name": "Flask",
+       "as": "Flask",
+       "line": 12
+      },
+      {
+       "module": "flask",
+       "name": "jsonify",
+       "as": "jsonify",
+       "line": 12
+      },
+      {
+       "module": "flask",
+       "name": "request",
+       "as": "request",
+       "line": 12
+      },
+      {
+       "module": "flask",
+       "name": "Response",
+       "as": "Response",
+       "line": 12
+      },
+      {
+       "module": "flask_socketio",
+       "name": "SocketIO",
+       "as": "SocketIO",
+       "line": 13
+      },
+      {
+       "module": "flask_socketio",
+       "name": "emit",
+       "as": "emit",
+       "line": 13
+      },
+      {
+       "module": "flask_socketio",
+       "name": "join_room",
+       "as": "join_room",
+       "line": 13
+      },
+      {
+       "module": "flask_socketio",
+       "name": "leave_room",
+       "as": "leave_room",
+       "line": 13
+      },
+      {
+       "module": "collector",
+       "name": null,
+       "as": "collector",
+       "line": 15
+      },
+      {
+       "module": "loggers",
+       "name": null,
+       "as": "loggers",
+       "line": 16
+      },
+      {
+       "module": "repository",
+       "name": null,
+       "as": "repository",
+       "line": 17
+      },
+      {
+       "module": "auth_connect",
+       "name": "oauth",
+       "as": "oauth",
+       "line": 68
+      },
+      {
+       "module": "auth_connect.oauth",
+       "name": "requires_login",
+       "as": "requires_login",
+       "line": 69
+      },
+      {
+       "module": "secrets",
+       "name": null,
+       "as": "secrets",
+       "line": 314
+      }
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/",
+     "handler": "index",
+     "handler_start": 90,
+     "line": 90
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/config",
+     "handler": "get_config",
+     "handler_start": 96,
+     "line": 96
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/info",
+     "handler": "get_static_info",
+     "handler_start": 108,
+     "line": 108
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/status",
+     "handler": "get_status",
+     "handler_start": 120,
+     "line": 120
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/full_status",
+     "handler": "get_full_status",
+     "handler_start": 132,
+     "line": 132
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/check_update",
+     "handler": "check_update",
+     "handler_start": 144,
+     "line": 144
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/self_update",
+     "handler": "self_update",
+     "handler_start": 157,
+     "line": 157
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/self_restart",
+     "handler": "self_restart",
+     "handler_start": 177,
+     "line": 177
+    }
+   ]
+  },
+  {
+   "path": "collector.py",
+   "kind": "source",
+   "lang": "python",
+   "binary": false,
+   "lines": 549,
+   "symbols": [
+    {
+     "name": "init",
+     "qualname": "init",
+     "kind": "function",
+     "start": 26,
+     "end": 47,
+     "size": 22,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 37,
+       "detail": "pynvml.NVMLError"
+      },
+      {
+       "kind": "except",
+       "line": 45,
+       "detail": "pyacl.ACLError"
+      }
+     ],
+     "calls": [
+      {
+       "name": "_update_package_info",
+       "line": 29
+      },
+      {
+       "name": "_update_platform_info",
+       "line": 30
+      },
+      {
+       "name": "_update_psutil_static_info",
+       "line": 31
+      },
+      {
+       "name": "pynvml.nvmlInit",
+       "line": 33
+      },
+      {
+       "name": "logger.info",
+       "line": 35
+      },
+      {
+       "name": "_update_nvml_static_info",
+       "line": 36
+      },
+      {
+       "name": "logger.warning",
+       "line": 38
+      },
+      {
+       "name": "str",
+       "line": 38
+      },
+      {
+       "name": "pyacl.acl_init",
+       "line": 41
+      },
+      {
+       "name": "_update_acl_static_info",
+       "line": 44
+      }
+     ]
+    },
+    {
+     "name": "clean_up",
+     "qualname": "clean_up",
+     "kind": "function",
+     "start": 50,
+     "end": 73,
+     "size": 24,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 54,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 58,
+       "detail": "pynvml.NVMLError"
+      },
+      {
+       "kind": "if",
+       "line": 63,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 67,
+       "detail": "pyacl.ACLError"
+      }
+     ],
+     "calls": [
+      {
+       "name": "pynvml.nvmlShutdown",
+       "line": 56
+      },
+      {
+       "name": "logger.info",
+       "line": 57
+      },
+      {
+       "name": "logger.error",
+       "line": 59
+      },
+      {
+       "name": "str",
+       "line": 59
+      },
+      {
+       "name": "pyacl.acl_shutdown",
+       "line": 65
+      }
+     ]
+    },
+    {
+     "name": "get_static_info",
+     "qualname": "get_static_info",
+     "kind": "function",
+     "start": 76,
+     "end": 77,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "copy",
+       "line": 77
+      }
+     ]
+    },
+    {
+     "name": "get_status",
+     "qualname": "get_status",
+     "kind": "function",
+     "start": 80,
+     "end": 86,
+     "size": 7,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 82,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 84,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "_get_status_psutil",
+       "line": 81
+      },
+      {
+       "name": "_get_status_nvml",
+       "line": 83
+      },
+      {
+       "name": "_get_status_acl",
+       "line": 85
+      }
+     ]
+    },
+    {
+     "name": "get_full_status",
+     "qualname": "get_full_status",
+     "kind": "function",
+     "start": 89,
+     "end": 99,
+     "size": 11,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 91,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 95,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "_get_full_status_psutil",
+       "line": 90
+      },
+      {
+       "name": "_get_full_status_nvml",
+       "line": 92
+      },
+      {
+       "name": "_get_full_status_acl",
+       "line": 96
+      }
+     ]
+    },
+    {
+     "name": "_update_package_info",
+     "qualname": "_update_package_info",
+     "kind": "function",
+     "start": 102,
+     "end": 108,
+     "size": 7,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 107,
+       "detail": "Exception"
+      }
+     ],
+     "calls": [
+      {
+       "name": "repository.get_head",
+       "line": 105
+      },
+      {
+       "name": "logger.error",
+       "line": 108
+      },
+      {
+       "name": "str",
+       "line": 108
+      }
+     ]
+    },
+    {
+     "name": "_update_platform_info",
+     "qualname": "_update_platform_info",
+     "kind": "function",
+     "start": 111,
+     "end": 132,
+     "size": 22,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 116,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 122,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 124,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "platform.system",
+       "line": 112
+      },
+      {
+       "name": "distro.name",
+       "line": 118
+      },
+      {
+       "name": "distro.version",
+       "line": 119
+      },
+      {
+       "name": "distro.os_release_attr",
+       "line": 120
+      },
+      {
+       "name": "sys.getwindowsversion",
+       "line": 123
+      },
+      {
+       "name": "str",
+       "line": 127
+      }
+     ]
+    },
+    {
+     "name": "_update_psutil_static_info",
+     "qualname": "_update_psutil_static_info",
+     "kind": "function",
+     "start": 135,
+     "end": 217,
+     "size": 83,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 143,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 144,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 146,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 149,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 163,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 166,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 167,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 171,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 179,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 180,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 193,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "psutil.virtual_memory",
+       "line": 136
+      },
+      {
+       "name": "psutil.swap_memory",
+       "line": 137
+      },
+      {
+       "name": "psutil.disk_partitions",
+       "line": 143
+      },
+      {
+       "name": "part.device.startswith",
+       "line": 146
+      },
+      {
+       "name": "partitions.get",
+       "line": 148
+      },
+      {
+       "name": "append",
+       "line": 157
+      },
+      {
+       "name": "part.opts.split",
+       "line": 144
+      },
+      {
+       "name": "platform.system",
+       "line": 162
+      },
+      {
+       "name": "partitions.items",
+       "line": 163
+      },
+      {
+       "name": "psutil.disk_usage",
+       "line": 165
+      },
+      {
+       "name": "cpuinfo.get_cpu_info",
+       "line": 197
+      },
+      {
+       "name": "update",
+       "line": 198
+      },
+      {
+       "name": "psutil.boot_time",
+       "line": 216
+      },
+      {
+       "name": "psutil.cpu_count",
+       "line": 200
+      },
+      {
+       "name": "sorted",
+       "line": 214
+      },
+      {
+       "name": "cpu_info.get",
+       "line": 202
+      },
+      {
+       "name": "partitions.values",
+       "line": 214
+      }
+     ]
+    },
+    {
+     "name": "_update_nvml_static_info",
+     "qualname": "_update_nvml_static_info",
+     "kind": "function",
+     "start": 220,
+     "end": 249,
+     "size": 30,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 226,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "().decode",
+       "line": 221
+      },
+      {
+       "name": "pynvml.nvmlSystemGetDriverVersion",
+       "line": 221
+      },
+      {
+       "name": "pynvml.nvmlSystemGetNVMLVersion",
+       "line": 222
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetCount",
+       "line": 223
+      },
+      {
+       "name": "range",
+       "line": 226
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetHandleByIndex",
+       "line": 227
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetMemoryInfo",
+       "line": 229
+      },
+      {
+       "name": "devices.append",
+       "line": 230
+      },
+      {
+       "name": "devices_handles.append",
+       "line": 237
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetName",
+       "line": 228
+      },
+      {
+       "name": "update",
+       "line": 238
+      }
+     ]
+    },
+    {
+     "name": "_update_acl_static_info",
+     "qualname": "_update_acl_static_info",
+     "kind": "function",
+     "start": 252,
+     "end": 276,
+     "size": 25,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 257,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "pyacl.get_driver_version",
+       "line": 253
+      },
+      {
+       "name": "pyacl.get_acl_version",
+       "line": 254
+      },
+      {
+       "name": "pyacl.get_device_count",
+       "line": 255
+      },
+      {
+       "name": "range",
+       "line": 257
+      },
+      {
+       "name": "pyacl.get_device_name",
+       "line": 258
+      },
+      {
+       "name": "pyacl.get_device_memory_info",
+       "line": 259
+      },
+      {
+       "name": "devices.append",
+       "line": 260
+      },
+      {
+       "name": "update",
+       "line": 267
+      }
+     ]
+    },
+    {
+     "name": "_get_status_psutil",
+     "qualname": "_get_status_psutil",
+     "kind": "function",
+     "start": 279,
+     "end": 315,
+     "size": 37,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 283,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 288,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 294,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 298,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "psutil.virtual_memory",
+       "line": 280
+      },
+      {
+       "name": "get",
+       "line": 282
+      },
+      {
+       "name": "psutil.disk_usage",
+       "line": 284
+      },
+      {
+       "name": "round",
+       "line": 300
+      },
+      {
+       "name": "psutil.cpu_percent",
+       "line": 304
+      }
+     ]
+    },
+    {
+     "name": "_get_full_status_psutil",
+     "qualname": "_get_full_status_psutil",
+     "kind": "function",
+     "start": 318,
+     "end": 421,
+     "size": 104,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 329,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 336,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 338,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 343,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 350,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 360,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 379,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "psutil.virtual_memory",
+       "line": 319
+      },
+      {
+       "name": "psutil.swap_memory",
+       "line": 320
+      },
+      {
+       "name": "get",
+       "line": 323
+      },
+      {
+       "name": "items",
+       "line": 329
+      },
+      {
+       "name": "psutil.disk_usage",
+       "line": 330
+      },
+      {
+       "name": "round",
+       "line": 345
+      },
+      {
+       "name": "_process_info.clear",
+       "line": 349
+      },
+      {
+       "name": "psutil.process_iter",
+       "line": 350
+      },
+      {
+       "name": "hasattr",
+       "line": 360
+      },
+      {
+       "name": "sorted",
+       "line": 365
+      },
+      {
+       "name": "filter",
+       "line": 365
+      },
+      {
+       "name": "_process_info.values",
+       "line": 365
+      },
+      {
+       "name": "platform.system",
+       "line": 379
+      },
+      {
+       "name": "psutil.cpu_percent",
+       "line": 388
+      },
+      {
+       "name": "psutil.users",
+       "line": 418
+      }
+     ]
+    },
+    {
+     "name": "_get_status_nvml",
+     "qualname": "_get_status_nvml",
+     "kind": "function",
+     "start": 424,
+     "end": 440,
+     "size": 17,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 426,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "pynvml.nvmlDeviceGetUtilizationRates",
+       "line": 427
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetMemoryInfo",
+       "line": 428
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetComputeRunningProcesses",
+       "line": 429
+      },
+      {
+       "name": "devices_status.append",
+       "line": 430
+      },
+      {
+       "name": "len",
+       "line": 435
+      },
+      {
+       "name": "int",
+       "line": 433
+      }
+     ]
+    },
+    {
+     "name": "_get_full_status_nvml",
+     "qualname": "_get_full_status_nvml",
+     "kind": "function",
+     "start": 443,
+     "end": 499,
+     "size": 57,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 446,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 459,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 473,
+       "detail": "pynvml.NVMLError_NotSupported"
+      },
+      {
+       "kind": "except",
+       "line": 477,
+       "detail": "pynvml.NVMLError_NotSupported"
+      },
+      {
+       "kind": "except",
+       "line": 481,
+       "detail": "pynvml.NVMLError_NotSupported"
+      },
+      {
+       "kind": "except",
+       "line": 488,
+       "detail": "pynvml.NVMLError_NotSupported"
+      }
+     ],
+     "calls": [
+      {
+       "name": "pynvml.nvmlDeviceGetUtilizationRates",
+       "line": 447
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetMemoryInfo",
+       "line": 448
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetComputeRunningProcesses",
+       "line": 449
+      },
+      {
+       "name": "devices_status.append",
+       "line": 450
+      },
+      {
+       "name": "process_list.sort",
+       "line": 463
+      },
+      {
+       "name": "devices_full_status.append",
+       "line": 490
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetFanSpeed",
+       "line": 472
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetTemperature",
+       "line": 476
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetPerformanceState",
+       "line": 480
+      },
+      {
+       "name": "len",
+       "line": 455
+      },
+      {
+       "name": "process_list.append",
+       "line": 462
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetPowerUsage",
+       "line": 485
+      },
+      {
+       "name": "pynvml.nvmlDeviceGetPowerManagementLimit",
+       "line": 486
+      },
+      {
+       "name": "int",
+       "line": 453
+      }
+     ]
+    },
+    {
+     "name": "_get_status_acl",
+     "qualname": "_get_status_acl",
+     "kind": "function",
+     "start": 502,
+     "end": 517,
+     "size": 16,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 504,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "pyacl.get_device_utilization_rates",
+       "line": 506
+      },
+      {
+       "name": "pyacl.get_device_memory_info",
+       "line": 507
+      },
+      {
+       "name": "devices_status.append",
+       "line": 508
+      },
+      {
+       "name": "int",
+       "line": 511
+      }
+     ]
+    },
+    {
+     "name": "_get_full_status_acl",
+     "qualname": "_get_full_status_acl",
+     "kind": "function",
+     "start": 520,
+     "end": 549,
+     "size": 30,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 523,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "pyacl.get_device_utilization_rates",
+       "line": 525
+      },
+      {
+       "name": "pyacl.get_device_memory_info",
+       "line": 526
+      },
+      {
+       "name": "devices_status.append",
+       "line": 527
+      },
+      {
+       "name": "devices_full_status.append",
+       "line": 540
+      },
+      {
+       "name": "int",
+       "line": 530
+      }
+     ]
+    },
+    {
+     "name": "(imports)",
+     "qualname": "(imports)",
+     "kind": "imports",
+     "start": 0,
+     "end": 0,
+     "size": 0,
+     "decorators": [],
+     "imports": [
+      {
+       "module": "platform",
+       "name": null,
+       "as": "platform",
+       "line": 1
+      },
+      {
+       "module": "sys",
+       "name": null,
+       "as": "sys",
+       "line": 2
+      },
+      {
+       "module": "threading",
+       "name": null,
+       "as": "threading",
+       "line": 3
+      },
+      {
+       "module": "distro",
+       "name": null,
+       "as": "distro",
+       "line": 5
+      },
+      {
+       "module": "psutil",
+       "name": null,
+       "as": "psutil",
+       "line": 6
+      },
+      {
+       "module": "cpuinfo",
+       "name": "cpuinfo",
+       "as": "cpuinfo",
+       "line": 7
+      },
+      {
+       "module": "loggers",
+       "name": null,
+       "as": "loggers",
+       "line": 9
+      },
+      {
+       "module": "pyacl",
+       "name": null,
+       "as": "pyacl",
+       "line": 10
+      },
+      {
+       "module": "pynvml",
+       "name": null,
+       "as": "pynvml",
+       "line": 11
+      },
+      {
+       "module": "repository",
+       "name": null,
+       "as": "repository",
+       "line": 12
+      }
+     ]
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "config_app.json",
+   "kind": "config",
+   "lang": null,
+   "binary": false,
+   "lines": 69,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "config_node.json",
+   "kind": "config",
+   "lang": null,
+   "binary": false,
+   "lines": 20,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "loggers.py",
+   "kind": "source",
+   "lang": "python",
+   "binary": false,
+   "lines": 10,
+   "symbols": [
+    {
+     "name": "get_logger",
+     "qualname": "get_logger",
+     "kind": "function",
+     "start": 9,
+     "end": 10,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "logging.getLogger",
+       "line": 10
+      }
+     ]
+    },
+    {
+     "name": "(imports)",
+     "qualname": "(imports)",
+     "kind": "imports",
+     "start": 0,
+     "end": 0,
+     "size": 0,
+     "decorators": [],
+     "imports": [
+      {
+       "module": "logging",
+       "name": null,
+       "as": "logging",
+       "line": 1
+      }
+     ]
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "manager.py",
+   "kind": "source",
+   "lang": "python",
+   "binary": false,
+   "lines": 57,
+   "symbols": [
+    {
+     "name": "get_index",
+     "qualname": "get_index",
+     "kind": "function",
+     "start": 15,
+     "end": 26,
+     "size": 12,
+     "decorators": [
+      "app.route"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 19,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 22,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "str",
+       "line": 20
+      }
+     ]
+    },
+    {
+     "name": "restart",
+     "qualname": "restart",
+     "kind": "function",
+     "start": 29,
+     "end": 42,
+     "size": 14,
+     "decorators": [
+      "app.route"
+     ],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 34,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 36,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 39,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 40,
+       "detail": "Exception"
+      }
+     ],
+     "calls": [
+      {
+       "name": "_restart",
+       "line": 35
+      },
+      {
+       "name": "subprocess.run",
+       "line": 37
+      },
+      {
+       "name": "RuntimeError",
+       "line": 39
+      },
+      {
+       "name": "jsonify",
+       "line": 41
+      },
+      {
+       "name": "str",
+       "line": 41
+      }
+     ]
+    },
+    {
+     "name": "_restart",
+     "qualname": "_restart",
+     "kind": "function",
+     "start": 45,
+     "end": 50,
+     "size": 6,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 48,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "subprocess.Popen",
+       "line": 50
+      },
+      {
+       "name": "process.kill",
+       "line": 49
+      }
+     ]
+    },
+    {
+     "name": "(imports)",
+     "qualname": "(imports)",
+     "kind": "imports",
+     "start": 0,
+     "end": 0,
+     "size": 0,
+     "decorators": [],
+     "imports": [
+      {
+       "module": "json",
+       "name": null,
+       "as": "json",
+       "line": 1
+      },
+      {
+       "module": "subprocess",
+       "name": null,
+       "as": "subprocess",
+       "line": 2
+      },
+      {
+       "module": "sys",
+       "name": null,
+       "as": "sys",
+       "line": 3
+      },
+      {
+       "module": "threading",
+       "name": null,
+       "as": "threading",
+       "line": 4
+      },
+      {
+       "module": "flask",
+       "name": "Flask",
+       "as": "Flask",
+       "line": 6
+      },
+      {
+       "module": "flask",
+       "name": "jsonify",
+       "as": "jsonify",
+       "line": 6
+      }
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/",
+     "handler": "get_index",
+     "handler_start": 15,
+     "line": 15
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/restart",
+     "handler": "restart",
+     "handler_start": 29,
+     "line": 29
+    }
+   ]
+  },
+  {
+   "path": "oauth.config.example.json",
+   "kind": "config",
+   "lang": null,
+   "binary": false,
+   "lines": 27,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "pyacl.py",
+   "kind": "source",
+   "lang": "python",
+   "binary": false,
+   "lines": 172,
+   "symbols": [
+    {
+     "name": "ACLError",
+     "qualname": "ACLError",
+     "kind": "class",
+     "start": 13,
+     "end": 14,
+     "size": 2,
+     "decorators": []
+    },
+    {
+     "name": "ACLDeviceUtilizationRate",
+     "qualname": "ACLDeviceUtilizationRate",
+     "kind": "class",
+     "start": 17,
+     "end": 21,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "__init__",
+     "qualname": "ACLDeviceUtilizationRate.__init__",
+     "kind": "method",
+     "start": 18,
+     "end": 21,
+     "size": 4,
+     "decorators": [],
+     "branches": [],
+     "calls": []
+    },
+    {
+     "name": "ACLDeviceMemoryInfo",
+     "qualname": "ACLDeviceMemoryInfo",
+     "kind": "class",
+     "start": 24,
+     "end": 27,
+     "size": 4,
+     "decorators": []
+    },
+    {
+     "name": "__init__",
+     "qualname": "ACLDeviceMemoryInfo.__init__",
+     "kind": "method",
+     "start": 25,
+     "end": 27,
+     "size": 3,
+     "decorators": [],
+     "branches": [],
+     "calls": []
+    },
+    {
+     "name": "ensure_loaded",
+     "qualname": "ensure_loaded",
+     "kind": "function",
+     "start": 30,
+     "end": 37,
+     "size": 8,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 33,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 34,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "wraps",
+       "line": 31
+      },
+      {
+       "name": "f",
+       "line": 35
+      },
+      {
+       "name": "ACLError",
+       "line": 34
+      }
+     ]
+    },
+    {
+     "name": "acl_init",
+     "qualname": "acl_init",
+     "kind": "function",
+     "start": 40,
+     "end": 57,
+     "size": 18,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 46,
+       "detail": "ImportError"
+      },
+      {
+       "kind": "raise",
+       "line": 47,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 50,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 53,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 54,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 55,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 56,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "ACLError",
+       "line": 47
+      },
+      {
+       "name": "acl.init",
+       "line": 52
+      },
+      {
+       "name": "isinstance",
+       "line": 55
+      }
+     ]
+    },
+    {
+     "name": "acl_shutdown",
+     "qualname": "acl_shutdown",
+     "kind": "function",
+     "start": 60,
+     "end": 73,
+     "size": 14,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 64,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 65,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 69,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 70,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 71,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 72,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "_reset_device",
+       "line": 66
+      },
+      {
+       "name": "acl.finalize",
+       "line": 68
+      },
+      {
+       "name": "ACLError",
+       "line": 72
+      },
+      {
+       "name": "isinstance",
+       "line": 71
+      }
+     ]
+    },
+    {
+     "name": "get_driver_version",
+     "qualname": "get_driver_version",
+     "kind": "function",
+     "start": 76,
+     "end": 84,
+     "size": 9,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 78,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 82,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "os.path.join",
+       "line": 77
+      },
+      {
+       "name": "os.path.exists",
+       "line": 78
+      },
+      {
+       "name": "open",
+       "line": 80
+      },
+      {
+       "name": "().strip",
+       "line": 81
+      },
+      {
+       "name": "f_in.read",
+       "line": 81
+      },
+      {
+       "name": "version_info.startswith",
+       "line": 82
+      },
+      {
+       "name": "version_info.split",
+       "line": 83
+      }
+     ]
+    },
+    {
+     "name": "get_acl_version",
+     "qualname": "get_acl_version",
+     "kind": "function",
+     "start": 87,
+     "end": 95,
+     "size": 9,
+     "decorators": [
+      "ensure_loaded"
+     ],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 91,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 92,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 93,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 94,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "acl.get_version",
+       "line": 90
+      },
+      {
+       "name": "ACLError",
+       "line": 92
+      },
+      {
+       "name": "str",
+       "line": 92
+      },
+      {
+       "name": "isinstance",
+       "line": 93
+      },
+      {
+       "name": "join",
+       "line": 95
+      }
+     ]
+    },
+    {
+     "name": "get_device_count",
+     "qualname": "get_device_count",
+     "kind": "function",
+     "start": 98,
+     "end": 108,
+     "size": 11,
+     "decorators": [
+      "ensure_loaded"
+     ],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 102,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 103,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 104,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 105,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 106,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 107,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "acl.rt.get_device_count",
+       "line": 101
+      },
+      {
+       "name": "ACLError",
+       "line": 103
+      },
+      {
+       "name": "str",
+       "line": 103
+      },
+      {
+       "name": "isinstance",
+       "line": 104
+      }
+     ]
+    },
+    {
+     "name": "_set_device",
+     "qualname": "_set_device",
+     "kind": "function",
+     "start": 110,
+     "end": 117,
+     "size": 8,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 114,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 115,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 116,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 117,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "acl.rt.set_device",
+       "line": 112
+      },
+      {
+       "name": "_loaded_device_indices.add",
+       "line": 113
+      },
+      {
+       "name": "ACLError",
+       "line": 115
+      },
+      {
+       "name": "str",
+       "line": 115
+      },
+      {
+       "name": "isinstance",
+       "line": 116
+      }
+     ]
+    },
+    {
+     "name": "_reset_device",
+     "qualname": "_reset_device",
+     "kind": "function",
+     "start": 119,
+     "end": 128,
+     "size": 10,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 120,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 125,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 126,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 127,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 128,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "acl.rt.reset_device",
+       "line": 123
+      },
+      {
+       "name": "_loaded_device_indices.remove",
+       "line": 124
+      },
+      {
+       "name": "ACLError",
+       "line": 126
+      },
+      {
+       "name": "str",
+       "line": 126
+      },
+      {
+       "name": "isinstance",
+       "line": 127
+      }
+     ]
+    },
+    {
+     "name": "get_device_name",
+     "qualname": "get_device_name",
+     "kind": "function",
+     "start": 131,
+     "end": 137,
+     "size": 7,
+     "decorators": [
+      "ensure_loaded"
+     ],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 135,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 136,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "acl.get_soc_name",
+       "line": 134
+      },
+      {
+       "name": "ACLError",
+       "line": 136
+      },
+      {
+       "name": "str",
+       "line": 136
+      }
+     ]
+    },
+    {
+     "name": "get_device_memory_info",
+     "qualname": "get_device_memory_info",
+     "kind": "function",
+     "start": 140,
+     "end": 151,
+     "size": 12,
+     "decorators": [
+      "ensure_loaded"
+     ],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 145,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 146,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 147,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 148,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "_set_device",
+       "line": 142
+      },
+      {
+       "name": "acl.rt.get_mem_info",
+       "line": 144
+      },
+      {
+       "name": "ACLError",
+       "line": 146
+      },
+      {
+       "name": "str",
+       "line": 146
+      },
+      {
+       "name": "isinstance",
+       "line": 147
+      },
+      {
+       "name": "ACLDeviceMemoryInfo",
+       "line": 150
+      }
+     ]
+    },
+    {
+     "name": "get_device_utilization_rates",
+     "qualname": "get_device_utilization_rates",
+     "kind": "function",
+     "start": 154,
+     "end": 167,
+     "size": 14,
+     "decorators": [
+      "ensure_loaded"
+     ],
+     "branches": [
+      {
+       "kind": "except",
+       "line": 158,
+       "detail": "Exception"
+      },
+      {
+       "kind": "raise",
+       "line": 159,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 160,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 161,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "acl.rt.get_device_utilization_rate",
+       "line": 157
+      },
+      {
+       "name": "ACLError",
+       "line": 159
+      },
+      {
+       "name": "str",
+       "line": 159
+      },
+      {
+       "name": "isinstance",
+       "line": 160
+      },
+      {
+       "name": "ACLDeviceUtilizationRate",
+       "line": 162
+      }
+     ]
+    },
+    {
+     "name": "get_running_processes",
+     "qualname": "get_running_processes",
+     "kind": "function",
+     "start": 170,
+     "end": 172,
+     "size": 3,
+     "decorators": [
+      "ensure_loaded"
+     ],
+     "branches": [
+      {
+       "kind": "raise",
+       "line": 172,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "NotImplementedError",
+       "line": 172
+      }
+     ]
+    },
+    {
+     "name": "(imports)",
+     "qualname": "(imports)",
+     "kind": "imports",
+     "start": 0,
+     "end": 0,
+     "size": 0,
+     "decorators": [],
+     "imports": [
+      {
+       "module": "os.path",
+       "name": null,
+       "as": "os",
+       "line": 1
+      },
+      {
+       "module": "threading",
+       "name": null,
+       "as": "threading",
+       "line": 2
+      },
+      {
+       "module": "functools",
+       "name": "wraps",
+       "as": "wraps",
+       "line": 3
+      },
+      {
+       "module": "typing",
+       "name": "Optional",
+       "as": "Optional",
+       "line": 4
+      },
+      {
+       "module": "acl",
+       "name": null,
+       "as": "acl",
+       "line": 45
+      }
+     ]
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "pynvml.py",
+   "kind": "source",
+   "lang": "python",
+   "binary": false,
+   "lines": 1710,
+   "symbols": [
+    {
+     "name": "NVMLError_Uninitialized",
+     "qualname": "NVMLError_Uninitialized",
+     "kind": "class",
+     "start": 238,
+     "end": 239,
+     "size": 2,
+     "decorators": []
+    },
+    {
+     "name": "NVMLError_NotSupported",
+     "qualname": "NVMLError_NotSupported",
+     "kind": "class",
+     "start": 243,
+     "end": 244,
+     "size": 2,
+     "decorators": []
+    },
+    {
+     "name": "NVMLError",
+     "qualname": "NVMLError",
+     "kind": "class",
+     "start": 247,
+     "end": 289,
+     "size": 43,
+     "decorators": []
+    },
+    {
+     "name": "__new__",
+     "qualname": "NVMLError.__new__",
+     "kind": "method",
+     "start": 271,
+     "end": 280,
+     "size": 10,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 276,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "NVMLError._valClassMapping.get",
+       "line": 277
+      },
+      {
+       "name": "Exception.__new__",
+       "line": 278
+      }
+     ]
+    },
+    {
+     "name": "__str__",
+     "qualname": "NVMLError.__str__",
+     "kind": "method",
+     "start": 281,
+     "end": 287,
+     "size": 7,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 283,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 286,
+       "detail": "NVMLError_Uninitialized"
+      }
+     ],
+     "calls": [
+      {
+       "name": "str",
+       "line": 284
+      },
+      {
+       "name": "nvmlErrorString",
+       "line": 284
+      }
+     ]
+    },
+    {
+     "name": "__eq__",
+     "qualname": "NVMLError.__eq__",
+     "kind": "method",
+     "start": 288,
+     "end": 289,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": []
+    },
+    {
+     "name": "_extractNVMLErrorsAsClasses",
+     "qualname": "_extractNVMLErrorsAsClasses",
+     "kind": "function",
+     "start": 291,
+     "end": 315,
+     "size": 25,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 303,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "filter",
+       "line": 302
+      },
+      {
+       "name": "dir",
+       "line": 302
+      },
+      {
+       "name": "x.startswith",
+       "line": 302
+      },
+      {
+       "name": "getattr",
+       "line": 306
+      },
+      {
+       "name": "type",
+       "line": 312
+      },
+      {
+       "name": "setattr",
+       "line": 314
+      },
+      {
+       "name": "().replace",
+       "line": 305
+      },
+      {
+       "name": "NVMLError.__new__",
+       "line": 309
+      },
+      {
+       "name": "gen_new",
+       "line": 312
+      },
+      {
+       "name": "string.capwords",
+       "line": 305
+      },
+      {
+       "name": "err_name.replace",
+       "line": 305
+      }
+     ]
+    },
+    {
+     "name": "_nvmlCheckReturn",
+     "qualname": "_nvmlCheckReturn",
+     "kind": "function",
+     "start": 318,
+     "end": 321,
+     "size": 4,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 319,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 320,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "NVMLError",
+       "line": 320
+      }
+     ]
+    },
+    {
+     "name": "_nvmlGetFunctionPointer",
+     "qualname": "_nvmlGetFunctionPointer",
+     "kind": "function",
+     "start": 325,
+     "end": 343,
+     "size": 19,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 328,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 334,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 335,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 339,
+       "detail": "AttributeError"
+      },
+      {
+       "kind": "raise",
+       "line": 340,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "libLoadLock.acquire",
+       "line": 331
+      },
+      {
+       "name": "libLoadLock.release",
+       "line": 343
+      },
+      {
+       "name": "NVMLError",
+       "line": 335
+      },
+      {
+       "name": "getattr",
+       "line": 337
+      }
+     ]
+    },
+    {
+     "name": "nvmlFriendlyObject",
+     "qualname": "nvmlFriendlyObject",
+     "kind": "class",
+     "start": 349,
+     "end": 354,
+     "size": 6,
+     "decorators": []
+    },
+    {
+     "name": "__init__",
+     "qualname": "nvmlFriendlyObject.__init__",
+     "kind": "method",
+     "start": 350,
+     "end": 352,
+     "size": 3,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 351,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "setattr",
+       "line": 352
+      }
+     ]
+    },
+    {
+     "name": "__str__",
+     "qualname": "nvmlFriendlyObject.__str__",
+     "kind": "method",
+     "start": 353,
+     "end": 354,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "self.__dict__.__str__",
+       "line": 354
+      }
+     ]
+    },
+    {
+     "name": "nvmlStructToFriendlyObject",
+     "qualname": "nvmlStructToFriendlyObject",
+     "kind": "function",
+     "start": 356,
+     "end": 363,
+     "size": 8,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 358,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "getattr",
+       "line": 360
+      },
+      {
+       "name": "nvmlFriendlyObject",
+       "line": 362
+      }
+     ]
+    },
+    {
+     "name": "nvmlFriendlyObjectToStruct",
+     "qualname": "nvmlFriendlyObjectToStruct",
+     "kind": "function",
+     "start": 366,
+     "end": 371,
+     "size": 6,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 367,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "setattr",
+       "line": 370
+      }
+     ]
+    },
+    {
+     "name": "struct_c_nvmlUnit_t",
+     "qualname": "struct_c_nvmlUnit_t",
+     "kind": "class",
+     "start": 374,
+     "end": 375,
+     "size": 2,
+     "decorators": []
+    },
+    {
+     "name": "_PrintableStructure",
+     "qualname": "_PrintableStructure",
+     "kind": "class",
+     "start": 378,
+     "end": 409,
+     "size": 32,
+     "decorators": []
+    },
+    {
+     "name": "__str__",
+     "qualname": "_PrintableStructure.__str__",
+     "kind": "method",
+     "start": 398,
+     "end": 409,
+     "size": 12,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "loop",
+       "line": 400,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 404,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 406,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "getattr",
+       "line": 402
+      },
+      {
+       "name": "result.append",
+       "line": 408
+      },
+      {
+       "name": "join",
+       "line": 409
+      }
+     ]
+    },
+    {
+     "name": "c_nvmlUnitInfo_t",
+     "qualname": "c_nvmlUnitInfo_t",
+     "kind": "class",
+     "start": 411,
+     "end": 417,
+     "size": 7,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlLedState_t",
+     "qualname": "c_nvmlLedState_t",
+     "kind": "class",
+     "start": 419,
+     "end": 423,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlPSUInfo_t",
+     "qualname": "c_nvmlPSUInfo_t",
+     "kind": "class",
+     "start": 425,
+     "end": 431,
+     "size": 7,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlUnitFanInfo_t",
+     "qualname": "c_nvmlUnitFanInfo_t",
+     "kind": "class",
+     "start": 433,
+     "end": 437,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlUnitFanSpeeds_t",
+     "qualname": "c_nvmlUnitFanSpeeds_t",
+     "kind": "class",
+     "start": 439,
+     "end": 443,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "struct_c_nvmlDevice_t",
+     "qualname": "struct_c_nvmlDevice_t",
+     "kind": "class",
+     "start": 446,
+     "end": 447,
+     "size": 2,
+     "decorators": []
+    },
+    {
+     "name": "nvmlPciInfo_t",
+     "qualname": "nvmlPciInfo_t",
+     "kind": "class",
+     "start": 450,
+     "end": 471,
+     "size": 22,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlMemory_t",
+     "qualname": "c_nvmlMemory_t",
+     "kind": "class",
+     "start": 473,
+     "end": 479,
+     "size": 7,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlBAR1Memory_t",
+     "qualname": "c_nvmlBAR1Memory_t",
+     "kind": "class",
+     "start": 481,
+     "end": 487,
+     "size": 7,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlProcessInfo_t",
+     "qualname": "c_nvmlProcessInfo_t",
+     "kind": "class",
+     "start": 499,
+     "end": 504,
+     "size": 6,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlBridgeChipInfo_t",
+     "qualname": "c_nvmlBridgeChipInfo_t",
+     "kind": "class",
+     "start": 506,
+     "end": 510,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlBridgeChipHierarchy_t",
+     "qualname": "c_nvmlBridgeChipHierarchy_t",
+     "kind": "class",
+     "start": 512,
+     "end": 516,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlEccErrorCounts_t",
+     "qualname": "c_nvmlEccErrorCounts_t",
+     "kind": "class",
+     "start": 518,
+     "end": 524,
+     "size": 7,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlUtilization_t",
+     "qualname": "c_nvmlUtilization_t",
+     "kind": "class",
+     "start": 526,
+     "end": 531,
+     "size": 6,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlHwbcEntry_t",
+     "qualname": "c_nvmlHwbcEntry_t",
+     "kind": "class",
+     "start": 534,
+     "end": 538,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlValue_t",
+     "qualname": "c_nvmlValue_t",
+     "kind": "class",
+     "start": 540,
+     "end": 546,
+     "size": 7,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlSample_t",
+     "qualname": "c_nvmlSample_t",
+     "kind": "class",
+     "start": 548,
+     "end": 552,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlViolationTime_t",
+     "qualname": "c_nvmlViolationTime_t",
+     "kind": "class",
+     "start": 554,
+     "end": 558,
+     "size": 5,
+     "decorators": []
+    },
+    {
+     "name": "struct_c_nvmlEventSet_t",
+     "qualname": "struct_c_nvmlEventSet_t",
+     "kind": "class",
+     "start": 561,
+     "end": 562,
+     "size": 2,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlEventData_t",
+     "qualname": "c_nvmlEventData_t",
+     "kind": "class",
+     "start": 597,
+     "end": 603,
+     "size": 7,
+     "decorators": []
+    },
+    {
+     "name": "c_nvmlAccountingStats_t",
+     "qualname": "c_nvmlAccountingStats_t",
+     "kind": "class",
+     "start": 605,
+     "end": 614,
+     "size": 10,
+     "decorators": []
+    },
+    {
+     "name": "nvmlInit",
+     "qualname": "nvmlInit",
+     "kind": "function",
+     "start": 617,
+     "end": 632,
+     "size": 16,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_LoadNvmlLibrary",
+       "line": 618
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 623
+      },
+      {
+       "name": "fn",
+       "line": 624
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 625
+      },
+      {
+       "name": "libLoadLock.acquire",
+       "line": 629
+      },
+      {
+       "name": "libLoadLock.release",
+       "line": 631
+      }
+     ]
+    },
+    {
+     "name": "_LoadNvmlLibrary",
+     "qualname": "_LoadNvmlLibrary",
+     "kind": "function",
+     "start": 634,
+     "end": 661,
+     "size": 28,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 640,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 646,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 648,
+       "detail": ""
+      },
+      {
+       "kind": "except",
+       "line": 655,
+       "detail": "OSError"
+      },
+      {
+       "kind": "if",
+       "line": 657,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "libLoadLock.acquire",
+       "line": 642
+      },
+      {
+       "name": "libLoadLock.release",
+       "line": 661
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 658
+      },
+      {
+       "name": "CDLL",
+       "line": 651
+      },
+      {
+       "name": "os.path.join",
+       "line": 651
+      },
+      {
+       "name": "os.getenv",
+       "line": 651
+      }
+     ]
+    },
+    {
+     "name": "nvmlShutdown",
+     "qualname": "nvmlShutdown",
+     "kind": "function",
+     "start": 663,
+     "end": 677,
+     "size": 15,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 674,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 667
+      },
+      {
+       "name": "fn",
+       "line": 668
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 669
+      },
+      {
+       "name": "libLoadLock.acquire",
+       "line": 673
+      },
+      {
+       "name": "libLoadLock.release",
+       "line": 676
+      }
+     ]
+    },
+    {
+     "name": "nvmlErrorString",
+     "qualname": "nvmlErrorString",
+     "kind": "function",
+     "start": 680,
+     "end": 684,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 681
+      },
+      {
+       "name": "fn",
+       "line": 683
+      }
+     ]
+    },
+    {
+     "name": "nvmlSystemGetNVMLVersion",
+     "qualname": "nvmlSystemGetNVMLVersion",
+     "kind": "function",
+     "start": 687,
+     "end": 692,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 688
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 689
+      },
+      {
+       "name": "fn",
+       "line": 690
+      },
+      {
+       "name": "c_uint",
+       "line": 690
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 691
+      }
+     ]
+    },
+    {
+     "name": "nvmlSystemGetProcessName",
+     "qualname": "nvmlSystemGetProcessName",
+     "kind": "function",
+     "start": 695,
+     "end": 700,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 696
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 697
+      },
+      {
+       "name": "fn",
+       "line": 698
+      },
+      {
+       "name": "c_uint",
+       "line": 698
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 699
+      }
+     ]
+    },
+    {
+     "name": "nvmlSystemGetDriverVersion",
+     "qualname": "nvmlSystemGetDriverVersion",
+     "kind": "function",
+     "start": 702,
+     "end": 707,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 703
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 704
+      },
+      {
+       "name": "fn",
+       "line": 705
+      },
+      {
+       "name": "c_uint",
+       "line": 705
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 706
+      }
+     ]
+    },
+    {
+     "name": "nvmlSystemGetHicVersion",
+     "qualname": "nvmlSystemGetHicVersion",
+     "kind": "function",
+     "start": 710,
+     "end": 731,
+     "size": 22,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 719,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 721,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 724,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 711
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 713
+      },
+      {
+       "name": "fn",
+       "line": 716
+      },
+      {
+       "name": "byref",
+       "line": 716
+      },
+      {
+       "name": "NVMLError",
+       "line": 721
+      },
+      {
+       "name": "hic_array",
+       "line": 728
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 730
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetCount",
+     "qualname": "nvmlUnitGetCount",
+     "kind": "function",
+     "start": 734,
+     "end": 739,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 735
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 736
+      },
+      {
+       "name": "fn",
+       "line": 737
+      },
+      {
+       "name": "byref",
+       "line": 737
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 738
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetHandleByIndex",
+     "qualname": "nvmlUnitGetHandleByIndex",
+     "kind": "function",
+     "start": 741,
+     "end": 747,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 742
+      },
+      {
+       "name": "c_nvmlUnit_t",
+       "line": 743
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 744
+      },
+      {
+       "name": "fn",
+       "line": 745
+      },
+      {
+       "name": "byref",
+       "line": 745
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 746
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetUnitInfo",
+     "qualname": "nvmlUnitGetUnitInfo",
+     "kind": "function",
+     "start": 749,
+     "end": 754,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlUnitInfo_t",
+       "line": 750
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 751
+      },
+      {
+       "name": "fn",
+       "line": 752
+      },
+      {
+       "name": "byref",
+       "line": 752
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 753
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetLedState",
+     "qualname": "nvmlUnitGetLedState",
+     "kind": "function",
+     "start": 756,
+     "end": 761,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlLedState_t",
+       "line": 757
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 758
+      },
+      {
+       "name": "fn",
+       "line": 759
+      },
+      {
+       "name": "byref",
+       "line": 759
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 760
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetPsuInfo",
+     "qualname": "nvmlUnitGetPsuInfo",
+     "kind": "function",
+     "start": 763,
+     "end": 768,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlPSUInfo_t",
+       "line": 764
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 765
+      },
+      {
+       "name": "fn",
+       "line": 766
+      },
+      {
+       "name": "byref",
+       "line": 766
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 767
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetTemperature",
+     "qualname": "nvmlUnitGetTemperature",
+     "kind": "function",
+     "start": 770,
+     "end": 775,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 771
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 772
+      },
+      {
+       "name": "fn",
+       "line": 773
+      },
+      {
+       "name": "byref",
+       "line": 773
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 774
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetFanSpeedInfo",
+     "qualname": "nvmlUnitGetFanSpeedInfo",
+     "kind": "function",
+     "start": 777,
+     "end": 782,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlUnitFanSpeeds_t",
+       "line": 778
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 779
+      },
+      {
+       "name": "fn",
+       "line": 780
+      },
+      {
+       "name": "byref",
+       "line": 780
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 781
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetDeviceCount",
+     "qualname": "nvmlUnitGetDeviceCount",
+     "kind": "function",
+     "start": 785,
+     "end": 793,
+     "size": 9,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 790,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 786
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 788
+      },
+      {
+       "name": "fn",
+       "line": 789
+      },
+      {
+       "name": "byref",
+       "line": 789
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 792
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitGetDevices",
+     "qualname": "nvmlUnitGetDevices",
+     "kind": "function",
+     "start": 795,
+     "end": 802,
+     "size": 8,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 796
+      },
+      {
+       "name": "nvmlUnitGetDeviceCount",
+       "line": 796
+      },
+      {
+       "name": "device_array",
+       "line": 798
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 799
+      },
+      {
+       "name": "fn",
+       "line": 800
+      },
+      {
+       "name": "byref",
+       "line": 800
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 801
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetCount",
+     "qualname": "nvmlDeviceGetCount",
+     "kind": "function",
+     "start": 805,
+     "end": 810,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 806
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 807
+      },
+      {
+       "name": "fn",
+       "line": 808
+      },
+      {
+       "name": "byref",
+       "line": 808
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 809
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetHandleByIndex",
+     "qualname": "nvmlDeviceGetHandleByIndex",
+     "kind": "function",
+     "start": 812,
+     "end": 818,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 813
+      },
+      {
+       "name": "c_nvmlDevice_t",
+       "line": 814
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 815
+      },
+      {
+       "name": "fn",
+       "line": 816
+      },
+      {
+       "name": "byref",
+       "line": 816
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 817
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetHandleBySerial",
+     "qualname": "nvmlDeviceGetHandleBySerial",
+     "kind": "function",
+     "start": 820,
+     "end": 826,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_char_p",
+       "line": 821
+      },
+      {
+       "name": "c_nvmlDevice_t",
+       "line": 822
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 823
+      },
+      {
+       "name": "fn",
+       "line": 824
+      },
+      {
+       "name": "byref",
+       "line": 824
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 825
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetHandleByUUID",
+     "qualname": "nvmlDeviceGetHandleByUUID",
+     "kind": "function",
+     "start": 828,
+     "end": 834,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_char_p",
+       "line": 829
+      },
+      {
+       "name": "c_nvmlDevice_t",
+       "line": 830
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 831
+      },
+      {
+       "name": "fn",
+       "line": 832
+      },
+      {
+       "name": "byref",
+       "line": 832
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 833
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetHandleByPciBusId",
+     "qualname": "nvmlDeviceGetHandleByPciBusId",
+     "kind": "function",
+     "start": 836,
+     "end": 842,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_char_p",
+       "line": 837
+      },
+      {
+       "name": "c_nvmlDevice_t",
+       "line": 838
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 839
+      },
+      {
+       "name": "fn",
+       "line": 840
+      },
+      {
+       "name": "byref",
+       "line": 840
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 841
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetName",
+     "qualname": "nvmlDeviceGetName",
+     "kind": "function",
+     "start": 844,
+     "end": 849,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 845
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 846
+      },
+      {
+       "name": "fn",
+       "line": 847
+      },
+      {
+       "name": "c_uint",
+       "line": 847
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 848
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetBoardId",
+     "qualname": "nvmlDeviceGetBoardId",
+     "kind": "function",
+     "start": 851,
+     "end": 856,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 852
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 853
+      },
+      {
+       "name": "fn",
+       "line": 854
+      },
+      {
+       "name": "byref",
+       "line": 854
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 855
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetMultiGpuBoard",
+     "qualname": "nvmlDeviceGetMultiGpuBoard",
+     "kind": "function",
+     "start": 858,
+     "end": 863,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 859
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 860
+      },
+      {
+       "name": "fn",
+       "line": 861
+      },
+      {
+       "name": "byref",
+       "line": 861
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 862
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetBrand",
+     "qualname": "nvmlDeviceGetBrand",
+     "kind": "function",
+     "start": 865,
+     "end": 870,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlBrandType_t",
+       "line": 866
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 867
+      },
+      {
+       "name": "fn",
+       "line": 868
+      },
+      {
+       "name": "byref",
+       "line": 868
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 869
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetSerial",
+     "qualname": "nvmlDeviceGetSerial",
+     "kind": "function",
+     "start": 872,
+     "end": 877,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 873
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 874
+      },
+      {
+       "name": "fn",
+       "line": 875
+      },
+      {
+       "name": "c_uint",
+       "line": 875
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 876
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetCpuAffinity",
+     "qualname": "nvmlDeviceGetCpuAffinity",
+     "kind": "function",
+     "start": 879,
+     "end": 885,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "affinity_array",
+       "line": 881
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 882
+      },
+      {
+       "name": "fn",
+       "line": 883
+      },
+      {
+       "name": "byref",
+       "line": 883
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 884
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetCpuAffinity",
+     "qualname": "nvmlDeviceSetCpuAffinity",
+     "kind": "function",
+     "start": 887,
+     "end": 891,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 888
+      },
+      {
+       "name": "fn",
+       "line": 889
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 890
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceClearCpuAffinity",
+     "qualname": "nvmlDeviceClearCpuAffinity",
+     "kind": "function",
+     "start": 893,
+     "end": 897,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 894
+      },
+      {
+       "name": "fn",
+       "line": 895
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 896
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetMinorNumber",
+     "qualname": "nvmlDeviceGetMinorNumber",
+     "kind": "function",
+     "start": 899,
+     "end": 904,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 900
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 901
+      },
+      {
+       "name": "fn",
+       "line": 902
+      },
+      {
+       "name": "byref",
+       "line": 902
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 903
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetUUID",
+     "qualname": "nvmlDeviceGetUUID",
+     "kind": "function",
+     "start": 906,
+     "end": 911,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 907
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 908
+      },
+      {
+       "name": "fn",
+       "line": 909
+      },
+      {
+       "name": "c_uint",
+       "line": 909
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 910
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetInforomVersion",
+     "qualname": "nvmlDeviceGetInforomVersion",
+     "kind": "function",
+     "start": 913,
+     "end": 919,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 914
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 915
+      },
+      {
+       "name": "fn",
+       "line": 916
+      },
+      {
+       "name": "_nvmlInforomObject_t",
+       "line": 916
+      },
+      {
+       "name": "c_uint",
+       "line": 917
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 918
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetInforomImageVersion",
+     "qualname": "nvmlDeviceGetInforomImageVersion",
+     "kind": "function",
+     "start": 922,
+     "end": 927,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 923
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 924
+      },
+      {
+       "name": "fn",
+       "line": 925
+      },
+      {
+       "name": "c_uint",
+       "line": 925
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 926
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetInforomConfigurationChecksum",
+     "qualname": "nvmlDeviceGetInforomConfigurationChecksum",
+     "kind": "function",
+     "start": 930,
+     "end": 935,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 931
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 932
+      },
+      {
+       "name": "fn",
+       "line": 933
+      },
+      {
+       "name": "byref",
+       "line": 933
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 934
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceValidateInforom",
+     "qualname": "nvmlDeviceValidateInforom",
+     "kind": "function",
+     "start": 938,
+     "end": 942,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 939
+      },
+      {
+       "name": "fn",
+       "line": 940
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 941
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetDisplayMode",
+     "qualname": "nvmlDeviceGetDisplayMode",
+     "kind": "function",
+     "start": 944,
+     "end": 949,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 945
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 946
+      },
+      {
+       "name": "fn",
+       "line": 947
+      },
+      {
+       "name": "byref",
+       "line": 947
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 948
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetDisplayActive",
+     "qualname": "nvmlDeviceGetDisplayActive",
+     "kind": "function",
+     "start": 951,
+     "end": 956,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 952
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 953
+      },
+      {
+       "name": "fn",
+       "line": 954
+      },
+      {
+       "name": "byref",
+       "line": 954
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 955
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPersistenceMode",
+     "qualname": "nvmlDeviceGetPersistenceMode",
+     "kind": "function",
+     "start": 959,
+     "end": 964,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 960
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 961
+      },
+      {
+       "name": "fn",
+       "line": 962
+      },
+      {
+       "name": "byref",
+       "line": 962
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 963
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPciInfo",
+     "qualname": "nvmlDeviceGetPciInfo",
+     "kind": "function",
+     "start": 966,
+     "end": 971,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "nvmlPciInfo_t",
+       "line": 967
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 968
+      },
+      {
+       "name": "fn",
+       "line": 969
+      },
+      {
+       "name": "byref",
+       "line": 969
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 970
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetClockInfo",
+     "qualname": "nvmlDeviceGetClockInfo",
+     "kind": "function",
+     "start": 973,
+     "end": 978,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 974
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 975
+      },
+      {
+       "name": "fn",
+       "line": 976
+      },
+      {
+       "name": "_nvmlClockType_t",
+       "line": 976
+      },
+      {
+       "name": "byref",
+       "line": 976
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 977
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetMaxClockInfo",
+     "qualname": "nvmlDeviceGetMaxClockInfo",
+     "kind": "function",
+     "start": 981,
+     "end": 986,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 982
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 983
+      },
+      {
+       "name": "fn",
+       "line": 984
+      },
+      {
+       "name": "_nvmlClockType_t",
+       "line": 984
+      },
+      {
+       "name": "byref",
+       "line": 984
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 985
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetApplicationsClock",
+     "qualname": "nvmlDeviceGetApplicationsClock",
+     "kind": "function",
+     "start": 989,
+     "end": 994,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 990
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 991
+      },
+      {
+       "name": "fn",
+       "line": 992
+      },
+      {
+       "name": "_nvmlClockType_t",
+       "line": 992
+      },
+      {
+       "name": "byref",
+       "line": 992
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 993
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetDefaultApplicationsClock",
+     "qualname": "nvmlDeviceGetDefaultApplicationsClock",
+     "kind": "function",
+     "start": 997,
+     "end": 1002,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 998
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 999
+      },
+      {
+       "name": "fn",
+       "line": 1000
+      },
+      {
+       "name": "_nvmlClockType_t",
+       "line": 1000
+      },
+      {
+       "name": "byref",
+       "line": 1000
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1001
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetSupportedMemoryClocks",
+     "qualname": "nvmlDeviceGetSupportedMemoryClocks",
+     "kind": "function",
+     "start": 1005,
+     "end": 1030,
+     "size": 26,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1011,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 1014,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 1024,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 1030,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1007
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1008
+      },
+      {
+       "name": "fn",
+       "line": 1009
+      },
+      {
+       "name": "byref",
+       "line": 1009
+      },
+      {
+       "name": "clocks_array",
+       "line": 1017
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1021
+      },
+      {
+       "name": "range",
+       "line": 1024
+      },
+      {
+       "name": "NVMLError",
+       "line": 1030
+      },
+      {
+       "name": "procs.append",
+       "line": 1025
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetSupportedGraphicsClocks",
+     "qualname": "nvmlDeviceGetSupportedGraphicsClocks",
+     "kind": "function",
+     "start": 1033,
+     "end": 1058,
+     "size": 26,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1039,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 1042,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 1052,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 1058,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1035
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1036
+      },
+      {
+       "name": "fn",
+       "line": 1037
+      },
+      {
+       "name": "byref",
+       "line": 1037
+      },
+      {
+       "name": "clocks_array",
+       "line": 1045
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1049
+      },
+      {
+       "name": "range",
+       "line": 1052
+      },
+      {
+       "name": "NVMLError",
+       "line": 1058
+      },
+      {
+       "name": "procs.append",
+       "line": 1053
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetFanSpeed",
+     "qualname": "nvmlDeviceGetFanSpeed",
+     "kind": "function",
+     "start": 1060,
+     "end": 1065,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1061
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1062
+      },
+      {
+       "name": "fn",
+       "line": 1063
+      },
+      {
+       "name": "byref",
+       "line": 1063
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1064
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetTemperature",
+     "qualname": "nvmlDeviceGetTemperature",
+     "kind": "function",
+     "start": 1067,
+     "end": 1072,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1068
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1069
+      },
+      {
+       "name": "fn",
+       "line": 1070
+      },
+      {
+       "name": "_nvmlTemperatureSensors_t",
+       "line": 1070
+      },
+      {
+       "name": "byref",
+       "line": 1070
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1071
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetTemperatureThreshold",
+     "qualname": "nvmlDeviceGetTemperatureThreshold",
+     "kind": "function",
+     "start": 1074,
+     "end": 1079,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1075
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1076
+      },
+      {
+       "name": "fn",
+       "line": 1077
+      },
+      {
+       "name": "_nvmlTemperatureThresholds_t",
+       "line": 1077
+      },
+      {
+       "name": "byref",
+       "line": 1077
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1078
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPowerState",
+     "qualname": "nvmlDeviceGetPowerState",
+     "kind": "function",
+     "start": 1082,
+     "end": 1087,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlPstates_t",
+       "line": 1083
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1084
+      },
+      {
+       "name": "fn",
+       "line": 1085
+      },
+      {
+       "name": "byref",
+       "line": 1085
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1086
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPerformanceState",
+     "qualname": "nvmlDeviceGetPerformanceState",
+     "kind": "function",
+     "start": 1089,
+     "end": 1094,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlPstates_t",
+       "line": 1090
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1091
+      },
+      {
+       "name": "fn",
+       "line": 1092
+      },
+      {
+       "name": "byref",
+       "line": 1092
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1093
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPowerManagementMode",
+     "qualname": "nvmlDeviceGetPowerManagementMode",
+     "kind": "function",
+     "start": 1096,
+     "end": 1101,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1097
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1098
+      },
+      {
+       "name": "fn",
+       "line": 1099
+      },
+      {
+       "name": "byref",
+       "line": 1099
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1100
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPowerManagementLimit",
+     "qualname": "nvmlDeviceGetPowerManagementLimit",
+     "kind": "function",
+     "start": 1103,
+     "end": 1108,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1104
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1105
+      },
+      {
+       "name": "fn",
+       "line": 1106
+      },
+      {
+       "name": "byref",
+       "line": 1106
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1107
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPowerManagementLimitConstraints",
+     "qualname": "nvmlDeviceGetPowerManagementLimitConstraints",
+     "kind": "function",
+     "start": 1111,
+     "end": 1117,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1112
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1114
+      },
+      {
+       "name": "fn",
+       "line": 1115
+      },
+      {
+       "name": "byref",
+       "line": 1115
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1116
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPowerManagementDefaultLimit",
+     "qualname": "nvmlDeviceGetPowerManagementDefaultLimit",
+     "kind": "function",
+     "start": 1120,
+     "end": 1125,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1121
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1122
+      },
+      {
+       "name": "fn",
+       "line": 1123
+      },
+      {
+       "name": "byref",
+       "line": 1123
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1124
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetEnforcedPowerLimit",
+     "qualname": "nvmlDeviceGetEnforcedPowerLimit",
+     "kind": "function",
+     "start": 1129,
+     "end": 1134,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1130
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1131
+      },
+      {
+       "name": "fn",
+       "line": 1132
+      },
+      {
+       "name": "byref",
+       "line": 1132
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1133
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPowerUsage",
+     "qualname": "nvmlDeviceGetPowerUsage",
+     "kind": "function",
+     "start": 1136,
+     "end": 1141,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1137
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1138
+      },
+      {
+       "name": "fn",
+       "line": 1139
+      },
+      {
+       "name": "byref",
+       "line": 1139
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1140
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetGpuOperationMode",
+     "qualname": "nvmlDeviceGetGpuOperationMode",
+     "kind": "function",
+     "start": 1144,
+     "end": 1150,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGpuOperationMode_t",
+       "line": 1145
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1147
+      },
+      {
+       "name": "fn",
+       "line": 1148
+      },
+      {
+       "name": "byref",
+       "line": 1148
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1149
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetCurrentGpuOperationMode",
+     "qualname": "nvmlDeviceGetCurrentGpuOperationMode",
+     "kind": "function",
+     "start": 1153,
+     "end": 1154,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "nvmlDeviceGetGpuOperationMode",
+       "line": 1154
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPendingGpuOperationMode",
+     "qualname": "nvmlDeviceGetPendingGpuOperationMode",
+     "kind": "function",
+     "start": 1157,
+     "end": 1158,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "nvmlDeviceGetGpuOperationMode",
+       "line": 1158
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetMemoryInfo",
+     "qualname": "nvmlDeviceGetMemoryInfo",
+     "kind": "function",
+     "start": 1160,
+     "end": 1165,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlMemory_t",
+       "line": 1161
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1162
+      },
+      {
+       "name": "fn",
+       "line": 1163
+      },
+      {
+       "name": "byref",
+       "line": 1163
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1164
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetBAR1MemoryInfo",
+     "qualname": "nvmlDeviceGetBAR1MemoryInfo",
+     "kind": "function",
+     "start": 1167,
+     "end": 1172,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlBAR1Memory_t",
+       "line": 1168
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1169
+      },
+      {
+       "name": "fn",
+       "line": 1170
+      },
+      {
+       "name": "byref",
+       "line": 1170
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1171
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetComputeMode",
+     "qualname": "nvmlDeviceGetComputeMode",
+     "kind": "function",
+     "start": 1174,
+     "end": 1179,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlComputeMode_t",
+       "line": 1175
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1176
+      },
+      {
+       "name": "fn",
+       "line": 1177
+      },
+      {
+       "name": "byref",
+       "line": 1177
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1178
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetEccMode",
+     "qualname": "nvmlDeviceGetEccMode",
+     "kind": "function",
+     "start": 1181,
+     "end": 1187,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1182
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1184
+      },
+      {
+       "name": "fn",
+       "line": 1185
+      },
+      {
+       "name": "byref",
+       "line": 1185
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1186
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetCurrentEccMode",
+     "qualname": "nvmlDeviceGetCurrentEccMode",
+     "kind": "function",
+     "start": 1190,
+     "end": 1191,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "nvmlDeviceGetEccMode",
+       "line": 1191
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPendingEccMode",
+     "qualname": "nvmlDeviceGetPendingEccMode",
+     "kind": "function",
+     "start": 1194,
+     "end": 1195,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "nvmlDeviceGetEccMode",
+       "line": 1195
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetTotalEccErrors",
+     "qualname": "nvmlDeviceGetTotalEccErrors",
+     "kind": "function",
+     "start": 1197,
+     "end": 1203,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_ulonglong",
+       "line": 1198
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1199
+      },
+      {
+       "name": "fn",
+       "line": 1200
+      },
+      {
+       "name": "_nvmlMemoryErrorType_t",
+       "line": 1200
+      },
+      {
+       "name": "_nvmlEccCounterType_t",
+       "line": 1201
+      },
+      {
+       "name": "byref",
+       "line": 1201
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1202
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetDetailedEccErrors",
+     "qualname": "nvmlDeviceGetDetailedEccErrors",
+     "kind": "function",
+     "start": 1206,
+     "end": 1212,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlEccErrorCounts_t",
+       "line": 1207
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1208
+      },
+      {
+       "name": "fn",
+       "line": 1209
+      },
+      {
+       "name": "_nvmlMemoryErrorType_t",
+       "line": 1209
+      },
+      {
+       "name": "_nvmlEccCounterType_t",
+       "line": 1210
+      },
+      {
+       "name": "byref",
+       "line": 1210
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1211
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetMemoryErrorCounter",
+     "qualname": "nvmlDeviceGetMemoryErrorCounter",
+     "kind": "function",
+     "start": 1215,
+     "end": 1224,
+     "size": 10,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_ulonglong",
+       "line": 1216
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1217
+      },
+      {
+       "name": "fn",
+       "line": 1218
+      },
+      {
+       "name": "_nvmlMemoryErrorType_t",
+       "line": 1219
+      },
+      {
+       "name": "_nvmlEccCounterType_t",
+       "line": 1220
+      },
+      {
+       "name": "_nvmlMemoryLocation_t",
+       "line": 1221
+      },
+      {
+       "name": "byref",
+       "line": 1222
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1223
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetUtilizationRates",
+     "qualname": "nvmlDeviceGetUtilizationRates",
+     "kind": "function",
+     "start": 1226,
+     "end": 1231,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlUtilization_t",
+       "line": 1227
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1228
+      },
+      {
+       "name": "fn",
+       "line": 1229
+      },
+      {
+       "name": "byref",
+       "line": 1229
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1230
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetEncoderUtilization",
+     "qualname": "nvmlDeviceGetEncoderUtilization",
+     "kind": "function",
+     "start": 1233,
+     "end": 1239,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1234
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1236
+      },
+      {
+       "name": "fn",
+       "line": 1237
+      },
+      {
+       "name": "byref",
+       "line": 1237
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1238
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetDecoderUtilization",
+     "qualname": "nvmlDeviceGetDecoderUtilization",
+     "kind": "function",
+     "start": 1241,
+     "end": 1247,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1242
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1244
+      },
+      {
+       "name": "fn",
+       "line": 1245
+      },
+      {
+       "name": "byref",
+       "line": 1245
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1246
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPcieReplayCounter",
+     "qualname": "nvmlDeviceGetPcieReplayCounter",
+     "kind": "function",
+     "start": 1249,
+     "end": 1254,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1250
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1251
+      },
+      {
+       "name": "fn",
+       "line": 1252
+      },
+      {
+       "name": "byref",
+       "line": 1252
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1253
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetDriverModel",
+     "qualname": "nvmlDeviceGetDriverModel",
+     "kind": "function",
+     "start": 1256,
+     "end": 1262,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlDriverModel_t",
+       "line": 1257
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1259
+      },
+      {
+       "name": "fn",
+       "line": 1260
+      },
+      {
+       "name": "byref",
+       "line": 1260
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1261
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetCurrentDriverModel",
+     "qualname": "nvmlDeviceGetCurrentDriverModel",
+     "kind": "function",
+     "start": 1265,
+     "end": 1266,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "nvmlDeviceGetDriverModel",
+       "line": 1266
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPendingDriverModel",
+     "qualname": "nvmlDeviceGetPendingDriverModel",
+     "kind": "function",
+     "start": 1269,
+     "end": 1270,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "nvmlDeviceGetDriverModel",
+       "line": 1270
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetVbiosVersion",
+     "qualname": "nvmlDeviceGetVbiosVersion",
+     "kind": "function",
+     "start": 1273,
+     "end": 1278,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "create_string_buffer",
+       "line": 1274
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1275
+      },
+      {
+       "name": "fn",
+       "line": 1276
+      },
+      {
+       "name": "c_uint",
+       "line": 1276
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1277
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetComputeRunningProcesses",
+     "qualname": "nvmlDeviceGetComputeRunningProcesses",
+     "kind": "function",
+     "start": 1281,
+     "end": 1313,
+     "size": 33,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1287,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 1290,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 1302,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 1305,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 1313,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1283
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1284
+      },
+      {
+       "name": "fn",
+       "line": 1285
+      },
+      {
+       "name": "byref",
+       "line": 1285
+      },
+      {
+       "name": "proc_array",
+       "line": 1295
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1299
+      },
+      {
+       "name": "range",
+       "line": 1302
+      },
+      {
+       "name": "NVMLError",
+       "line": 1313
+      },
+      {
+       "name": "nvmlStructToFriendlyObject",
+       "line": 1304
+      },
+      {
+       "name": "procs.append",
+       "line": 1308
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetGraphicsRunningProcesses",
+     "qualname": "nvmlDeviceGetGraphicsRunningProcesses",
+     "kind": "function",
+     "start": 1315,
+     "end": 1347,
+     "size": 33,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1321,
+       "detail": ""
+      },
+      {
+       "kind": "elif",
+       "line": 1324,
+       "detail": ""
+      },
+      {
+       "kind": "loop",
+       "line": 1336,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 1339,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 1347,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1317
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1318
+      },
+      {
+       "name": "fn",
+       "line": 1319
+      },
+      {
+       "name": "byref",
+       "line": 1319
+      },
+      {
+       "name": "proc_array",
+       "line": 1329
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1333
+      },
+      {
+       "name": "range",
+       "line": 1336
+      },
+      {
+       "name": "NVMLError",
+       "line": 1347
+      },
+      {
+       "name": "nvmlStructToFriendlyObject",
+       "line": 1338
+      },
+      {
+       "name": "procs.append",
+       "line": 1342
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetAutoBoostedClocksEnabled",
+     "qualname": "nvmlDeviceGetAutoBoostedClocksEnabled",
+     "kind": "function",
+     "start": 1349,
+     "end": 1355,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1350
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1352
+      },
+      {
+       "name": "fn",
+       "line": 1353
+      },
+      {
+       "name": "byref",
+       "line": 1353
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1354
+      }
+     ]
+    },
+    {
+     "name": "nvmlUnitSetLedState",
+     "qualname": "nvmlUnitSetLedState",
+     "kind": "function",
+     "start": 1359,
+     "end": 1363,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1360
+      },
+      {
+       "name": "fn",
+       "line": 1361
+      },
+      {
+       "name": "_nvmlLedColor_t",
+       "line": 1361
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1362
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetPersistenceMode",
+     "qualname": "nvmlDeviceSetPersistenceMode",
+     "kind": "function",
+     "start": 1365,
+     "end": 1369,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1366
+      },
+      {
+       "name": "fn",
+       "line": 1367
+      },
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1367
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1368
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetComputeMode",
+     "qualname": "nvmlDeviceSetComputeMode",
+     "kind": "function",
+     "start": 1371,
+     "end": 1375,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1372
+      },
+      {
+       "name": "fn",
+       "line": 1373
+      },
+      {
+       "name": "_nvmlComputeMode_t",
+       "line": 1373
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1374
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetEccMode",
+     "qualname": "nvmlDeviceSetEccMode",
+     "kind": "function",
+     "start": 1377,
+     "end": 1381,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1378
+      },
+      {
+       "name": "fn",
+       "line": 1379
+      },
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1379
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1380
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceClearEccErrorCounts",
+     "qualname": "nvmlDeviceClearEccErrorCounts",
+     "kind": "function",
+     "start": 1383,
+     "end": 1387,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1384
+      },
+      {
+       "name": "fn",
+       "line": 1385
+      },
+      {
+       "name": "_nvmlEccCounterType_t",
+       "line": 1385
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1386
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetDriverModel",
+     "qualname": "nvmlDeviceSetDriverModel",
+     "kind": "function",
+     "start": 1389,
+     "end": 1393,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1390
+      },
+      {
+       "name": "fn",
+       "line": 1391
+      },
+      {
+       "name": "_nvmlDriverModel_t",
+       "line": 1391
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1392
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetAutoBoostedClocksEnabled",
+     "qualname": "nvmlDeviceSetAutoBoostedClocksEnabled",
+     "kind": "function",
+     "start": 1395,
+     "end": 1399,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1396
+      },
+      {
+       "name": "fn",
+       "line": 1397
+      },
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1397
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1398
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetDefaultAutoBoostedClocksEnabled",
+     "qualname": "nvmlDeviceSetDefaultAutoBoostedClocksEnabled",
+     "kind": "function",
+     "start": 1402,
+     "end": 1406,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1403
+      },
+      {
+       "name": "fn",
+       "line": 1404
+      },
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1404
+      },
+      {
+       "name": "c_uint",
+       "line": 1404
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1405
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetApplicationsClocks",
+     "qualname": "nvmlDeviceSetApplicationsClocks",
+     "kind": "function",
+     "start": 1410,
+     "end": 1414,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1411
+      },
+      {
+       "name": "fn",
+       "line": 1412
+      },
+      {
+       "name": "c_uint",
+       "line": 1412
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1413
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceResetApplicationsClocks",
+     "qualname": "nvmlDeviceResetApplicationsClocks",
+     "kind": "function",
+     "start": 1417,
+     "end": 1421,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1418
+      },
+      {
+       "name": "fn",
+       "line": 1419
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1420
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetPowerManagementLimit",
+     "qualname": "nvmlDeviceSetPowerManagementLimit",
+     "kind": "function",
+     "start": 1424,
+     "end": 1428,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1425
+      },
+      {
+       "name": "fn",
+       "line": 1426
+      },
+      {
+       "name": "c_uint",
+       "line": 1426
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1427
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetGpuOperationMode",
+     "qualname": "nvmlDeviceSetGpuOperationMode",
+     "kind": "function",
+     "start": 1431,
+     "end": 1435,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1432
+      },
+      {
+       "name": "fn",
+       "line": 1433
+      },
+      {
+       "name": "_nvmlGpuOperationMode_t",
+       "line": 1433
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1434
+      }
+     ]
+    },
+    {
+     "name": "nvmlEventSetCreate",
+     "qualname": "nvmlEventSetCreate",
+     "kind": "function",
+     "start": 1438,
+     "end": 1443,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1439
+      },
+      {
+       "name": "c_nvmlEventSet_t",
+       "line": 1440
+      },
+      {
+       "name": "fn",
+       "line": 1441
+      },
+      {
+       "name": "byref",
+       "line": 1441
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1442
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceRegisterEvents",
+     "qualname": "nvmlDeviceRegisterEvents",
+     "kind": "function",
+     "start": 1446,
+     "end": 1450,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1447
+      },
+      {
+       "name": "fn",
+       "line": 1448
+      },
+      {
+       "name": "c_ulonglong",
+       "line": 1448
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1449
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetSupportedEventTypes",
+     "qualname": "nvmlDeviceGetSupportedEventTypes",
+     "kind": "function",
+     "start": 1453,
+     "end": 1458,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_ulonglong",
+       "line": 1454
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1455
+      },
+      {
+       "name": "fn",
+       "line": 1456
+      },
+      {
+       "name": "byref",
+       "line": 1456
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1457
+      }
+     ]
+    },
+    {
+     "name": "nvmlEventSetWait",
+     "qualname": "nvmlEventSetWait",
+     "kind": "function",
+     "start": 1462,
+     "end": 1467,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1463
+      },
+      {
+       "name": "c_nvmlEventData_t",
+       "line": 1464
+      },
+      {
+       "name": "fn",
+       "line": 1465
+      },
+      {
+       "name": "byref",
+       "line": 1465
+      },
+      {
+       "name": "c_uint",
+       "line": 1465
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1466
+      }
+     ]
+    },
+    {
+     "name": "nvmlEventSetFree",
+     "qualname": "nvmlEventSetFree",
+     "kind": "function",
+     "start": 1470,
+     "end": 1474,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1471
+      },
+      {
+       "name": "fn",
+       "line": 1472
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1473
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceOnSameBoard",
+     "qualname": "nvmlDeviceOnSameBoard",
+     "kind": "function",
+     "start": 1477,
+     "end": 1482,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1478
+      },
+      {
+       "name": "c_int",
+       "line": 1479
+      },
+      {
+       "name": "fn",
+       "line": 1480
+      },
+      {
+       "name": "byref",
+       "line": 1480
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1481
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetCurrPcieLinkGeneration",
+     "qualname": "nvmlDeviceGetCurrPcieLinkGeneration",
+     "kind": "function",
+     "start": 1485,
+     "end": 1490,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1486
+      },
+      {
+       "name": "c_uint",
+       "line": 1487
+      },
+      {
+       "name": "fn",
+       "line": 1488
+      },
+      {
+       "name": "byref",
+       "line": 1488
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1489
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetMaxPcieLinkGeneration",
+     "qualname": "nvmlDeviceGetMaxPcieLinkGeneration",
+     "kind": "function",
+     "start": 1493,
+     "end": 1498,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1494
+      },
+      {
+       "name": "c_uint",
+       "line": 1495
+      },
+      {
+       "name": "fn",
+       "line": 1496
+      },
+      {
+       "name": "byref",
+       "line": 1496
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1497
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetCurrPcieLinkWidth",
+     "qualname": "nvmlDeviceGetCurrPcieLinkWidth",
+     "kind": "function",
+     "start": 1501,
+     "end": 1506,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1502
+      },
+      {
+       "name": "c_uint",
+       "line": 1503
+      },
+      {
+       "name": "fn",
+       "line": 1504
+      },
+      {
+       "name": "byref",
+       "line": 1504
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1505
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetMaxPcieLinkWidth",
+     "qualname": "nvmlDeviceGetMaxPcieLinkWidth",
+     "kind": "function",
+     "start": 1509,
+     "end": 1514,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1510
+      },
+      {
+       "name": "c_uint",
+       "line": 1511
+      },
+      {
+       "name": "fn",
+       "line": 1512
+      },
+      {
+       "name": "byref",
+       "line": 1512
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1513
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetSupportedClocksThrottleReasons",
+     "qualname": "nvmlDeviceGetSupportedClocksThrottleReasons",
+     "kind": "function",
+     "start": 1517,
+     "end": 1522,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_ulonglong",
+       "line": 1518
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1519
+      },
+      {
+       "name": "fn",
+       "line": 1520
+      },
+      {
+       "name": "byref",
+       "line": 1520
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1521
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetCurrentClocksThrottleReasons",
+     "qualname": "nvmlDeviceGetCurrentClocksThrottleReasons",
+     "kind": "function",
+     "start": 1525,
+     "end": 1530,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_ulonglong",
+       "line": 1526
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1527
+      },
+      {
+       "name": "fn",
+       "line": 1528
+      },
+      {
+       "name": "byref",
+       "line": 1528
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1529
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetIndex",
+     "qualname": "nvmlDeviceGetIndex",
+     "kind": "function",
+     "start": 1533,
+     "end": 1538,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1534
+      },
+      {
+       "name": "c_uint",
+       "line": 1535
+      },
+      {
+       "name": "fn",
+       "line": 1536
+      },
+      {
+       "name": "byref",
+       "line": 1536
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1537
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetAccountingMode",
+     "qualname": "nvmlDeviceGetAccountingMode",
+     "kind": "function",
+     "start": 1541,
+     "end": 1546,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1542
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1543
+      },
+      {
+       "name": "fn",
+       "line": 1544
+      },
+      {
+       "name": "byref",
+       "line": 1544
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1545
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetAccountingMode",
+     "qualname": "nvmlDeviceSetAccountingMode",
+     "kind": "function",
+     "start": 1548,
+     "end": 1552,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1549
+      },
+      {
+       "name": "fn",
+       "line": 1550
+      },
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1550
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1551
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceClearAccountingPids",
+     "qualname": "nvmlDeviceClearAccountingPids",
+     "kind": "function",
+     "start": 1554,
+     "end": 1558,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1555
+      },
+      {
+       "name": "fn",
+       "line": 1556
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1557
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetAccountingStats",
+     "qualname": "nvmlDeviceGetAccountingStats",
+     "kind": "function",
+     "start": 1560,
+     "end": 1568,
+     "size": 9,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1565,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_nvmlAccountingStats_t",
+       "line": 1561
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1562
+      },
+      {
+       "name": "fn",
+       "line": 1563
+      },
+      {
+       "name": "c_uint",
+       "line": 1563
+      },
+      {
+       "name": "byref",
+       "line": 1563
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1564
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetAccountingPids",
+     "qualname": "nvmlDeviceGetAccountingPids",
+     "kind": "function",
+     "start": 1570,
+     "end": 1576,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1571
+      },
+      {
+       "name": "nvmlDeviceGetAccountingBufferSize",
+       "line": 1571
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1573
+      },
+      {
+       "name": "fn",
+       "line": 1574
+      },
+      {
+       "name": "byref",
+       "line": 1574
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1575
+      },
+      {
+       "name": "map",
+       "line": 1576
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetAccountingBufferSize",
+     "qualname": "nvmlDeviceGetAccountingBufferSize",
+     "kind": "function",
+     "start": 1578,
+     "end": 1583,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1579
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1580
+      },
+      {
+       "name": "fn",
+       "line": 1581
+      },
+      {
+       "name": "byref",
+       "line": 1581
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1582
+      },
+      {
+       "name": "int",
+       "line": 1583
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetRetiredPages",
+     "qualname": "nvmlDeviceGetRetiredPages",
+     "kind": "function",
+     "start": 1585,
+     "end": 1606,
+     "size": 22,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1594,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 1596,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "_nvmlPageRetirementCause_t",
+       "line": 1586
+      },
+      {
+       "name": "c_uint",
+       "line": 1587
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1588
+      },
+      {
+       "name": "fn",
+       "line": 1591
+      },
+      {
+       "name": "byref",
+       "line": 1591
+      },
+      {
+       "name": "NVMLError",
+       "line": 1596
+      },
+      {
+       "name": "page_array",
+       "line": 1603
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1605
+      },
+      {
+       "name": "map",
+       "line": 1606
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetRetiredPagesPendingStatus",
+     "qualname": "nvmlDeviceGetRetiredPagesPendingStatus",
+     "kind": "function",
+     "start": 1608,
+     "end": 1613,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1609
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1610
+      },
+      {
+       "name": "fn",
+       "line": 1611
+      },
+      {
+       "name": "byref",
+       "line": 1611
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1612
+      },
+      {
+       "name": "int",
+       "line": 1613
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetAPIRestriction",
+     "qualname": "nvmlDeviceGetAPIRestriction",
+     "kind": "function",
+     "start": 1615,
+     "end": 1620,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1616
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1617
+      },
+      {
+       "name": "fn",
+       "line": 1618
+      },
+      {
+       "name": "_nvmlRestrictedAPI_t",
+       "line": 1618
+      },
+      {
+       "name": "byref",
+       "line": 1618
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1619
+      },
+      {
+       "name": "int",
+       "line": 1620
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceSetAPIRestriction",
+     "qualname": "nvmlDeviceSetAPIRestriction",
+     "kind": "function",
+     "start": 1622,
+     "end": 1626,
+     "size": 5,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1623
+      },
+      {
+       "name": "fn",
+       "line": 1624
+      },
+      {
+       "name": "_nvmlRestrictedAPI_t",
+       "line": 1624
+      },
+      {
+       "name": "_nvmlEnableState_t",
+       "line": 1624
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1625
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetBridgeChipInfo",
+     "qualname": "nvmlDeviceGetBridgeChipInfo",
+     "kind": "function",
+     "start": 1628,
+     "end": 1633,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_nvmlBridgeChipHierarchy_t",
+       "line": 1629
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1630
+      },
+      {
+       "name": "fn",
+       "line": 1631
+      },
+      {
+       "name": "byref",
+       "line": 1631
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1632
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetSamples",
+     "qualname": "nvmlDeviceGetSamples",
+     "kind": "function",
+     "start": 1635,
+     "end": 1653,
+     "size": 19,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1646,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 1647,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "_nvmlSamplingType_t",
+       "line": 1636
+      },
+      {
+       "name": "c_ulonglong",
+       "line": 1637
+      },
+      {
+       "name": "c_uint",
+       "line": 1638
+      },
+      {
+       "name": "_nvmlValueType_t",
+       "line": 1639
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1640
+      },
+      {
+       "name": "fn",
+       "line": 1643
+      },
+      {
+       "name": "byref",
+       "line": 1643
+      },
+      {
+       "name": "NVMLError",
+       "line": 1647
+      },
+      {
+       "name": "sampleArray",
+       "line": 1650
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1652
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetViolationStatus",
+     "qualname": "nvmlDeviceGetViolationStatus",
+     "kind": "function",
+     "start": 1655,
+     "end": 1663,
+     "size": 9,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlPerfPolicyType_t",
+       "line": 1656
+      },
+      {
+       "name": "c_nvmlViolationTime_t",
+       "line": 1657
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1658
+      },
+      {
+       "name": "fn",
+       "line": 1661
+      },
+      {
+       "name": "byref",
+       "line": 1661
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1662
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetPcieThroughput",
+     "qualname": "nvmlDeviceGetPcieThroughput",
+     "kind": "function",
+     "start": 1665,
+     "end": 1670,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1666
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1667
+      },
+      {
+       "name": "fn",
+       "line": 1668
+      },
+      {
+       "name": "_nvmlPcieUtilCounter_t",
+       "line": 1668
+      },
+      {
+       "name": "byref",
+       "line": 1668
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1669
+      }
+     ]
+    },
+    {
+     "name": "nvmlSystemGetTopologyGpuSet",
+     "qualname": "nvmlSystemGetTopologyGpuSet",
+     "kind": "function",
+     "start": 1672,
+     "end": 1686,
+     "size": 15,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1679,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 1680,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1673
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1674
+      },
+      {
+       "name": "fn",
+       "line": 1677
+      },
+      {
+       "name": "byref",
+       "line": 1677
+      },
+      {
+       "name": "NVMLError",
+       "line": 1680
+      },
+      {
+       "name": "device_array",
+       "line": 1683
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1685
+      },
+      {
+       "name": "map",
+       "line": 1686
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetTopologyNearestGpus",
+     "qualname": "nvmlDeviceGetTopologyNearestGpus",
+     "kind": "function",
+     "start": 1688,
+     "end": 1703,
+     "size": 16,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "if",
+       "line": 1695,
+       "detail": ""
+      },
+      {
+       "kind": "raise",
+       "line": 1696,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "c_uint",
+       "line": 1689
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1690
+      },
+      {
+       "name": "fn",
+       "line": 1693
+      },
+      {
+       "name": "byref",
+       "line": 1693
+      },
+      {
+       "name": "NVMLError",
+       "line": 1696
+      },
+      {
+       "name": "device_array",
+       "line": 1700
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1702
+      },
+      {
+       "name": "map",
+       "line": 1703
+      }
+     ]
+    },
+    {
+     "name": "nvmlDeviceGetTopologyCommonAncestor",
+     "qualname": "nvmlDeviceGetTopologyCommonAncestor",
+     "kind": "function",
+     "start": 1705,
+     "end": 1710,
+     "size": 6,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "_nvmlGpuTopologyLevel_t",
+       "line": 1706
+      },
+      {
+       "name": "_nvmlGetFunctionPointer",
+       "line": 1707
+      },
+      {
+       "name": "fn",
+       "line": 1708
+      },
+      {
+       "name": "byref",
+       "line": 1708
+      },
+      {
+       "name": "_nvmlCheckReturn",
+       "line": 1709
+      }
+     ]
+    },
+    {
+     "name": "(imports)",
+     "qualname": "(imports)",
+     "kind": "imports",
+     "start": 0,
+     "end": 0,
+     "size": 0,
+     "decorators": [],
+     "imports": [
+      {
+       "module": "ctypes",
+       "name": "*",
+       "as": "*",
+       "line": 32
+      },
+      {
+       "module": "ctypes.util",
+       "name": "find_library",
+       "as": "find_library",
+       "line": 33
+      },
+      {
+       "module": "sys",
+       "name": null,
+       "as": "sys",
+       "line": 34
+      },
+      {
+       "module": "os",
+       "name": null,
+       "as": "os",
+       "line": 35
+      },
+      {
+       "module": "threading",
+       "name": null,
+       "as": "threading",
+       "line": 36
+      },
+      {
+       "module": "string",
+       "name": null,
+       "as": "string",
+       "line": 37
+      }
+     ]
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "repository.py",
+   "kind": "source",
+   "lang": "python",
+   "binary": false,
+   "lines": 15,
+   "symbols": [
+    {
+     "name": "get_head",
+     "qualname": "get_head",
+     "kind": "function",
+     "start": 4,
+     "end": 5,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "().strip",
+       "line": 5
+      },
+      {
+       "name": "().decode",
+       "line": 5
+      },
+      {
+       "name": "subprocess.check_output",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "name": "fetch",
+     "qualname": "fetch",
+     "kind": "function",
+     "start": 8,
+     "end": 11,
+     "size": 4,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "subprocess.run",
+       "line": 9
+      },
+      {
+       "name": "().split",
+       "line": 10
+      },
+      {
+       "name": "().strip",
+       "line": 10
+      },
+      {
+       "name": "().decode",
+       "line": 10
+      },
+      {
+       "name": "subprocess.check_output",
+       "line": 10
+      }
+     ]
+    },
+    {
+     "name": "pull",
+     "qualname": "pull",
+     "kind": "function",
+     "start": 14,
+     "end": 15,
+     "size": 2,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "subprocess.run",
+       "line": 15
+      }
+     ]
+    },
+    {
+     "name": "(imports)",
+     "qualname": "(imports)",
+     "kind": "imports",
+     "start": 0,
+     "end": 0,
+     "size": 0,
+     "decorators": [],
+     "imports": [
+      {
+       "module": "subprocess",
+       "name": null,
+       "as": "subprocess",
+       "line": 1
+      }
+     ]
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "requirements.txt",
+   "kind": "build",
+   "lang": null,
+   "binary": false,
+   "lines": 9,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "supervisor-conf-gen.py",
+   "kind": "source",
+   "lang": "python",
+   "binary": false,
+   "lines": 42,
+   "symbols": [
+    {
+     "name": "_generate_conf",
+     "qualname": "_generate_conf",
+     "kind": "function",
+     "start": 6,
+     "end": 14,
+     "size": 9,
+     "decorators": [],
+     "branches": [
+      {
+       "kind": "ternary",
+       "line": 11,
+       "detail": ""
+      },
+      {
+       "kind": "ternary",
+       "line": 12,
+       "detail": ""
+      }
+     ],
+     "calls": []
+    },
+    {
+     "name": "generate_main_conf",
+     "qualname": "generate_main_conf",
+     "kind": "function",
+     "start": 17,
+     "end": 23,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "getpass.getuser",
+       "line": 18
+      },
+      {
+       "name": "os.getcwd",
+       "line": 22
+      },
+      {
+       "name": "_generate_conf",
+       "line": 23
+      }
+     ]
+    },
+    {
+     "name": "generate_manager_conf",
+     "qualname": "generate_manager_conf",
+     "kind": "function",
+     "start": 26,
+     "end": 32,
+     "size": 7,
+     "decorators": [],
+     "branches": [],
+     "calls": [
+      {
+       "name": "os.getcwd",
+       "line": 31
+      },
+      {
+       "name": "_generate_conf",
+       "line": 32
+      }
+     ]
+    },
+    {
+     "name": "(imports)",
+     "qualname": "(imports)",
+     "kind": "imports",
+     "start": 0,
+     "end": 0,
+     "size": 0,
+     "decorators": [],
+     "imports": [
+      {
+       "module": "getpass",
+       "name": null,
+       "as": "getpass",
+       "line": 1
+      },
+      {
+       "module": "os",
+       "name": null,
+       "as": "os",
+       "line": 2
+      },
+      {
+       "module": "sys",
+       "name": null,
+       "as": "sys",
+       "line": 3
+      }
+     ]
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "screenshots/gpu.png",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "screenshots/home.png",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "screenshots/host.png",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/index.html",
+   "kind": "source",
+   "lang": "html",
+   "binary": false,
+   "lines": 27,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/css/app.css",
+   "kind": "source",
+   "lang": "css",
+   "binary": false,
+   "lines": 255,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/css/app.css.map",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 1,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/css/app.less",
+   "kind": "source",
+   "lang": "css",
+   "binary": false,
+   "lines": 286,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/css/semantic.min.css",
+   "kind": "source",
+   "lang": "css",
+   "binary": false,
+   "lines": 364,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/brand-icons.eot",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/brand-icons.svg",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 1008,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/brand-icons.ttf",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/brand-icons.woff",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/brand-icons.woff2",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/icons.eot",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/icons.otf",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/icons.svg",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 1518,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/icons.ttf",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/icons.woff",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/icons.woff2",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/outline-icons.eot",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/outline-icons.svg",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 366,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/outline-icons.ttf",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/outline-icons.woff",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/fonts/outline-icons.woff2",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/css/themes/default/assets/images/flags.png",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/image/logo-128.png",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/image/logo-256.png",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/image/logo-64.png",
+   "kind": "other",
+   "lang": null,
+   "binary": true,
+   "lines": 0,
+   "symbols": [],
+   "routes": [],
+   "unread": "NUL bytes"
+  },
+  {
+   "path": "static/image/logo.svg",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 1,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/js/activity-detector.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 154,
+   "symbols": [
+    {
+     "name": "setState",
+     "qualname": "setState",
+     "kind": "function",
+     "start": 67,
+     "end": 77,
+     "size": 11,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "if",
+       "line": 69,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 72,
+       "detail": ""
+      }
+     ],
+     "calls": []
+    },
+    {
+     "name": "handleUserActivityEvent",
+     "qualname": "handleUserActivityEvent",
+     "kind": "function",
+     "start": 78,
+     "end": 83,
+     "size": 6,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "if",
+       "line": 79,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "setState",
+       "line": 80
+      }
+     ]
+    },
+    {
+     "name": "handleUserInactivityEvent",
+     "qualname": "handleUserInactivityEvent",
+     "kind": "function",
+     "start": 84,
+     "end": 87,
+     "size": 4,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": [
+      {
+       "name": "setState",
+       "line": 85
+      }
+     ]
+    },
+    {
+     "name": "handleVisibilityChangeEvent",
+     "qualname": "handleVisibilityChangeEvent",
+     "kind": "function",
+     "start": 88,
+     "end": 95,
+     "size": 8,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": [
+      {
+       "name": "setState",
+       "line": 89
+      }
+     ]
+    },
+    {
+     "name": "init",
+     "qualname": "init",
+     "kind": "function",
+     "start": 96,
+     "end": 114,
+     "size": 19,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "if",
+       "line": 105,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "setState",
+       "line": 97
+      }
+     ]
+    },
+    {
+     "name": "on",
+     "qualname": "on",
+     "kind": "function",
+     "start": 115,
+     "end": 116,
+     "size": 2,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": []
+    },
+    {
+     "name": "off",
+     "qualname": "off",
+     "kind": "function",
+     "start": 117,
+     "end": 128,
+     "size": 12,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "if",
+       "line": 119,
+       "detail": ""
+      }
+     ],
+     "calls": []
+    },
+    {
+     "name": "stop",
+     "qualname": "stop",
+     "kind": "function",
+     "start": 129,
+     "end": 154,
+     "size": 26,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "if",
+       "line": 141,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 146,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "init",
+       "line": 147
+      }
+     ]
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "static/js/angular-route.min.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 17,
+   "symbols": [
+    {
+     "name": "z",
+     "qualname": "z",
+     "kind": "function",
+     "start": 13,
+     "end": 17,
+     "size": 5,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": []
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "static/js/angular-route.min.js.map",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 8,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/js/angular.min.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 334,
+   "symbols": [
+    {
+     "name": "ab",
+     "qualname": "ab",
+     "kind": "function",
+     "start": 10,
+     "end": 34,
+     "size": 25,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "case",
+       "line": 11,
+       "detail": ""
+      }
+     ],
+     "calls": []
+    },
+    {
+     "name": "jc",
+     "qualname": "jc",
+     "kind": "function",
+     "start": 35,
+     "end": 51,
+     "size": 17,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": [
+      {
+       "name": "h",
+       "line": 39
+      },
+      {
+       "name": "n",
+       "line": 51
+      }
+     ]
+    },
+    {
+     "name": "yf",
+     "qualname": "yf",
+     "kind": "function",
+     "start": 52,
+     "end": 53,
+     "size": 2,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "if",
+       "line": 53,
+       "detail": ""
+      }
+     ],
+     "calls": []
+    },
+    {
+     "name": "Yc",
+     "qualname": "Yc",
+     "kind": "function",
+     "start": 54,
+     "end": 59,
+     "size": 6,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": []
+    },
+    {
+     "name": "ca",
+     "qualname": "ca",
+     "kind": "function",
+     "start": 60,
+     "end": 109,
+     "size": 50,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "if",
+       "line": 72,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "n",
+       "line": 81
+      },
+      {
+       "name": "h",
+       "line": 86
+      }
+     ]
+    },
+    {
+     "name": "h",
+     "qualname": "h",
+     "kind": "function",
+     "start": 110,
+     "end": 128,
+     "size": 19,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": [
+      {
+       "name": "n",
+       "line": 112
+      }
+     ]
+    },
+    {
+     "name": "Id",
+     "qualname": "Id",
+     "kind": "function",
+     "start": 129,
+     "end": 133,
+     "size": 5,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": [
+      {
+       "name": "h",
+       "line": 131
+      }
+     ]
+    },
+    {
+     "name": "Qf",
+     "qualname": "Qf",
+     "kind": "function",
+     "start": 134,
+     "end": 188,
+     "size": 55,
+     "decorators": [],
+     "approximate": true,
+     "branches": [],
+     "calls": [
+      {
+       "name": "h",
+       "line": 136
+      },
+      {
+       "name": "n",
+       "line": 136
+      }
+     ]
+    },
+    {
+     "name": "n",
+     "qualname": "n",
+     "kind": "function",
+     "start": 189,
+     "end": 334,
+     "size": 146,
+     "decorators": [],
+     "approximate": true,
+     "branches": [
+      {
+       "kind": "case",
+       "line": 221,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 222,
+       "detail": ""
+      },
+      {
+       "kind": "if",
+       "line": 313,
+       "detail": ""
+      }
+     ],
+     "calls": [
+      {
+       "name": "h",
+       "line": 190
+      },
+      {
+       "name": "jc",
+       "line": 199
+      },
+      {
+       "name": "Id",
+       "line": 231
+      }
+     ]
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "static/js/app.coffee",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 429,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/js/app.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 804,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/js/app.js.map",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 13,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/js/jquery.min.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 2,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/js/moment.min.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 1,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/js/semantic.min.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 11,
+   "symbols": [],
+   "routes": [
+    {
+     "methods": [
+      "UI"
+     ],
+     "path": "/",
+     "handler": "",
+     "line": 11
+    },
+    {
+     "methods": [
+      "UI"
+     ],
+     "path": "History enabled, but no path was specified",
+     "handler": "",
+     "line": 11
+    }
+   ]
+  },
+  {
+   "path": "static/js/socket.io.min.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 7,
+   "symbols": [],
+   "routes": [
+    {
+     "methods": [
+      "UI"
+     ],
+     "path": "/engine.io",
+     "handler": "",
+     "line": 6
+    }
+   ]
+  },
+  {
+   "path": "static/js/socket.io.min.js.map",
+   "kind": "other",
+   "lang": null,
+   "binary": false,
+   "lines": 1,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/js/ua-parser.min.js",
+   "kind": "source",
+   "lang": "javascript",
+   "binary": false,
+   "lines": 1,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/ui/404.html",
+   "kind": "source",
+   "lang": "html",
+   "binary": false,
+   "lines": 11,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/ui/footer.html",
+   "kind": "source",
+   "lang": "html",
+   "binary": false,
+   "lines": 41,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/ui/home.html",
+   "kind": "source",
+   "lang": "html",
+   "binary": false,
+   "lines": 159,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "static/ui/host.html",
+   "kind": "source",
+   "lang": "html",
+   "binary": false,
+   "lines": 649,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/__init__.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 43,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/blas.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 12,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/fv.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 22,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/himpi.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 120,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/mdl.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 72,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/media.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 163,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/op.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 29,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/prof.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 35,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/rt.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 63,
+   "symbols": [],
+   "routes": []
+  },
+  {
+   "path": "stubs/acl/util.pyi",
+   "kind": "source",
+   "lang": "other-code",
+   "binary": false,
+   "lines": 7,
+   "symbols": [],
+   "routes": []
+  }
+ ]
+}

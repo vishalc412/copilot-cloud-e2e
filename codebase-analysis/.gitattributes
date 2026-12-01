@@ -1,0 +1,26 @@
+# Written by analyzing-a-codebase: how Git merges this folder when several people update it.
+# A page changed on both sides is never mixed line by line (its line numbers would count against two versions
+# of the code): Git keeps your side and reports a conflict. Inspect both sides before resolving. Preserve
+# owner answers, decisions, unresolved questions, corrections and exclusions; recheck citations after merge.
+# Changelogs keep both sides. Generated files keep one side and are rebuilt by the scripts.
+*.md merge=binary
+CHANGELOG.md merge=union
+delta-log.md merge=union
+ledger/baseline.json merge=binary
+ledger/inventory.json merge=binary
+ledger/session.json merge=binary
+ledger/next.md merge=binary
+ledger/delta.md merge=binary
+ledger/track.md merge=binary
+ledger/symbol-checklist.md merge=binary
+ledger/coverage-report.md merge=binary
+ledger/citations.tsv merge=binary
+ledger/components/*/session.json merge=binary
+ledger/components/*/status.json merge=binary
+ledger/components/*/next.md merge=binary
+ledger/components/*/coverage-report.md merge=binary
+ledger/components/*/citations.tsv merge=binary
+components.json merge=binary
+knowledge/*.json merge=binary
+knowledge/*.jsonl merge=binary
+knowledge/*.csv merge=binary
