@@ -1,0 +1,95 @@
+{
+ "schema": 1,
+ "tool": "analyzing-a-codebase/scripts/discover.py 1.12.3",
+ "generated": "2026-12-01T08:27:51",
+ "proposed": false,
+ "analysis": "codebase-analysis",
+ "budget": 6,
+ "depth": "deep",
+ "excludes": [],
+ "components": [
+  {
+   "name": "monitor-app",
+   "paths": [
+    "app.py",
+    "loggers.py",
+    "repository.py",
+    "config_app.json",
+    "oauth.config.example.json"
+   ],
+   "files": 3,
+   "lines": 517,
+   "packets": 4,
+   "est_sessions": 2,
+   "routes": 8,
+   "calls_into": [
+    "node-collector"
+   ],
+   "calls_detail": {
+    "node-collector": [
+     "get_full_status",
+     "get_static_info",
+     "get_status"
+    ]
+   },
+   "called_by": [
+    "node-collector"
+   ]
+  },
+  {
+   "name": "node-collector",
+   "paths": [
+    "collector.py",
+    "pyacl.py",
+    "stubs/",
+    "config_node.json"
+   ],
+   "files": 12,
+   "lines": 1287,
+   "packets": 13,
+   "est_sessions": 4,
+   "routes": 0,
+   "calls_into": [
+    "monitor-app"
+   ],
+   "calls_detail": {
+    "monitor-app": [
+     "get_head"
+    ]
+   },
+   "called_by": [
+    "monitor-app"
+   ]
+  },
+  {
+   "name": "manager",
+   "paths": [
+    "manager.py",
+    "supervisor-conf-gen.py"
+   ],
+   "files": 2,
+   "lines": 99,
+   "packets": 2,
+   "est_sessions": 2,
+   "routes": 2,
+   "calls_into": [],
+   "calls_detail": {},
+   "called_by": []
+  },
+  {
+   "name": "web-frontend",
+   "paths": [
+    "static/"
+   ],
+   "files": 10,
+   "lines": 1760,
+   "packets": 10,
+   "est_sessions": 3,
+   "routes": 0,
+   "calls_into": [],
+   "calls_detail": {},
+   "called_by": []
+  }
+ ],
+ "cross_calls": 9
+}
