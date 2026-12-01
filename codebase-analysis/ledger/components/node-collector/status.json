@@ -1,6 +1,6 @@
 {
  "component": "node-collector",
- "packets_done": 0,
+ "packets_done": 2,
  "packets_total": 13,
  "state": "NEXT",
  "drift": {
@@ -8,6 +8,6 @@
   "in_component": 0,
   "files": []
  },
- "last_job_digest": "6e1cd8445e8d4017",
- "updated": "2026-12-01T08:32:04"
+ "last_job_digest": "bf3a9347e18a5645",
+ "updated": "2026-12-01T08:34:16"
 }
