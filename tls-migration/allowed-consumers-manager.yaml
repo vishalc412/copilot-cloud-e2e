@@ -1,0 +1,13 @@
+producer: manager
+trust_domain: local.invalid   # local: the placeholder is accepted; sign-csr.sh refuses it outside local
+consumers:
+  - id: monitor
+    owner: repository owner (@vishalc412)
+    contact: repository owner
+    cadence: quarterly   # owner said "per release"; the gate accepts continuous|daily|weekly|monthly|quarterly, so quarterly is the nearest (owner to change if wrong)
+    added: 2026-12-01
+  - id: operator
+    owner: repository owner (@vishalc412)
+    contact: repository owner
+    cadence: quarterly   # owner said "per release"; the gate accepts continuous|daily|weekly|monthly|quarterly, so quarterly is the nearest (owner to change if wrong)
+    added: 2026-12-01

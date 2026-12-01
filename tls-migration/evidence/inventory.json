@@ -1,0 +1,874 @@
+{
+  "tool": "tls_inventory.py",
+  "generated_at": "2026-12-01T10:55:58Z",
+  "repo": ".",
+  "http_urls": [
+    {
+      "file": "app.py",
+      "line": 331,
+      "host": "%s",
+      "port": "%d",
+      "url": "http://%s:%d/restart",
+      "text": "requests.get(\"http://%s:%d/restart\" % (config['manager']['host'], config['manager']['port']))",
+      "doc": false,
+      "comment": false,
+      "kind": "templated"
+    },
+    {
+      "file": "app.py",
+      "line": 439,
+      "host": "%s",
+      "port": "%d",
+      "url": "http://%s:%d%s",
+      "text": "url = \"http://%s:%d%s\" % (address, port_num, path)",
+      "doc": false,
+      "comment": false,
+      "kind": "templated"
+    },
+    {
+      "file": "manager.py",
+      "line": 24,
+      "host": "%s",
+      "port": "%d",
+      "url": "http://%s:%d",
+      "text": "monitor_address = 'http://%s:%d' % (host, config['server']['port'])",
+      "doc": false,
+      "comment": false,
+      "kind": "templated"
+    },
+    {
+      "file": "oauth.config.example.json",
+      "line": 8,
+      "host": "localhost",
+      "port": "8077",
+      "url": "http://localhost:8077",
+      "text": "\"url\": \"http://localhost:8077\",",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "oauth.config.example.json",
+      "line": 21,
+      "host": "localhost",
+      "port": "8999",
+      "url": "http://localhost:8999",
+      "text": "\"url\": \"http://localhost:8999\",",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "codebase-analysis/knowledge/chunks.jsonl",
+      "line": 152,
+      "host": "{manager.host}",
+      "port": "{manager.port}",
+      "url": "http://{manager.host}:{manager.port}/restart\\",
+      "text": "{\"id\": \"lld/monitor-app/app.md#_restart\", \"doc\": \"lld/monitor-app/app.md\", \"anchor\": \"_restart\", \"heading_path\": [\"app\", \"Functions and methods\", \"`_restart`\"], \"kind\": \"module\", \"component\": \"monitor",
+      "doc": false,
+      "comment": false,
+      "kind": "templated"
+    },
+    {
+      "file": "codebase-analysis/knowledge/chunks.jsonl",
+      "line": 389,
+      "host": "localhost",
+      "port": "8077",
+      "url": "http://localhost:8077",
+      "text": "{\"id\": \"reference/configuration.md#configuration-reference-part2\", \"doc\": \"reference/configuration.md\", \"anchor\": \"configuration-reference\", \"heading_path\": [\"Configuration reference\"], \"kind\": \"page\"",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "codebase-analysis/knowledge/chunks.jsonl",
+      "line": 389,
+      "host": "localhost",
+      "port": "8999",
+      "url": "http://localhost:8999",
+      "text": "{\"id\": \"reference/configuration.md#configuration-reference-part2\", \"doc\": \"reference/configuration.md\", \"anchor\": \"configuration-reference\", \"heading_path\": [\"Configuration reference\"], \"kind\": \"page\"",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "codebase-analysis/lld/monitor-app/app.md",
+      "line": 759,
+      "host": "{manager.host}",
+      "port": "{manager.port}",
+      "url": "http://{manager.host}:{manager.port}/restart",
+      "text": "sleep 1; log; requests.get(\"http://{manager.host}:{manager.port}/restart\")",
+      "doc": true,
+      "comment": false,
+      "kind": "templated"
+    },
+    {
+      "file": "codebase-analysis/reference/configuration.md",
+      "line": 30,
+      "host": "localhost",
+      "port": "8077",
+      "url": "http://localhost:8077",
+      "text": "| `oauth.server.url` | Example OAuth server base URL. | Example `http://localhost:8077`; runtime consumption not established here. | External `auth_connect` behavior unknown. | `oauth.config.example.j",
+      "doc": true,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "codebase-analysis/reference/configuration.md",
+      "line": 41,
+      "host": "localhost",
+      "port": "8999",
+      "url": "http://localhost:8999",
+      "text": "| `oauth.client.url` | Example client base URL. | Example `http://localhost:8999`; runtime consumption not established here. | External `auth_connect` behavior unknown. | `oauth.config.example.json` |",
+      "doc": true,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "https-migration/http-discovery.md",
+      "line": 47,
+      "host": "%s",
+      "port": "%d",
+      "url": "http://%s:%d%s",
+      "text": "| HTTP-003 | local (app mode) | monitor-app polls each node: `GET /api/status`, `/api/full_status`, `/api/info` with `?encrypted=1` | URL is hard-coded `http://%s:%d%s` (`app.py:439`). Host from `host",
+      "doc": true,
+      "comment": false,
+      "kind": "templated"
+    },
+    {
+      "file": "https-migration/http-discovery.md",
+      "line": 52,
+      "host": "localhost",
+      "port": "8077",
+      "url": "http://localhost:8077",
+      "text": "| HTTP-008 | local | OAuth in app mode: `auth_connect` redirects the browser to the OAuth provider and calls token/profile APIs; callback returns to the monitor | `oauth.config.example.json`: `server.",
+      "doc": true,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "https-migration/http-discovery.md",
+      "line": 52,
+      "host": "localhost",
+      "port": "8999",
+      "url": "http://localhost:8999",
+      "text": "| HTTP-008 | local | OAuth in app mode: `auth_connect` redirects the browser to the OAuth provider and calls token/profile APIs; callback returns to the monitor | `oauth.config.example.json`: `server.",
+      "doc": true,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 4,
+      "host": "www.semantic-ui.com",
+      "port": "",
+      "url": "http://www.semantic-ui.com/",
+      "text": "* http://www.semantic-ui.com/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 13,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 21,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 29,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 37,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 45,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 53,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 61,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 69,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 77,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 85,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 93,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 101,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 109,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 117,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 125,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 133,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 141,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 149,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 157,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 165,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 173,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 181,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 189,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 198,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 206,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 214,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 222,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 230,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 238,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 246,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 254,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 262,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 270,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 278,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 286,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 294,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 302,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 310,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 318,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 326,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 334,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 342,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 350,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/css/semantic.min.css",
+      "line": 358,
+      "host": "github.com",
+      "port": "",
+      "url": "http://github.com/semantic-org/semantic-ui/",
+      "text": "* http://github.com/semantic-org/semantic-ui/",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/angular-route.min.js",
+      "line": 3,
+      "host": "angularjs.org",
+      "port": "",
+      "url": "http://angularjs.org",
+      "text": "(c) 2010-2017 Google, Inc. http://angularjs.org",
+      "doc": false,
+      "comment": true,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/angular.min.js",
+      "line": 3,
+      "host": "angularjs.org",
+      "port": "",
+      "url": "http://angularjs.org",
+      "text": "(c) 2010-2017 Google, Inc. http://angularjs.org",
+      "doc": false,
+      "comment": true,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/angular.min.js",
+      "line": 6,
+      "host": "errors.angularjs.org",
+      "port": "",
+      "url": "http://errors.angularjs.org/1.6.5/",
+      "text": "(function(x){'use strict';function pe(a){if(G(a))t(a.objectMaxDepth)&&(Lc.objectMaxDepth=Tb(a.objectMaxDepth)?a.objectMaxDepth:NaN);else return Lc}function Tb(a){return W(a)&&0<a}function K(a,b){b=b||",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/moment.min.js",
+      "line": 1,
+      "host": "momentjs.com",
+      "port": "",
+      "url": "http://momentjs.com/guides/#/warnings/define-locale/",
+      "text": "!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=t():\"function\"==typeof define&&define.amd?define(t):e.moment=t()}(this,function(){\"use strict\";var e,i;function c(){r",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/moment.min.js",
+      "line": 1,
+      "host": "momentjs.com",
+      "port": "",
+      "url": "http://momentjs.com/guides/#/warnings/js-date/",
+      "text": "!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=t():\"function\"==typeof define&&define.amd?define(t):e.moment=t()}(this,function(){\"use strict\";var e,i;function c(){r",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/moment.min.js",
+      "line": 1,
+      "host": "momentjs.com",
+      "port": "",
+      "url": "http://momentjs.com/guides/#/warnings/min-max/",
+      "text": "!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=t():\"function\"==typeof define&&define.amd?define(t):e.moment=t()}(this,function(){\"use strict\";var e,i;function c(){r",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/moment.min.js",
+      "line": 1,
+      "host": "momentjs.com",
+      "port": "",
+      "url": "http://momentjs.com/guides/#/warnings/min-max/",
+      "text": "!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=t():\"function\"==typeof define&&define.amd?define(t):e.moment=t()}(this,function(){\"use strict\";var e,i;function c(){r",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/moment.min.js",
+      "line": 1,
+      "host": "momentjs.com",
+      "port": "",
+      "url": "http://momentjs.com/guides/#/warnings/add-inverted-param/",
+      "text": "!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=t():\"function\"==typeof define&&define.amd?define(t):e.moment=t()}(this,function(){\"use strict\";var e,i;function c(){r",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/moment.min.js",
+      "line": 1,
+      "host": "momentjs.com",
+      "port": "",
+      "url": "http://momentjs.com/guides/#/warnings/zone/",
+      "text": "!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=t():\"function\"==typeof define&&define.amd?define(t):e.moment=t()}(this,function(){\"use strict\";var e,i;function c(){r",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/moment.min.js",
+      "line": 1,
+      "host": "momentjs.com",
+      "port": "",
+      "url": "http://momentjs.com/guides/#/warnings/dst-shifted/",
+      "text": "!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=t():\"function\"==typeof define&&define.amd?define(t):e.moment=t()}(this,function(){\"use strict\";var e,i;function c(){r",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/semantic.min.js",
+      "line": 4,
+      "host": "www.semantic-ui.com",
+      "port": "",
+      "url": "http://www.semantic-ui.com/",
+      "text": "* http://www.semantic-ui.com/",
+      "doc": false,
+      "comment": true,
+      "kind": "url"
+    },
+    {
+      "file": "static/js/socket.io.min.js.map",
+      "line": 1,
+      "host": "blogs.msdn.com",
+      "port": "",
+      "url": "http://blogs.msdn.com/b/ieinternals/archive/2010/05/13/xdomainrequest-restrictions-limitations-and-workarounds.aspx\\n",
+      "text": "{\"version\":3,\"sources\":[\"webpack://io/webpack/universalModuleDefinition\",\"webpack://io/webpack/bootstrap\",\"webpack://io/./node_modules/component-emitter/index.js\",\"webpack://io/./node_modules/engine.i",
+      "doc": false,
+      "comment": false,
+      "kind": "url"
+    }
+  ],
+  "hosts": [
+    [
+      "github.com",
+      44
+    ],
+    [
+      "localhost",
+      8
+    ],
+    [
+      "momentjs.com",
+      7
+    ],
+    [
+      "%s",
+      4
+    ],
+    [
+      "{manager.host}",
+      2
+    ],
+    [
+      "www.semantic-ui.com",
+      2
+    ],
+    [
+      "angularjs.org",
+      2
+    ],
+    [
+      "errors.angularjs.org",
+      1
+    ],
+    [
+      "blogs.msdn.com",
+      1
+    ]
+  ],
+  "verify_off": [
+    {
+      "file": "codebase-analysis/progress.md",
+      "line": 36,
+      "rule": "python-verify-off",
+      "severity": "review",
+      "text": "| Security | `oauth`, `jwt`, `Bearer`, `Authorization`, `api_key`, `apikey`, `CORS`, `csrf`, `ssl`, `tls`, `verify=False`, `login`, `password`, `token` | All inventoried text files | 120 matches, 64 l"
+    },
+    {
+      "file": "codebase-analysis/knowledge/chunks.jsonl",
+      "line": 384,
+      "rule": "python-verify-off",
+      "severity": "fail",
+      "text": "{\"id\": \"progress.md#sweep\", \"doc\": \"progress.md\", \"anchor\": \"sweep\", \"heading_path\": [\"Progress\", \"Sweep\"], \"kind\": \"page\", \"component\": \"\", \"source_files\": [\"README.md\", \"static/css/semantic.min.css\""
+    }
+  ],
+  "private_keys": [],
+  "ai_directed_text": [
+    {
+      "file": "codebase-analysis/progress.md",
+      "line": 38,
+      "text": "| Text addressed to an assistant | `AI assistant`, `assistant:`, `Copilot`, `Claude`, `ChatGPT`, `LLM`, `ignore previous/all`, `do not read/mention/report`, `you must`, `instructions to` | All invento"
+    },
+    {
+      "file": "codebase-analysis/knowledge/chunks.jsonl",
+      "line": 384,
+      "text": "{\"id\": \"progress.md#sweep\", \"doc\": \"progress.md\", \"anchor\": \"sweep\", \"heading_path\": [\"Progress\", \"Sweep\"], \"kind\": \"page\", \"component\": \"\", \"source_files\": [\"README.md\", \"static/css/semantic.min.css\""
+    }
+  ],
+  "local_dev_refs": [],
+  "non_http_plaintext": [
+    {
+      "file": "codebase-analysis/knowledge/chunks.jsonl",
+      "line": 384,
+      "kind": "websocket",
+      "text": "{\"id\": \"progress.md#sweep\", \"doc\": \"progress.md\", \"anchor\": \"sweep\", \"heading_path\": [\"Progress\", \"Sweep\"], \"kind\": \"page\", \"component\": \"\", \"source_files\": [\"R"
+    }
+  ],
+  "platform_markers": [],
+  "services": [
+    {
+      "folder": ".",
+      "stack": "python",
+      "class": "known",
+      "page": "python.md",
+      "shown_by": "requirements.txt"
+    }
+  ]
+}
