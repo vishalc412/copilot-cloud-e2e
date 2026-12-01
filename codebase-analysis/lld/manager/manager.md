@@ -39,7 +39,7 @@ The graph shows calls between functions defined in this module.
 flowchart LR
   index["get_index"]
   restart["restart"]
-  child["manager._restart"]
+  child["_restart"]
   restart -->|"self mode"| child
 ```
 
