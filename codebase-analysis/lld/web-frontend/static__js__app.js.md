@@ -274,10 +274,10 @@ Source: `static/js/app.js:453-687`
 **Steps**
 1. Copy the configuration, derive the site title, open Socket.IO at the current pathname plus `socket.io` with ten reconnection attempts (`static/js/app.js:469-475`).
 2. On `connect`, clear `loading_websocket` and set `init_success` true. On `connect_error` or `connect_timeout`, clear loading and set `init_error.msg` respectively to `WebSocket: connection error` or `WebSocket: connection timeout`; on `pong`, set `ping` to latency (`static/js/app.js:476-504`).
-2. Hide the reconnect dimmer on reconnection; on an attempt show it and refetch `api/config`, reloading if it differs and handling a supplied error or 401 redirect; mark reconnect failure (`static/js/app.js:505-536`).
-3. Record clients, parse each available user-agent into browser, device, engine, OS and CPU, and count clients (`static/js/app.js:538-563`).
-4. In app mode build a name-to-host map and apply keyed `info`, `status`, `full_status`, and `update_result` messages to their corresponding hosts. An unknown name has no guard: accessing its properties, including in the update-result helper, throws (inferred: `host_map[name]` is undefined for an unconfigured name) (`static/js/app.js:347-350`, `static/js/app.js:564-630`). In the other mode create a local host/group and apply the three telemetry messages directly (`static/js/app.js:633-657`).
-5. Publish the configuration and socket on scope, schedule uptime refresh every 30 seconds and cancel it on destruction. If the optional activity detector exists, disconnect when idle and connected, and reconnect when active and disconnected (`static/js/app.js:660-686`).
+3. Hide the reconnect dimmer on reconnection; on an attempt show it and refetch `api/config`, reloading if it differs and handling a supplied error or 401 redirect; mark reconnect failure (`static/js/app.js:505-536`).
+4. Record clients, parse each available user-agent into browser, device, engine, OS and CPU, and count clients (`static/js/app.js:538-563`).
+5. In app mode build a name-to-host map and apply keyed `info`, `status`, `full_status`, and `update_result` messages to their corresponding hosts. An unknown name has no guard: accessing its properties, including in the update-result helper, throws (inferred: `host_map[name]` is undefined for an unconfigured name) (`static/js/app.js:347-350`, `static/js/app.js:564-630`). In the other mode create a local host/group and apply the three telemetry messages directly (`static/js/app.js:633-657`).
+6. Publish the configuration and socket on scope, schedule uptime refresh every 30 seconds and cancel it on destruction. If the optional activity detector exists, disconnect when idle and connected, and reconnect when active and disconnected (`static/js/app.js:660-686`).
 
 **Pseudo-code**
 ```text

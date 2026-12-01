@@ -88,7 +88,7 @@ flowchart TB
 
 | Store or file | Reads | Writes | Evidence |
 | --- | --- | --- | --- |
-| `config.json` | Server, security, manager and monitor configuration | None in these modules | `app.py:21-24`, `app.py:51-53`, `app.py:328-331` |
+| `config.json` | Server, security, manager and monitor configuration | No writes are shown in these modules (inferred: inspected app.py, repository.py and loggers.py) | `app.py:21-24`, `app.py:51-53`, `app.py:328-331` |
 | `clients`, `host_info`, retry maps | Socket clients, cached host info and retry state | In-memory updates and removals | `app.py:44-49`, `app.py:207`, `app.py:228-229`, `app.py:391-411` |
 | Repository working tree and refs | Describe labels | Fetch and pull subprocesses | `repository.py:4-15` |
 
@@ -135,7 +135,7 @@ No component test evidence is established by these source files.
 
 ## Surprises
 
-The restart route lacks `requires_login`, while the adjacent update routes use it (`app.py:144-145`, `app.py:157-158`, `app.py:177-181`). Socket.IO is configured with `cors_allowed_origins='*'` (`app.py:41`). Data collection happens before the unencrypted remote-address check (`app.py:110-117`, `app.py:122-129`, `app.py:134-141`).
+The restart route lacks `requires_login`, while the adjacent update routes declare it; the decorator is effective in app mode and is a pass-through otherwise (`app.py:59-75`, `app.py:144-145`, `app.py:157-158`, `app.py:177-181`). Socket.IO is configured with `cors_allowed_origins='*'` (`app.py:41`). Data collection happens before the unencrypted remote-address check (`app.py:110-117`, `app.py:122-129`, `app.py:134-141`).
 
 ## For the whole-system pages
 

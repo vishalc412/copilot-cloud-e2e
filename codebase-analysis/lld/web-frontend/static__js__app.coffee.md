@@ -272,10 +272,10 @@ Source: `static/js/app.coffee:254-370`
 **Steps**
 1. Copy the configuration, derive the site title and open Socket.IO at the current pathname plus `socket.io` with ten reconnection attempts (`static/js/app.coffee:255-262`).
 2. On `connect`, clear `loading_websocket` and set `init_success` true. On `connect_error` or `connect_timeout`, clear loading and set `init_error.msg` respectively to `WebSocket: connection error` or `WebSocket: connection timeout`; on `pong`, set `ping` to latency (`static/js/app.coffee:263-279`).
-2. Hide the reconnect dimmer on reconnection; on an attempt show it and refetch `api/config`, reloading if different and handling a supplied error or 401 redirect. Mark reconnect failure (`static/js/app.coffee:280-297`).
-3. Store clients, parse each available user-agent into browser, device, engine, OS and CPU and count clients (`static/js/app.coffee:298-311`).
-4. In app mode map host names and dispatch keyed `info`, `status`, `full_status` and `update_result` messages. An unknown name has no guard: accessing its properties, including in the update-result helper, throws (inferred: `host_map[name]` is undefined for an unconfigured name) (`static/js/app.coffee:192-194`, `static/js/app.coffee:313-333`). Otherwise create a local host/group and dispatch the three telemetry messages directly (`static/js/app.coffee:334-350`).
-5. Publish config and socket on scope, schedule uptime every 30 seconds and cancel the interval on destruction. If the optional activity detector exists, disconnect when idle and connected, and reconnect when active and disconnected (`static/js/app.coffee:352-370`).
+3. Hide the reconnect dimmer on reconnection; on an attempt show it and refetch `api/config`, reloading if different and handling a supplied error or 401 redirect. Mark reconnect failure (`static/js/app.coffee:280-297`).
+4. Store clients, parse each available user-agent into browser, device, engine, OS and CPU and count clients (`static/js/app.coffee:298-311`).
+5. In app mode map host names and dispatch keyed `info`, `status`, `full_status` and `update_result` messages. An unknown name has no guard: accessing its properties, including in the update-result helper, throws (inferred: `host_map[name]` is undefined for an unconfigured name) (`static/js/app.coffee:192-194`, `static/js/app.coffee:313-333`). Otherwise create a local host/group and dispatch the three telemetry messages directly (`static/js/app.coffee:334-350`).
+6. Publish config and socket on scope, schedule uptime every 30 seconds and cancel the interval on destruction. If the optional activity detector exists, disconnect when idle and connected, and reconnect when active and disconnected (`static/js/app.coffee:352-370`).
 
 **Pseudo-code**
 ```text

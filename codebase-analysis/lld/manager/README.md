@@ -89,9 +89,11 @@ Shapes: rectangle = this system's units, cylinder = files, hexagon = external co
 
 | Key | Purpose | Default | Source | Evidence |
 | --- | --- | --- | --- | --- |
-| `manager.mode` | Select restart strategy and startup | None supplied here | `config.json` | `manager.py:9-10`, `manager.py:31-39`, `manager.py:53-54` |
-| `manager.host`, `manager.port` | Flask listener | None supplied here | `config.json` | `manager.py:9-10`, `manager.py:56-57` |
-| `server.host`, `server.port` | Monitor link | None supplied here | `config.json` | `manager.py:9-10`, `manager.py:21-24` |
+| `manager.mode` | Select restart strategy and startup | Not specified (inferred: neither source file sets a default) | `config.json` | `manager.py:9-10`, `manager.py:31-39`, `manager.py:53-54` |
+| `manager.host`, `manager.port` | Flask listener | Not specified (inferred: neither source file sets a default) | `config.json` | `manager.py:9-10`, `manager.py:56-57` |
+| `server.host`, `server.port` | Monitor link | Not specified (inferred: neither source file sets a default) | `config.json` | `manager.py:9-10`, `manager.py:21-24` |
+
+The shipped `config_app.json` and `config_node.json` examples both set `manager.host` to `localhost`, `manager.port` to `6999` and `manager.mode` to `self` (`config_app.json:7-11`, `config_node.json:7-11`).
 
 ## Errors and resilience
 
@@ -120,6 +122,10 @@ The generator uses `smonitor.py`, while the self-mode manager launches `app.py` 
 | Glossary | `self` and `supervisor` are manager restart modes. | `manager.py:34-37` |
 
 <!-- cites app.py@5affa67a1401b461ab9e91048648ea5414a5bbed -->
+
+<!-- cites config_app.json@b824f45db61b467e0338d253d9f126fd879762ac -->
+
+<!-- cites config_node.json@1c791d40f8ef227fa13bfa143689be9acc41b07f -->
 
 <!-- cites manager.py@7347ce3df1490ae0cbd23ab9eee90612272f7fed -->
 

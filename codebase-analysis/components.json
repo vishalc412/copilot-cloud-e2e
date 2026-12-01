@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "analyzing-a-codebase/scripts/discover.py 1.12.3",
- "generated": "2026-12-01T08:27:51",
+ "generated": "2026-12-01T09:15:28",
  "proposed": false,
  "analysis": "codebase-analysis",
  "budget": 6,
@@ -82,7 +82,7 @@
     "static/"
    ],
    "files": 10,
-   "lines": 1760,
+   "lines": 2815,
    "packets": 10,
    "est_sessions": 3,
    "routes": 0,

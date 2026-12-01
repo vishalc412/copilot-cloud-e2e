@@ -5,7 +5,7 @@ component: node-collector
 source: [collector.py, pyacl.py]
 summary: Collect local host inventory and basic and detailed host and accelerator status.
 depends_on: [component:monitor-app]
-uses: [symbol:repository.get_head, symbol:loggers.get_logger]
+uses: [symbol:get_head, symbol:get_logger]
 ---
 
 # node-collector
@@ -25,7 +25,7 @@ The collector gathers static package, platform, CPU, memory, disk and accelerato
 
 ## Structure
 
-The diagram follows the in-process collection path; HTTP clients and the declaration-only stubs are omitted.
+The diagram follows the in-process collection path; HTTP clients and ACL declaration stubs are outside its scope.
 
 ```mermaid
 flowchart TB
@@ -56,7 +56,7 @@ flowchart TB
 | `collector.py` to `repository.py` | `collector.py:102-105`, `repository.py:4-5` |
 | `collector.py` to `loggers.py` | `collector.py:9-14`, `loggers.py:9-10` |
 
-Shapes: rectangles are modules or libraries. Diagrams were checked by reading only; no Mermaid renderer was found.
+Shapes: rectangles are modules or libraries. Diagram syntax was checked by reading; Mermaid rendering was not performed.
 
 ## Modules
 
@@ -134,8 +134,8 @@ classDiagram
 | Target | Purpose | Protocol and scheme | Address from | Timeout, retry, fallback | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | `monitor-app`: `repository.get_head` | Populate package label | In-process call; repository uses a subprocess | None | Exception is logged; package is not set by the failed call. | `collector.py:102-108`, `repository.py:4-5` |
-| `monitor-app`: `loggers.get_logger` | Obtain module logger | In-process call | None | No fallback in the call site. | `collector.py:9-14`, `loggers.py:9-10` |
-| psutil, cpuinfo and distro | Read host metrics and platform information | In-process library calls | Local host | Errors are not caught in these collection paths. | `collector.py:111-120`, `collector.py:135-143`, `collector.py:197-202` |
+| `monitor-app`: `loggers.get_logger` | Obtain module logger | In-process call | Not applicable | No fallback is shown at the call site (inferred: inspected `collector.py:9-14`). | `collector.py:9-14`, `loggers.py:9-10` |
+| psutil, cpuinfo and distro | Read host metrics and platform information | In-process library calls | Local host | No error handling is shown in these collection paths (inferred: inspected `collector.py:111-120`, `collector.py:135-143`, `collector.py:197-202`). | `collector.py:111-120`, `collector.py:135-143`, `collector.py:197-202` |
 | pynvml | Initialize and query GPU devices | In-process library calls | Device handles | Initialization catches `NVMLError`; selected detailed metrics omit unsupported values. | `collector.py:32-39`, `collector.py:471-489` |
 | ACL via `pyacl` | Initialize and query NPU devices | In-process library calls | Device index | Initialization catches `ACLError`; wrapper checks return codes. | `collector.py:40-47`, `pyacl.py:140-161` |
 
@@ -167,7 +167,6 @@ Inferred: a repository search for `test_*.py` and `*_test.py` outside `.github/`
 - Risk: a failed package lookup is logged but later app code indexes the package label (`collector.py:102-108`, `app.py:101`, `app.py:324`).
 - Risk: process and user data, including command lines, usernames and hosts, is included in detailed status (`collector.py:350-352`, `collector.py:412-418`); access is handled by the app (`app.py:132-141`).
 - Glossary: NVML and ACL are the GPU and NPU integration paths, respectively (`collector.py:16-17`, `collector.py:80-99`).
-- Open questions requiring a person: none identified.
 
 <!-- cites app.py@5affa67a1401b461ab9e91048648ea5414a5bbed -->
 

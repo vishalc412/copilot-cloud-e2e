@@ -52,77 +52,108 @@ The module loads configuration and initializes web, socket, HTTP and encryption 
 | `_collect_remote_status` | function | 365-430 | [card](#_collect_remote_status) |
 | `_get_remote_data` | function | 433-483 | [card](#_get_remote_data) |
 
-## Call graph
+## Call graphs
 
-File functions and calls to application modules are shown; framework and standard-library calls are omitted. Dashed edges designate callbacks passed to the background-task API or the wrapped function whose target is dynamic.
+These diagrams show calls between file functions and application modules; framework and standard-library calls and standalone handlers are omitted. Dashed edges designate callbacks passed to the background-task API or a wrapper whose target is dynamic.
+
+### Login and telemetry routes
+
+The route calls that obtain or transform collector data are shown; route dispatch and library calls are left out.
 
 ```mermaid
 flowchart LR
-  dummy["_dummy_requires_login"]
-  wrapped["_dummy_requires_login.wrapped"]
-  dynamic["wrapped function (dynamic)"]
-  encrypt["_encrypt"]
-  decrypt["_decrypt"]
-  index["index"]
+  wrapped["login wrapper"]
+  dynamic["wrapped function target"]
   config["get_config"]
   info["get_static_info"]
   status["get_status"]
   full["get_full_status"]
+  encrypt["_encrypt"]
+  static["collector.get_static_info"]
+  basic["collector.get_status"]
+  complete["collector.get_full_status"]
+  user["oauth.get_user"]
+  wrapped -.->|"calls supplied function"| dynamic
+  config -->|"reads collector info"| static
+  config -->|"looks up user when OAuth is enabled"| user
+  info -->|"gets static info"| static
+  info -->|"encrypts response"| encrypt
+  status -->|"gets status"| basic
+  status -->|"encrypts response"| encrypt
+  full -->|"gets full status"| complete
+  full -->|"encrypts response"| encrypt
+```
+
+### Update and restart routes
+
+The update routes' repository and restart calls are shown; framework response handling is left out.
+
+```mermaid
+flowchart LR
   check["check_update"]
   update["self_update"]
   restart["self_restart"]
+  checkhelper["_check_update"]
+  restarter["_restart"]
+  fetch["repository.fetch"]
+  pull["repository.pull"]
+  static["collector.get_static_info"]
+  check -->|"checks update"| checkhelper
+  update -->|"checks update"| checkhelper
+  update -->|"pulls update"| pull
+  update -.->|"schedules restart"| restarter
+  restart -.->|"schedules restart"| restarter
+  checkhelper -->|"fetches labels"| fetch
+  checkhelper -->|"reads current label"| static
+```
+
+### Socket event calls
+
+The socket events that call another application function or start the worker are shown; direct state and emit operations are omitted.
+
+```mermaid
+flowchart LR
   connect["socket_connect"]
   disconnect["socket_disconnect"]
   enable["socket_enable_full_status"]
   disable["socket_disable_full_status"]
   sockupdate["socket_update"]
-  secret["gen_sec_secret"]
-  checkhelper["_check_update"]
-  restarter["_restart"]
+  user["oauth.get_user"]
+  static["collector.get_static_info"]
+  worker["_status_worker"]
+  remote["_get_remote_data"]
+  connect -->|"looks up user when OAuth is enabled"| user
+  connect -->|"gets info in node mode"| static
+  connect -.->|"starts worker"| worker
+  sockupdate -->|"requests remote update"| remote
+```
+
+### Status worker calls
+
+The local/remote data collection and decryption calls are shown; event emission and retry-state mutations are left out.
+
+```mermaid
+flowchart LR
   worker["_status_worker"]
   collect["_collect_remote_status"]
   remote["_get_remote_data"]
-  static["collector.get_static_info"]
   basic["collector.get_status"]
   complete["collector.get_full_status"]
-  fetch["repository.fetch"]
-  pull["repository.pull"]
-  user["oauth.get_user"]
-  wrapped -.->|"calls"| dynamic
-  config -->|"calls"| static
-  config -->|"calls when OAuth is enabled"| user
-  info -->|"calls"| static
-  info -->|"encrypts"| encrypt
-  status -->|"calls"| basic
-  status -->|"encrypts"| encrypt
-  full -->|"calls"| complete
-  full -->|"encrypts"| encrypt
-  check -->|"calls"| checkhelper
-  update -->|"calls"| checkhelper
-  update -->|"pulls"| pull
-  update -.->|"schedules"| restarter
-  restart -.->|"schedules"| restarter
-  connect -->|"calls when OAuth is enabled"| user
-  connect -->|"calls in node mode"| static
-  connect -.->|"starts"| worker
-  sockupdate -->|"requests update"| remote
-  checkhelper -->|"fetches"| fetch
-  checkhelper -->|"reads label"| static
-  worker -->|"collects remote"| collect
-  worker -->|"calls"| complete
-  worker -->|"calls"| basic
-  collect -->|"fetches status and info"| remote
-  remote -->|"decrypts"| decrypt
+  decrypt["_decrypt"]
+  worker -->|"collects remote data"| collect
+  worker -->|"gets local status"| basic
+  worker -->|"gets local full status"| complete
+  collect -->|"fetches remote status and info"| remote
+  remote -->|"decrypts response"| decrypt
 ```
 
 | Element | Evidence |
 | --- | --- |
-| `wrapped` dynamic call; decorator returns wrapper | `app.py:59-64` |
-| Route-to-collector and encrypt calls | `app.py:99-105`, `app.py:110-117`, `app.py:122-129`, `app.py:134-141` |
-| Update and restart edges | `app.py:147-150`, `app.py:161-168`, `app.py:177-181`, `app.py:320-325` |
+| Login wrapper and route-to-collector/encryption calls | `app.py:59-64`, `app.py:96-141` |
+| Update and restart edges | `app.py:147-150`, `app.py:161-168`, `app.py:177-181`, `app.py:320-331` |
 | Socket and worker edges | `app.py:184-216`, `app.py:261-275`, `app.py:334-354`, `app.py:365-394` |
 | Remote decryption | `app.py:433-442`, `app.py:460-466` |
-| Isolated route, handlers and command | `app.py:90-93`, `app.py:224-258`, `app.py:311-317` |
+| Standalone route, handlers and command omitted from call graph | `app.py:90-93`, `app.py:224-258`, `app.py:311-317` |
 
 ## Functions and methods
 
@@ -204,7 +235,7 @@ Source: `app.py:90-93` <!-- code: d3b5e31dfd1a -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/` |
+| Kind | Login-decorated HTTP route `/` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch (`app.py:90-92`). |
 | Calls | `app.send_static_file` (`app.py:93`). |
 | Inputs | No explicit arguments (`app.py:92`). |
@@ -227,7 +258,7 @@ Source: `app.py:96-105` <!-- code: c28f4fa818aa -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/config` |
+| Kind | Login-decorated HTTP route `/api/config` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch (`app.py:96-98`). |
 | Calls | `collector.get_static_info`, optionally `oauth.get_user` and `user.to_dict`, `jsonify` (`app.py:101-105`). |
 | Inputs | Global monitor/server configuration, static package info and optional OAuth user (`app.py:99-104`). |
@@ -261,7 +292,7 @@ Source: `app.py:108-117` <!-- code: dcdab8e49b91 -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/info` |
+| Kind | Login-decorated HTTP route `/api/info` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch; remote polling requests this path (`app.py:108-110`, `app.py:393-394`). |
 | Calls | `collector.get_static_info`, `_encrypt`, `Response`, `jsonify` (`app.py:111-117`). |
 | Inputs | Query argument `encrypted` and `request.remote_addr` (`app.py:113-116`). |
@@ -295,7 +326,7 @@ Source: `app.py:120-129` <!-- code: 6c8f4b17aee6 -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/status` |
+| Kind | Login-decorated HTTP route `/api/status` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch; remote polling requests this path (`app.py:120-122`, `app.py:388-390`). |
 | Calls | `collector.get_status`, `_encrypt`, `Response`, `jsonify` (`app.py:123-129`). |
 | Inputs | Query argument `encrypted` and `request.remote_addr` (`app.py:125-128`). |
@@ -329,7 +360,7 @@ Source: `app.py:132-141` <!-- code: 09316e472a15 -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/full_status` |
+| Kind | Login-decorated HTTP route `/api/full_status` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch; remote polling requests this path (`app.py:132-134`, `app.py:380-381`). |
 | Calls | `collector.get_full_status`, `_encrypt`, `Response`, `jsonify` (`app.py:135-141`). |
 | Inputs | Query argument `encrypted` and `request.remote_addr` (`app.py:137-140`). |
@@ -363,7 +394,7 @@ Source: `app.py:144-154` <!-- code: 14279f4a4033 -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/check_update` |
+| Kind | Login-decorated HTTP route `/api/check_update` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch (`app.py:144-146`). |
 | Calls | `_check_update`, logger, `jsonify` (`app.py:147-154`). |
 | Inputs | No explicit arguments (`app.py:146`). |
@@ -377,12 +408,9 @@ Source: `app.py:144-154` <!-- code: 14279f4a4033 -->
 
 ```text
 log start
-try:
-    latest, repo, runtime = _check_update()
-    return JSON labels
-except Exception as e:
-    log e
-    return JSON error=str(e), 500
+Attempt _check_update
+On success, return latest, repository and runtime labels as JSON
+On Exception, log its string and return JSON error with status 500
 ```
 
 **Branches and errors**
@@ -399,7 +427,7 @@ Source: `app.py:157-174` <!-- code: 48f963a3fb3d -->
 
 | | |
 | --- | --- |
-| Kind | Login-decorated HTTP route `/api/self_update` |
+| Kind | Login-decorated HTTP route `/api/self_update` (enforced in app mode only; pass-through otherwise, `app.py:59-75`) |
 | Called by | Flask route dispatch; `socket_update` requests the path on a remote host (`app.py:157-159`, `app.py:274-275`). |
 | Calls | `_check_update`, optionally `repository.pull`, `socket_io.start_background_task` with `_restart`, logger, `jsonify` (`app.py:160-174`). |
 | Inputs | Labels returned by `_check_update` (`app.py:162`). |

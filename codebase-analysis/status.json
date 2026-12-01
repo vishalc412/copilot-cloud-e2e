@@ -1,0 +1,65 @@
+{
+ "schema": 1,
+ "status": "DRAFT",
+ "gate": "NOT RUN",
+ "provenance": {
+  "repository": "copilot-cloud-e2e",
+  "remote": "vishalc412/copilot-cloud-e2e",
+  "commit": "65c5a728eef747779e648e490931761d2776918a",
+  "branch": "copilot/codebase-analysis-assemble-whole-bible",
+  "baseline": {
+   "recorded": "2026-12-01T09:49:54",
+   "label": "start",
+   "commit": null
+  },
+  "toolkit_version": null,
+  "analysis_fingerprint": "5beb1a84a00d6d58",
+  "verified_fingerprint": null,
+  "verifier_model": null,
+  "author_model": "Copilot Coding Agent; session model not recorded"
+ },
+ "verification": {
+  "verdict": "none",
+  "date": "",
+  "major_corrections": 0,
+  "report": "",
+  "noted_outside_recheck": 0
+ },
+ "baseline": {
+  "recorded": "2026-12-01T09:49:54",
+  "files": 73
+ },
+ "drift": {
+  "changed_files": 0,
+  "files": [],
+  "components": []
+ },
+ "components": {
+  "monitor-app": {
+   "state": "NOT_VERIFIED",
+   "verdict": "PASS AFTER CORRECTIONS",
+   "why": "a re-check counts only after a round with accuracy of at least 95% (the lowest on its chain: none: its `Re-check of` row does not lead to a verification report in this folder): verify in full"
+  },
+  "node-collector": {
+   "state": "STALE",
+   "verdict": "PASS",
+   "why": "pages changed since the verification (fingerprint 1b7eef62151f0dd7 then, 7431b1770fce154c now): verify the changed parts"
+  },
+  "manager": {
+   "state": "STALE",
+   "verdict": "PASS",
+   "why": "pages changed since the verification (fingerprint 441ee69ed55f7c51 then, b7994bb8054964e7 now): verify the changed parts"
+  },
+  "web-frontend": {
+   "state": "NOT_VERIFIED",
+   "verdict": "PASS AFTER CORRECTIONS",
+   "why": "after corrections only 10 of 11 flagged statements confirmed: correct and re-check the rest"
+  }
+ },
+ "reasons": [
+  "no verification report",
+  "0 of 4 components verified"
+ ],
+ "notes": [],
+ "checked": "2026-12-01T10:16:13"
+}

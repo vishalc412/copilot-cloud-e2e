@@ -7,11 +7,13 @@ Written by `discover.py` on 2026-12-01 from the plan under `## Components` in `p
 | `monitor-app` | `app.py`, `loggers.py`, `repository.py`, `config_app.json`, `oauth.config.example.json` | 3 | 517 | 4 | 2 | 8 | `node-collector` | `node-collector` |
 | `node-collector` | `collector.py`, `pyacl.py`, `stubs/`, `config_node.json` | 12 | 1287 | 13 | 4 | 0 | `monitor-app` | `monitor-app` |
 | `manager` | `manager.py`, `supervisor-conf-gen.py` | 2 | 99 | 2 | 2 | 2 | none | none |
-| `web-frontend` | `static/` | 10 | 1760 | 10 | 3 | 0 | none | none |
+| `web-frontend` | `static/` | 10 | 2815 | 10 | 3 | 0 | none | none |
 
 Sessions (est.) is the packets divided by the packets per session, rounded up, plus one for the component page and its check. Verification is one more session per component.
 
 ## Calls between components
+
+The diagram shows cross-component function calls and omits the lower-level calls within each component.
 
 ```mermaid
 flowchart LR
@@ -22,6 +24,11 @@ flowchart LR
   monitor_app -->|"get_full_status, get_static_info, get_status"| node_collector
   node_collector -->|"get_head"| monitor_app
 ```
+
+| Edge | Evidence |
+| --- | --- |
+| `monitor-app` to `node-collector` | `app.py:101`, `app.py:111`, `app.py:123`, `app.py:135` |
+| `node-collector` to `monitor-app` | `collector.py:102-105` |
 
 ## How to run
 
@@ -35,3 +42,7 @@ Show component status.
 
 - On GitHub, merge the approved plan and project skills into the starting branch, then use one draft from `ledger/issues/` per selected component as a separate Copilot task. Review its pull request.
 - When every component is done: the assemble step (`ledger/issues/assemble.md`).
+
+<!-- cites app.py@5affa67a1401b461ab9e91048648ea5414a5bbed -->
+
+<!-- cites collector.py@514f64300dad6e4590f02b7fe62df6de66da6cb1 -->
