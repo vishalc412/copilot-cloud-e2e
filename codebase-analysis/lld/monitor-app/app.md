@@ -910,7 +910,7 @@ return data
 
 ## Module-level code
 
-At import, the module reads `config.json` from the working directory or prints a message and exits; it constructs Flask and Socket.IO, configures optional cookie settings, initializes a requests session, locks and shared maps, and builds Fernet with a fallback key conversion on `ValueError` (`app.py:19-56`). In app mode it initializes OAuth; otherwise the pass-through login decorator is selected (`app.py:67-75`). Route, socket and CLI decorators register the shown handlers (`app.py:90-181`, `app.py:184-312`). It invokes `collector.init()` on load; when executed as main it runs Socket.IO and calls `collector.clean_up()` in `finally` (`app.py:486-492`).
+At import, the module reads `config.json` from the working directory or prints a message and exits; it constructs Flask and Socket.IO, configures optional cookie settings, initializes a requests session, locks and shared maps, and builds Fernet with a fallback key conversion on `ValueError` (`app.py:19-56`). Socket.IO is configured with `cors_allowed_origins='*'` (`app.py:41`). In app mode it initializes OAuth; otherwise the pass-through login decorator is selected (`app.py:67-75`). Route, socket and CLI decorators register the shown handlers (`app.py:90-181`, `app.py:184-312`). It invokes `collector.init()` on load; when executed as main it runs Socket.IO and calls `collector.clean_up()` in `finally` (`app.py:486-492`).
 
 ## Surprises
 
