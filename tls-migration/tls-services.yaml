@@ -35,7 +35,7 @@ producer:
   name: node
   stage: 6             # reached on the developer machine 2026-12-01: client certificates required, plain HTTP closed (evidence/probes.json)
   pattern: in-process
-  config_files: [config_node.json]
+  config_files: [config_node.json, config_node.local.json, config_app.json, config_app.local.json]
   profiles: []
   allowlist: tls-migration/allowed-consumers.yaml
   access_log: tls-migration/evidence/node-access.log   # snapshot of the live log (server.tls_access_log, kept outside evidence/)

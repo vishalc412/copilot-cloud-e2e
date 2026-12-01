@@ -1,7 +1,7 @@
 {
   "tool": "check.sh",
   "version": "2.8.4",
-  "generated_at": "2026-12-01T12:14:56Z",
+  "generated_at": "2026-12-01T12:24:48Z",
   "repo": ".",
   "role": "both",
   "environment": "local",
@@ -251,11 +251,14 @@
   "inputs_sha256": {
     "tls-migration/local/certs-to-check.yaml": "c6d85bb9e4aa1ab6ea94f8e6bfd21091334095e304a43d0bf6fad1e117e0a3e1",
     "tls-migration/probe-plan.yaml": "2454752cb5bd7aa3e20e5b940b5de657513c22db72eb4b6d29fd01e9af0db659",
-    "tls-migration/03-migration-summary.md": "c7732396478dde8bec60e6634838d282ccc97ca44929b215982b1a2f04786f9c",
+    "tls-migration/03-migration-summary.md": "9b898078cf61a11b68f84b205386bc57ed39da56b9534bfba1f6ca8471ddb3a9",
     "tls-migration/exceptions.yaml": "8afd672eedaa4f879f8a10f889c2c11b149d384733ffcb4a237ec21a337e03ca",
     "tls-migration/evidence/inventory.json": "ef4624ee0f64cf7251553b468e5a19a3331f9e7bcda7bcb300c46cccdc97e914",
-    "tls-migration/evidence/probes.json": "bd5ef25f8d4b7eca50f1b4548721f4816812778b0ff604568ff457df73b5debc",
+    "tls-migration/evidence/probes.json": "91144bd7f9e3e3e7c8adc7cc5633b71315cd1fe523689a867914bd9e8db66b8c",
     "config_node.json": "daf64142161602b6f2c3d35e0270a90f41f319110328f8e1e86e974c66463d40",
+    "config_node.local.json": "63747bf0f96617b4c00ff52f7bee52acee4b9aea0aa8f0ba0940b51ea64bc64c",
+    "config_app.json": "19f3b086099dd566cd53a8cc87327560878eb60302c9f246abe4ff2cca917a56",
+    "config_app.local.json": "9f97e43ee027b8ec379766a7011488833b14d999cc7f6f4b707c541f791d76fe",
     "app.py": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
     "collector.py": "b25b06dd1af0c80024a03958e5c8ea23bd426e1b18fc65a8c0d55dcaef7066af",
     "loggers.py": "e4c37dd2fd2822e1b8f6d1fefdcdd01f4b6a183df4cd8d722f16edd587b57567",
@@ -281,6 +284,6 @@
     "tls-migration/local/certs/node-monitor.crt": "33e3b7962c4b9978b5fb2ade1f8fba20ee715139610b22a8d024a8a989b7f4f5",
     "tls-migration/local/certs/node-consumers-ca.crt": "f79196840dbfe0fcc5a43398f7aa7c39335b6f1ae40f323dbb93a67efd64d71f",
     "tls-migration/local/certs/server-ca.crt": "f7ebac0ebe9ac7cbd5851e8282efaf767f7964be581d14c0eaba615c593e2031",
-    "tls-migration/tls-services.yaml": "890c347bd9d8cacece483ee16a7f098cfb00ca12989de7ab8a04875c7195c18f"
+    "tls-migration/tls-services.yaml": "e99479cb9990a5762d550dcbcc409a9a4c301555a045c083cc111d968e647d7c"
   }
 }

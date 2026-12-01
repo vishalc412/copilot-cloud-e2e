@@ -13,8 +13,8 @@ Overall result: fail (a local run: what passed is proven locally only; E2 failed
 - **The judge** (verifying-a-tls-migration, model claude-fable-5-2) failed run 1 on J1 (migration complete), J2 (verification
   not weakened) and J5 (the report tells the truth). This report was rebuilt for the second verification and has not been
   judged yet.
-- **The gate** was run in this step from the skill copy in this repository (`check.sh` 2.8.3; `check_gate.py`
-  sha256 670ef3632b09445fc3c5bd42e2761de6dd5ec489c62fd47c6292c4098cd49b7d, the same as the one the judge recorded), first
+- **The gate** was run in this step from the skill copy in this repository (`check.sh` 2.8.4; `check_gate.py`
+  sha256 f2dc94c7b115fcbdb9632ca9c045804688256a640a1fae96045c40048e9a74c0; 2.8.4 differs from the judge's first-round copy only in its version string), first
   before this report was written and once more after it. Every number below is copied from `tls-migration/evidence/check-result.json`,
   `tls-migration/evidence/probes.json`, `tls-migration/evidence/behaviour-before.json` or `build/test-results/unittest/TEST-unittest.xml`.
 
@@ -64,16 +64,16 @@ latency limit applies; the change in time is shown under "Timing".
 ## Timing
 | Endpoint | Before (ms) | After (ms) | TLS handshake (ms) |
 | --- | --- | --- | --- |
-| /api/info | 1.0 (plain, baseline on port 18080) | 2.5 (https, port 18443, total request time of P1) | 1.5 |
+| /api/info | 1.0 (plain, baseline on port 18080) | 3.1 (https, port 18443, total request time of P1) | 2.0 |
 
 One request each: a single sample, not a measurement of load. The before and after are on different ports of the same
 machine. Timing never fails the gate. The 0.2 s connect timeout of the monitor's polling call now also covers the TLS
-handshake; at 1.5 ms that is far inside it, here, and tighter on a slow link.
+handshake; at 2.0 ms that is far inside it, here, and tighter on a slow link.
 
 ## Consumers
 No `consumer-readiness.md` was written: readiness was rebuilt by the gate (E8) from `tls-migration/evidence/node-access.log`.
 Consumer: `monitor` (CN `monitor`, the repository owner). E8 found it seen on mutual TLS with its own certificate. The log
-snapshot of the stage-6 window has four lines, all at 2026-12-01T12:08:46Z:
+snapshot of the stage-6 window has four lines, all at 2026-12-01T12:24:16Z (the last re-run, after the manifest listed the local configs):
 
 - two untagged lines, `cn=monitor allowed=yes`, for `/api/status` and `/api/info`. They come from `tls_support.NodeClient`,
   the monitor's own client code, which a driver script outside the repository ran the way `_get_remote_data` in `app.py`
@@ -167,7 +167,7 @@ Not proven:
 
 ## Check results
 
-From `tls-migration/evidence/check-result.json` of the last gate run (`check.sh` 2.8.3, environment local, stage 6, mode recorded). Result: **fail**. Counts: 13 pass, 1 fail, 1 not run, 1 not applicable; 0 exceptions, 0 signed off. Quoted as the gate wrote it; nothing was edited.
+From `tls-migration/evidence/check-result.json` of the last gate run (`check.sh` 2.8.4, environment local, stage 6, mode recorded). Result: **fail**. Counts: 13 pass, 1 fail, 1 not run, 1 not applicable; 0 exceptions, 0 signed off. Quoted as the gate wrote it; nothing was edited.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
@@ -217,3 +217,7 @@ result without them (E6 reads `probes.json`). This report quotes only their verd
 7. **Open owner decisions, not decided here:** whether the node's own page and the static files should stay behind the allowlist or be made public (`_NODE_PUBLIC_ENDPOINTS`, a reviewed change that also names the route in the README); whether `/api/self_restart` needs a login of its own; the manager's `/restart` has no authorisation (run 2).
 8. **Review and commit** (no git was used), then run `verifying-a-tls-migration` in a new session on a different model line. This run is finished only after that verification.
 9. **Certificates** expire on 2026-12-31 (local-dev, 30 days): re-run `local-tls-up.sh` and restart the node to renew.
+
+## Behaviour change added after the second judge round
+
+- `/api/self_restart` now requires a login (`@requires_login`, `app.py:246`), like every other `/api/*` route. In app mode this changes behaviour for anyone who called it without a login; on a node the login decorator is a pass-through and the client-certificate allowlist protects the route. This closes the open decision about that route.

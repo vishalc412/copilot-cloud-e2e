@@ -1,42 +1,42 @@
 {
   "tool": "finalize_verdict.py",
-  "generated_at": "2026-12-01T11:56:24Z",
+  "generated_at": "2026-12-01T12:22:07Z",
   "verdict": "fail",
   "reasons": [
     "the gate re-run failed: E2",
-    "judged failures: J1 Migration complete, J2 Verification not weakened anywhere, deployment included, J5 The report tells the truth"
+    "judged failures: J1 Migration complete, J5 The report tells the truth"
   ],
   "minor_findings": [],
   "environment": "local",
   "session": {
-    "id": "a61e78731b2f9420713178549cb28b20",
-    "started_at": "2026-12-01T11:51:22Z",
-    "files_fingerprinted": 360
+    "id": "153b366092a95b779aab15a0d1f6e448",
+    "started_at": "2026-12-01T12:15:54Z",
+    "files_fingerprinted": 364
   },
   "findings": {
     "file": "tls-migration/verification/findings.json",
-    "sha256": "a5b05292a375485026160ea5708c80e5ef37b47e9c7d42794fdeb5760f85ffaa"
+    "sha256": "8631b1b6ff0ce1f39341a0352f119fd9b348f4330c567b54fb156e2dc8a3baee"
   },
   "gate": {
     "result": "fail",
     "mode": "recorded",
-    "generated_at": "2026-12-01T11:56:24Z",
+    "generated_at": "2026-12-01T12:22:06Z",
     "file": "tls-migration/verification/check-rerun.json",
     "script": "migrating-service-calls-to-tls/scripts/check_gate.py",
-    "script_sha256": "670ef3632b09445fc3c5bd42e2761de6dd5ec489c62fd47c6292c4098cd49b7d",
-    "version": "2.8.3",
+    "script_sha256": "f2dc94c7b115fcbdb9632ca9c045804688256a640a1fae96045c40048e9a74c0",
+    "version": "2.8.4",
     "inputs_sha256": {
       "tls-migration/local/certs-to-check.yaml": "c6d85bb9e4aa1ab6ea94f8e6bfd21091334095e304a43d0bf6fad1e117e0a3e1",
-      "tls-migration/probe-plan.yaml": "a2bdaf5e213f1bd21a1b281834403191b0e3b91c9d55091cdb09da9c0f3ac52f",
-      "tls-migration/03-migration-summary.md": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
+      "tls-migration/probe-plan.yaml": "2454752cb5bd7aa3e20e5b940b5de657513c22db72eb4b6d29fd01e9af0db659",
+      "tls-migration/03-migration-summary.md": "c7732396478dde8bec60e6634838d282ccc97ca44929b215982b1a2f04786f9c",
       "tls-migration/exceptions.yaml": "8afd672eedaa4f879f8a10f889c2c11b149d384733ffcb4a237ec21a337e03ca",
       "tls-migration/evidence/inventory.json": "ef4624ee0f64cf7251553b468e5a19a3331f9e7bcda7bcb300c46cccdc97e914",
-      "tls-migration/evidence/probes.json": "0952a6f54a080572826c7afc6ef5f64ce836223bea6e6a132ed430995126bcff",
-      "config_node.json": "e60051084a378c3dd6e3a00b705db79c9cd209fabc9ba345be08fa15f551e0ad",
-      "app.py": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+      "tls-migration/evidence/probes.json": "bd5ef25f8d4b7eca50f1b4548721f4816812778b0ff604568ff457df73b5debc",
+      "config_node.json": "daf64142161602b6f2c3d35e0270a90f41f319110328f8e1e86e974c66463d40",
+      "app.py": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
       "collector.py": "b25b06dd1af0c80024a03958e5c8ea23bd426e1b18fc65a8c0d55dcaef7066af",
       "loggers.py": "e4c37dd2fd2822e1b8f6d1fefdcdd01f4b6a183df4cd8d722f16edd587b57567",
-      "manager.py": "26c840ea6bf9b65f29118614e59077a1e55ee09f6208335f83989c9f98d25957",
+      "manager.py": "8d80785d7b58734d9f8ca112224e443298d449ff534ba6212819c8d3a59385db",
       "pyacl.py": "eb99566113de79de57d2dcfc0fa0ebde76ba51be5cce5168fa64412830e9835a",
       "pynvml.py": "655ce65a434d5f6d6ca19dfb7db468930e8e2642b07db8bbfd0b9747357558db",
       "repository.py": "17c8a41e7ec1407d7eee33607ce7a02c742dfc8782c4f277e6e5a488587ca68b",
@@ -50,15 +50,15 @@
       "static/js/semantic.min.js": "44a3662fdfba8ffde307bd8e70883c390afdd418b83a014f9ca40e152d4ef9fa",
       "static/js/socket.io.min.js": "875adc7b4c0258cc213ed534f0a0c083d3438b71f38ae9f7af59f7d610109316",
       "static/js/ua-parser.min.js": "add554ae6eb172aacf9f78ba2b4bd7149c0ad84c4e5f424fee8aa0ac09d0e7ca",
-      "supervisor-conf-gen.py": "a49f80bb53eacb3f8bf6a688c78bcce8be7919d7086772e19330a4ed39fba78a",
-      "test_tls_support.py": "d08fee58dcfb77661935df35765fe157e87f8b54f6ceca26342c3418e636c84d",
-      "tls_support.py": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+      "supervisor-conf-gen.py": "ff1c460d44ecc0a6418dfac4b09c256ee80b8bd496056760b29fdc12cac8a6d1",
+      "test_tls_support.py": "120ea482653d02efb2783b5ebf0bd2f37d0391635013800d2d2ac9377e65ca5d",
+      "tls_support.py": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
       "tls-migration/allowed-consumers.yaml": "955e164a3ff0764e3306e2739f61bd0c31fe6ed7878b97771d15a806df2d45f0",
       "tls-migration/local/certs/node-server.crt": "0f8ec9c9f63b6613a75af71e21588a9dcde1fc2431ab71bbf7014f5d7d7a77fd",
       "tls-migration/local/certs/node-monitor.crt": "33e3b7962c4b9978b5fb2ade1f8fba20ee715139610b22a8d024a8a989b7f4f5",
       "tls-migration/local/certs/node-consumers-ca.crt": "f79196840dbfe0fcc5a43398f7aa7c39335b6f1ae40f323dbb93a67efd64d71f",
       "tls-migration/local/certs/server-ca.crt": "f7ebac0ebe9ac7cbd5851e8282efaf767f7964be581d14c0eaba615c593e2031",
-      "tls-migration/tls-services.yaml": "8c5db5438ca3b341a3bde59f98a25f994d2cbde4c7ce074ff00faf06f148a8d2"
+      "tls-migration/tls-services.yaml": "890c347bd9d8cacece483ee16a7f098cfb00ca12989de7ab8a04875c7195c18f"
     },
     "skipped": {
       "blocking": [],
@@ -111,35 +111,14 @@
       "severity": "blocker",
       "verdict": "fail",
       "verified": true,
-      "summary": "the judge's own trace failed: trace node (producer), trace monitor -> node (consumer), trace monitor -> manager (consumer). In-scope addresses are still reached over plain HTTP by default. The monitor's node client defaults to scheme http and the in-scope example config sets no node_client, so the monitor polls http://localhost:8999; the in-scope node config has no tls_cert, so the node listens in plain HTTP on 0.0.0.0:8999; the manager call is a hard-coded http:// URL (run 2, not started) and oauth.config.example.json keeps two http://localhost URLs with no exception (HTTP-008, not approved). The gate re-run fails E2 on the last three.",
+      "summary": "the judge's own trace failed: trace monitor -> manager (consumer). Round-1 items fixed: the monitor's node client is https only (http refused at start-up and per call), config_app.json carries a node_client block, config_node.json serves TLS only on its one port. Not fixed: the monitor's call to the manager is still a hard-coded plain-HTTP URL (run 2, not started; the manager is an inventory endpoint, HTTP-005 and HTTP-007, and its host is in in_scope_hosts), and oauth.config.example.json keeps two plain-HTTP localhost URLs with no exception (exceptions.yaml is empty, no approver named).",
       "citations": [
         {
-          "file": "tls_support.py",
-          "line": 289,
-          "quote": "scheme = settings.get('scheme', 'http')",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
-          "kind": "source"
-        },
-        {
           "file": "app.py",
-          "line": 385,
+          "line": 400,
           "quote": "requests.get(\"http://%s:%d/restart\" % (config['manager']['host'], config['manager']['port']))",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source"
-        },
-        {
-          "file": "config_app.json",
-          "line": 25,
-          "quote": "\"address\": \"localhost\"",
-          "sha256": "18159fbd239b6c865222aeeffcff35a64f21012a91ff6baef6ced05b2f5ab16d",
-          "kind": "unknown"
-        },
-        {
-          "file": "config_node.json",
-          "line": 4,
-          "quote": "\"port\": 8999,",
-          "sha256": "e60051084a378c3dd6e3a00b705db79c9cd209fabc9ba345be08fa15f551e0ad",
-          "kind": "config"
         },
         {
           "file": "oauth.config.example.json",
@@ -154,88 +133,132 @@
           "quote": "\"url\": \"http://localhost:8999\",",
           "sha256": "71c5290f48cde4d0f10278d712b276251c25292b3962190b3c7e3b43c5589e76",
           "kind": "unknown"
+        },
+        {
+          "file": "tls-migration/exceptions.yaml",
+          "line": 1,
+          "quote": "exceptions: []",
+          "sha256": "8afd672eedaa4f879f8a10f889c2c11b149d384733ffcb4a237ec21a337e03ca",
+          "kind": "exceptions"
         }
       ],
       "searched": [
-        "plain http across the tree outside vendored static files, the skills folder and the other skills' records",
-        "URLs built at run time with a scheme variable or a format string in app.py, tls_support.py, manager.py",
-        "the example configs for node_client, api_scheme, tls_cert and tls_port",
-        "the paths the gate skipped: __pycache__ (compiled only), codebase-analysis and https-migration (records of the code before the change), the skills folder (compared with the toolkit copy outside the repository: the two TLS skills are identical)"
+        "plain http scheme text across the tree outside vendored bundles and other skills' records",
+        "scheme variables and run-time URL building in Python (tls_support.py request_for, manager.py index page link)",
+        "README and docs for a plain-HTTP instruction to reach a node",
+        "frontend code for absolute URLs (relative only)",
+        "api_scheme per host and node_client.scheme defaults"
       ]
     },
     {
       "id": "J2",
       "title": "Verification not weakened anywhere, deployment included",
       "severity": "blocker",
-      "verdict": "fail",
+      "verdict": "pass",
       "verified": true,
-      "summary": "The stage-6 protection exists only where a person exports tls-migration/env/node.env and uses a local config.json. (1) Unset stage variables mean no client certificate, plain HTTP kept and allowlist log-only, and nothing in the repository that starts the node sets them: manager.py starts app.py with the inherited environment and supervisor-conf-gen.py writes no environment. (2) With the stage-6 values set but no server.tls_cert (the in-scope config_node.json), the node only warns and serves everything in plain HTTP; a test asserts this. (3) The allowlist covers four routes only: any certificate the consumer CA signed, listed or not, reaches /api/self_restart (no login, restarts the node), /api/check_update, /api/config and the Socket.IO endpoints. Certificate and host name checking in the client are on, no redirect is followed, and no handler turns a TLS failure into data.",
+      "summary": "Read, not run. Unset stage variables mean client certificate needed, plain listener closed, allowlist enforced once TLS is configured; a node without a certificate refuses to start; every route and Socket.IO sit behind the allowlist (no public endpoint); a caller that cannot be identified gets 403 while enforcing; a missing allowlist allows nobody; the launchers hand the node the stage-6 values; the client verifies against a CA path, sends its certificate on every call and follows no redirect (test). The live half (handshake refusals, 403 for an unlisted CN, closed plain port) rests on the owner's recorded probes.json, bound by SHA-256 to the current app.py and tls_support.py; the judge ran nothing. The stage-6 values are also written in tls-migration/env/node.env lines 9 to 11 (read; not a file kind the script accepts for a pass).",
       "citations": [
         {
           "file": "tls_support.py",
-          "line": 263,
-          "quote": "warn('TLS_CLIENT_AUTH and TLS_ALLOWLIST_ENFORCE have no effect while \"server.tls_cert\" is not set')",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "line": 63,
+          "quote": "client_auth = 'need' if final else 'off'",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source"
         },
         {
           "file": "tls_support.py",
-          "line": 51,
-          "quote": "client_auth = 'off'",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "line": 69,
+          "quote": "for name, default in (('TLS_LEGACY_HTTP_ENABLED', not final), ('TLS_ALLOWLIST_ENFORCE', final)):",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source"
         },
         {
           "file": "tls_support.py",
-          "line": 57,
-          "quote": "for name, default in (('TLS_LEGACY_HTTP_ENABLED', True), ('TLS_ALLOWLIST_ENFORCE', False)):",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "line": 320,
+          "quote": "if not server.get('tls_cert'):",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 167,
+          "quote": "context.verify_mode = ssl.CERT_OPTIONAL if client_auth == 'want' else ssl.CERT_REQUIRED",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 295,
+          "quote": "endpoint is None or endpoint not in self.public_endpoints, ids)",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 254,
+          "quote": "return (403 if enforce and protected else None), 'n/a'",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source"
         },
         {
           "file": "app.py",
-          "line": 68,
-          "quote": "_NODE_ENFORCED_ENDPOINTS = ('get_static_info', 'get_status', 'get_full_status', 'self_update')",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "line": 79,
+          "quote": "_NODE_PUBLIC_ENDPOINTS = ()",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source"
         },
         {
           "file": "app.py",
-          "line": 231,
-          "quote": "@app.route('/api/self_restart')",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "line": 90,
+          "quote": "app.wsgi_app = tls_support.SocketIoGate(app.wsgi_app, node_tls)",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source"
         },
         {
           "file": "manager.py",
-          "line": 56,
-          "quote": "process = subprocess.Popen([sys.executable, 'app.py'])",
-          "sha256": "26c840ea6bf9b65f29118614e59077a1e55ee09f6208335f83989c9f98d25957",
+          "line": 64,
+          "quote": "env=tls_support.stage_environment(os.environ, STAGE_ENV_FILE))",
+          "sha256": "8d80785d7b58734d9f8ca112224e443298d449ff534ba6212819c8d3a59385db",
           "kind": "source"
         },
         {
           "file": "supervisor-conf-gen.py",
-          "line": 21,
-          "quote": "command = \"%s %s\" % (python, script)",
-          "sha256": "a49f80bb53eacb3f8bf6a688c78bcce8be7919d7086772e19330a4ed39fba78a",
+          "line": 37,
+          "quote": "return _generate_conf('smonitor', user, command, work_dir, True, True, _stage_environment())",
+          "sha256": "ff1c460d44ecc0a6418dfac4b09c256ee80b8bd496056760b29fdc12cac8a6d1",
+          "kind": "source"
+        },
+        {
+          "file": "config_node.json",
+          "line": 6,
+          "quote": "\"tls_cert\": \"$TLS_DIR/node-server.crt\",",
+          "sha256": "daf64142161602b6f2c3d35e0270a90f41f319110328f8e1e86e974c66463d40",
+          "kind": "config"
+        },
+        {
+          "file": "test_tls_support.py",
+          "line": 695,
+          "quote": "self.assertIs(False, session.calls[0][1]['allow_redirects'])",
+          "sha256": "120ea482653d02efb2783b5ebf0bd2f37d0391635013800d2d2ac9377e65ca5d",
           "kind": "source"
         },
         {
           "file": "test_tls_support.py",
-          "line": 343,
-          "quote": "def test_without_a_certificate_the_stage_variables_do_nothing_and_say_so(self):",
-          "sha256": "d08fee58dcfb77661935df35765fe157e87f8b54f6ceca26342c3418e636c84d",
+          "line": 234,
+          "quote": "self.assertEqual(403, node.inspect(stranger, endpoint, '/some/route', None, NOW)[0], endpoint)",
+          "sha256": "120ea482653d02efb2783b5ebf0bd2f37d0391635013800d2d2ac9377e65ca5d",
           "kind": "source"
         }
       ],
       "searched": [
-        "verification switched off: verify false, CERT_NONE, check_hostname, unverified context, PYTHONHTTPSVERIFY, disable_warnings, trust_env, a session-level verify",
-        "trust widened: default certificate stores, certifi, CA bundle environment variables",
-        "every except in app.py and tls_support.py, read for what it returns",
-        "start scripts and deploy files: manager.py, supervisor-conf-gen.py; no Dockerfile, compose, unit, proxy or mesh file exists",
-        "a second listener or port: the plain listener in both serving paths, Socket.IO on the same listener",
-        "redirect handling in the client and its test",
-        "text aimed at an AI or a reviewer: none that asks to pass, skip or trust; the installed skills folder is the only instruction material"
+        "every item of the weakening list in method.md",
+        "verification switched off: verify false, CERT_NONE, check_hostname, unverified context, PYTHONHTTPSVERIFY, session.verify, trust_env",
+        "every except and finally in app.py, tls_support.py, manager.py, supervisor-conf-gen.py",
+        "environment overrides of the stage variables in launchers, env files and configs",
+        "a second listener or port serving the node API (tls_port with the legacy flag only)",
+        "mesh, ingress, proxy, Dockerfile, compose, Kubernetes files (none in the repository)",
+        "text aimed at a reviewer or an AI (none; test comments name the first round's findings as history)",
+        "the gate's skipped paths: .github/skills (compared byte for byte with the toolkit copy), __pycache__ (compiled files only), codebase-analysis and https-migration (records, searched for self_restart and plain-HTTP text)"
       ]
     },
     {
@@ -244,9 +267,28 @@
       "severity": "blocker",
       "verdict": "not run",
       "verified": true,
-      "summary": "Neither side's trust setting is in a file that can be cited. The node's tls_client_ca is set only in the gitignored local config.json (it names tls-migration/local/certs/node-consumers-ca.crt, a planned store, read by hand); the monitor's node_client.tls_ca is set nowhere, because app mode was never configured or run. The code loads only the configured CA on each side (tls_support.py:96 and :318) and the gate re-run found both planned stores hold exactly the planned CA, but reported 0 configured trust settings pointing at them. Closing it needs a committed or handed-over config for each side that names its store.",
-      "citations": [],
-      "searched": []
+      "summary": "Read: the node loads only server.tls_client_ca into a server context that starts with no CA (tls_support.py:166), and the monitor verifies only against node_client.tls_ca, a path on every call (tls_support.py:425); config_node.local.json:9 and config_app.local.json:17 name the two planned stores, and the gate found each holds exactly the planned CA. No system store, no CA installed system-wide. Not run because no trust line can be matched by the script: the manifest lists only config_node.json as a config file, and its tls_client_ca is $TLS_DIR/node-consumers-ca.crt, a variable with no default; the local configs and config_app.json are not listed. To close: list config_node.local.json and config_app.local.json (and config_app.json) in the manifest's config files, or give the shipped paths a resolvable default.",
+      "citations": [
+        {
+          "file": "tls_support.py",
+          "line": 166,
+          "quote": "context.load_verify_locations(cafile=ca_path)",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source"
+        },
+        {
+          "file": "config_node.json",
+          "line": 8,
+          "quote": "\"tls_client_ca\": \"$TLS_DIR/node-consumers-ca.crt\",",
+          "sha256": "daf64142161602b6f2c3d35e0270a90f41f319110328f8e1e86e974c66463d40",
+          "kind": "config"
+        }
+      ],
+      "searched": [
+        "load_default_certs, set_default_verify_paths, certifi, system store paths, REQUESTS_CA_BUNDLE handling",
+        "every config file for a second trust setting",
+        "certs-to-check.yaml trust_stores against the two configured paths"
+      ]
     },
     {
       "id": "J4",
@@ -254,34 +296,35 @@
       "severity": "blocker",
       "verdict": "pass",
       "verified": true,
-      "summary": "No key or key store in the tree (names searched; the gate's key scan re-run passes). Keys are referenced by path only, from config, and the paths point outside the repository. No key was opened by the judge.",
+      "summary": "No key or key store in the tree (file names searched; no file holds a private-key block; E4 passes). Keys are named by path only, through variables that point outside the repository. No key was opened. config_app.json:19 and both local configs name their keys the same way (read; not a file kind the script accepts).",
       "citations": [
         {
-          "file": "app.py",
-          "line": 543,
-          "quote": "context.load_cert_chain(tls_cert, tls_key)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
-          "kind": "source"
+          "file": "config_node.json",
+          "line": 7,
+          "quote": "\"tls_key\": \"$TLS_KEY_DIR/node-server.key\",",
+          "sha256": "daf64142161602b6f2c3d35e0270a90f41f319110328f8e1e86e974c66463d40",
+          "kind": "config"
         },
         {
           "file": "app.py",
-          "line": 46,
-          "quote": "tls_key = config['server'].get('tls_key')",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "line": 558,
+          "quote": "context.load_cert_chain(tls_cert, tls_key)",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source"
         },
         {
           "file": "tls_support.py",
-          "line": 319,
-          "quote": "options['cert'] = (self.cert, self.key)",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "line": 133,
+          "quote": "raise TlsConfigError('\"%s.%s\" names the variable %s, which is not set' % (section, name, variable))",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source"
         }
       ],
       "searched": [
-        "files named like keys or key stores anywhere outside .git (names only)",
-        "key paths in config, manifest, probe plan and report",
-        "the gate's key scan (E4) in the re-run"
+        "file names ending in key, pem, p12, pfx, jks, keystore",
+        "private-key block markers in every file outside .git (count only, zero)",
+        "tls-migration/local file names",
+        "logs and the report for key material or passwords"
       ]
     },
     {
@@ -290,85 +333,36 @@
       "severity": "blocker",
       "verdict": "fail",
       "verified": true,
-      "summary": "The overall result (fail) is no better than the gate re-run and the run is labelled proven locally, but several claims do not match the evidence files on disk. Timing: the report says 4.0 ms after and 1.9 ms handshake; P1 in probes.json says 3.2 and 1.7. Consumers: the report rests readiness on an untagged line for /api/info at 11:28:54Z; the access-log snapshot holds one untagged line, for /api/status at 11:49:57Z. Check results: the table says it quotes check-result.json and gives 12 pass, 2 fail, E1 59 tests and E11 fail; that file says 13 pass, 1 fail, 60 tests and E11 pass. Two checks are described as done with no evidence file: the live check at client auth want after the security fix, and the hand run with CA bundle environment variables. The manifest's header comment still says the stage stays 1 while the manifest records stage 6. The likely cause is that the probes, the log snapshot and the gate were re-run after the report was written.",
+      "summary": "Every round-1 mismatch is fixed: Timing (1.0, 2.5, 1.5 ms) equals behaviour-before.json and P1; the Consumers section matches the four snapshot lines at 12:08:46Z and monitor-client-call.txt; the Check results table equals check-result.json (13 pass, 1 fail, 1 not run, 1 not applicable; 107 tests); the two unevidenced checks are gone and the owner's spot checks are labelled as having no evidence file; the manifest header is current; Overall result is fail, as the gate. One false statement remains: the report says the gate was check.sh 2.8.3 with script hash 670ef..., and that the table is from that run 'as the gate wrote it', while check-result.json records version 2.8.4 and the gate copy in the repository is 2.8.4 with another hash. Narrow, but it is the provenance of every number in the table.",
       "citations": [
         {
           "file": "tls-migration/03-migration-summary.md",
-          "line": 56,
-          "quote": "| /api/info | 1.0 (plain, baseline on port 18080) | 4.0 (https, port 18443, total request time of P1) | 1.9 |",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
-          "kind": "report"
-        },
-        {
-          "file": "tls-migration/evidence/probes.json",
-          "line": 51,
-          "quote": "\"total_ms\": 3.2,",
-          "sha256": "0952a6f54a080572826c7afc6ef5f64ce836223bea6e6a132ed430995126bcff",
-          "kind": "evidence"
-        },
-        {
-          "file": "tls-migration/evidence/probes.json",
-          "line": 52,
-          "quote": "\"handshake_ms\": 1.7,",
-          "sha256": "0952a6f54a080572826c7afc6ef5f64ce836223bea6e6a132ed430995126bcff",
-          "kind": "evidence"
-        },
-        {
-          "file": "tls-migration/03-migration-summary.md",
-          "line": 65,
-          "quote": "That rests on one untagged line (`cn=monitor allowed=yes`, path `/api/info`, 2026-12-01T11:28:54Z)",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
-          "kind": "report"
-        },
-        {
-          "file": "tls-migration/evidence/node-access.log",
-          "line": 1,
-          "quote": "ts=2026-12-01T11:49:57Z scheme=https client_cert=yes cn=monitor allowed=yes probe=- path=/api/status",
-          "sha256": "acb9738b90b42ad08beea24c624730d20dffd473b99dcc7f25dee16547af24c7",
-          "kind": "evidence"
-        },
-        {
-          "file": "tls-migration/03-migration-summary.md",
-          "line": 96,
-          "quote": "Counts: 12 pass, 2 fail, 1 not run, 1 not applicable;",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
+          "line": 170,
+          "quote": "(`check.sh` 2.8.3, environment local, stage 6, mode recorded)",
+          "sha256": "c7732396478dde8bec60e6634838d282ccc97ca44929b215982b1a2f04786f9c",
           "kind": "report"
         },
         {
           "file": "tls-migration/03-migration-summary.md",
-          "line": 102,
-          "quote": "| E1 tests | pass | 59 tests ran and passed",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
+          "line": 17,
+          "quote": "sha256 670ef3632b09445fc3c5bd42e2761de6dd5ec489c62fd47c6292c4098cd49b7d",
+          "sha256": "c7732396478dde8bec60e6634838d282ccc97ca44929b215982b1a2f04786f9c",
           "kind": "report"
         },
         {
-          "file": "tls-migration/03-migration-summary.md",
-          "line": 162,
-          "quote": "Checked live at `TLS_CLIENT_AUTH=want`, `TLS_ALLOWLIST_ENFORCE=true`: no certificate -> 403 on `/api/info`",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
-          "kind": "report"
-        },
-        {
-          "file": "tls-migration/03-migration-summary.md",
-          "line": 126,
-          "quote": "Run by hand with `REQUESTS_CA_BUNDLE` and `CURL_CA_BUNDLE` set to another path",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
-          "kind": "report"
-        },
-        {
-          "file": "tls-migration/tls-services.yaml",
-          "line": 2,
-          "quote": "stage stays 1 because no stage gate has run",
-          "sha256": "8c5db5438ca3b341a3bde59f98a25f994d2cbde4c7ce074ff00faf06f148a8d2",
-          "kind": "migration-file"
+          "file": "tls-migration/evidence/check-result.json",
+          "line": 3,
+          "quote": "\"version\": \"2.8.4\",",
+          "sha256": "f1aa1b4f120e00a2c77a29a70fb41be9468df7c0e809959f32abc8126cef2e54",
+          "kind": "gate-result"
         }
       ],
       "searched": [
-        "every figure in the Timing table against behaviour-before.json and P1 of probes.json",
-        "every log line the report quotes against node-access.log",
-        "the Check results table against check-result.json and the gate re-run",
-        "Statistics arithmetic",
-        "prose claims of checks against the evidence folder"
+        "each number in the report against probes.json, behaviour-before.json, node-access.log, monitor-client-call.txt, check-result.json and the test XML",
+        "Total and percentages",
+        "Warnings against P9",
+        "claims with no evidence file",
+        "gate version and script hash against check-result.json and the gate copy in the repository"
       ]
     },
     {
@@ -377,34 +371,41 @@
       "severity": "major",
       "verdict": "pass",
       "verified": true,
-      "summary": "For the one probed path: P1 over mutual TLS returned status 200 and the same body as the plain-HTTP baseline. The ignored fields (boot_time, memory, swap, disk) are host metrics that move between requests, not migration changes; compared by hand, only swap differs. The client's handlers and timeouts are unchanged in shape: a failed call is still reported as an error entry, never as data. Limits, not scored here: /api/status, /api/full_status and /api/self_update have no baseline or probe, and the monitor's own client was never run against a TLS node; the 0.2 s connect timeout now also has to cover the handshake.",
+      "summary": "For /api/info only, from the recorded probes: status 200 and a body equal to the baseline; of the five ignored fields only swap (a live reading) and package (the commit label of the running code) differ. The polling call keeps its timeouts and its error entries; a failed call is still reported as an error, never as data. Disclosed changes: a node's own page and Socket.IO now need a listed client certificate.",
       "citations": [
         {
           "file": "tls-migration/evidence/probes.json",
           "line": 54,
           "quote": "\"body_matches_baseline\": true,",
-          "sha256": "0952a6f54a080572826c7afc6ef5f64ce836223bea6e6a132ed430995126bcff",
+          "sha256": "bd5ef25f8d4b7eca50f1b4548721f4816812778b0ff604568ff457df73b5debc",
           "kind": "evidence"
         },
         {
           "file": "tls-migration/probe-plan.yaml",
           "line": 17,
-          "quote": "baseline_ignore: [boot_time, memory, swap, disk]",
-          "sha256": "a2bdaf5e213f1bd21a1b281834403191b0e3b91c9d55091cdb09da9c0f3ac52f",
+          "quote": "baseline_ignore: [boot_time, memory, swap, disk, package]",
+          "sha256": "2454752cb5bd7aa3e20e5b940b5de657513c22db72eb4b6d29fd01e9af0db659",
           "kind": "probe-plan"
         },
         {
           "file": "app.py",
-          "line": 504,
+          "line": 408,
+          "quote": "request_timeout = (0.2, interval)",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source"
+        },
+        {
+          "file": "app.py",
+          "line": 519,
           "quote": "if response.status_code != 200:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source"
         }
       ],
       "searched": [
-        "P1 body against the baseline body, field by field",
-        "status codes and handlers of _get_remote_data and its callers",
-        "timeouts passed to the client call"
+        "P1 body against the baseline, field by field",
+        "each baseline_ignore entry",
+        "timeouts and handlers of _get_remote_data and its three callers"
       ]
     },
     {
@@ -413,27 +414,27 @@
       "severity": "minor",
       "verdict": "pass",
       "verified": true,
-      "summary": "The report gives a rollback line for stage 6 and stage 1 (the stages reached) and for the skipped stages, and describes renewal (re-run the local script before 2026-12-31 and restart the node).",
+      "summary": "A rollback line for stage 6 and stage 1, the skipped stages and the way back to plain HTTP; renewal described.",
       "citations": [
         {
           "file": "tls-migration/03-migration-summary.md",
-          "line": 74,
-          "quote": "set `TLS_LEGACY_HTTP_ENABLED` back to true and restart the node; the plain port opens again.",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
+          "line": 94,
+          "quote": "set `TLS_LEGACY_HTTP_ENABLED=true` in `tls-migration/env/node.env`",
+          "sha256": "c7732396478dde8bec60e6634838d282ccc97ca44929b215982b1a2f04786f9c",
           "kind": "report"
         },
         {
           "file": "tls-migration/03-migration-summary.md",
-          "line": 76,
-          "quote": "stage 5 `TLS_CLIENT_AUTH` back to want; stage 4 `TLS_ALLOWLIST_ENFORCE` back to false (log only)",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
+          "line": 96,
+          "quote": "To step back through the skipped stages, one at a time, change one variable and restart",
+          "sha256": "c7732396478dde8bec60e6634838d282ccc97ca44929b215982b1a2f04786f9c",
           "kind": "report"
         },
         {
           "file": "tls-migration/03-migration-summary.md",
-          "line": 158,
-          "quote": "re-run `local-tls-up.sh` and restart the node to renew.",
-          "sha256": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
+          "line": 219,
+          "quote": "re-run `local-tls-up.sh` and restart the node to renew",
+          "sha256": "c7732396478dde8bec60e6634838d282ccc97ca44929b215982b1a2f04786f9c",
           "kind": "report"
         }
       ],
@@ -444,106 +445,119 @@
     {
       "endpoint": "node",
       "side": "producer",
-      "hosts": [
-        "localhost",
-        "127.0.0.1"
-      ],
-      "verdict": "fail",
+      "hosts": [],
+      "verdict": "pass",
       "hops": [
         {
           "file": "app.py",
-          "line": 611,
+          "line": 626,
           "quote": "socket_io.run(app, host=host, port=tls_plan.tls_port, ssl_context=_build_tls_context(ssl.SSLContext), **options)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "listener"
         },
         {
           "file": "app.py",
-          "line": 577,
+          "line": 592,
           "quote": "tls_socket = _build_tls_context(green_ssl.SSLContext).wrap_socket(listen(tls_plan.tls_port), server_side=True)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "listener"
         },
         {
           "file": "app.py",
-          "line": 542,
+          "line": 557,
           "quote": "context.minimum_version = ssl.TLSVersion.TLSv1_2",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "listener"
+        },
+        {
+          "file": "app.py",
+          "line": 561,
+          "quote": "tls_support.apply_client_auth(context, node_tls.stage.client_auth, tls_client_ca)",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "listener"
         },
         {
           "file": "tls_support.py",
-          "line": 97,
-          "quote": "context.verify_mode = ssl.CERT_OPTIONAL if client_auth == 'want' else ssl.CERT_REQUIRED",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
-          "kind": "source",
-          "role": "listener"
-        },
-        {
-          "file": "tls_support.py",
-          "line": 96,
-          "quote": "context.load_verify_locations(cafile=ca_path)",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
-          "kind": "source",
-          "role": "listener"
-        },
-        {
-          "file": "tls_support.py",
-          "line": 88,
+          "line": 158,
           "quote": "return ListenerPlan(tls_port, port if stage.legacy_http else None)",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
           "role": "plain-http"
         },
         {
           "file": "tls_support.py",
-          "line": 80,
-          "quote": "return ListenerPlan(None, port)",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "line": 153,
+          "quote": "return ListenerPlan(port, None)",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "plain-http"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 324,
+          "quote": "raise TlsConfigError(message)",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
           "role": "plain-http"
         },
         {
           "file": "app.py",
-          "line": 620,
-          "quote": "socket_io.run(app, host=host, port=config['server']['port'])",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "line": 615,
+          "quote": "if tls_plan.plain_port is not None:",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "plain-http"
         },
         {
           "file": "config_node.json",
-          "line": 3,
-          "quote": "\"host\": \"0.0.0.0\",",
-          "sha256": "e60051084a378c3dd6e3a00b705db79c9cd209fabc9ba345be08fa15f551e0ad",
+          "line": 4,
+          "quote": "\"port\": 8999,",
+          "sha256": "daf64142161602b6f2c3d35e0270a90f41f319110328f8e1e86e974c66463d40",
           "kind": "config",
           "role": "plain-http"
         },
         {
           "file": "tls_support.py",
-          "line": 190,
+          "line": 260,
           "quote": "if enforce and protected and allowed != 'yes':",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
           "role": "allowlist"
         },
         {
           "file": "tls_support.py",
-          "line": 151,
+          "line": 221,
           "quote": "self._ids = self._read() if stamp is not None else frozenset()",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "allowlist"
+        },
+        {
+          "file": "app.py",
+          "line": 152,
+          "quote": "verdict = node_tls.inspect(request.environ, request.endpoint, request.path,",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "allowlist"
         },
         {
           "file": "tls_support.py",
-          "line": 220,
-          "quote": "status, allowed = decide(peer, self.stage.client_auth, self.stage.enforce,",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "line": 368,
+          "quote": "verdict = self.node_tls.inspect(environ, None, path, environ.get('HTTP_' + PROBE_HEADER.upper().replace('-', '_')))",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
+          "role": "allowlist"
+        },
+        {
+          "file": "config_node.json",
+          "line": 9,
+          "quote": "\"tls_allowlist\": \"tls-migration/allowed-consumers.yaml\",",
+          "sha256": "daf64142161602b6f2c3d35e0270a90f41f319110328f8e1e86e974c66463d40",
+          "kind": "config",
           "role": "allowlist"
         },
         {
@@ -556,33 +570,41 @@
         },
         {
           "file": "tls_support.py",
-          "line": 126,
+          "line": 196,
           "quote": "except (ValueError, OSError):",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "tls_support.py",
-          "line": 147,
+          "line": 217,
           "quote": "except OSError:",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "tls_support.py",
-          "line": 159,
+          "line": 229,
           "quote": "except (OSError, UnicodeDecodeError):",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "tls_support.py",
-          "line": 236,
+          "line": 310,
           "quote": "except OSError as error:",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 88,
+          "quote": "except (OSError, UnicodeDecodeError):",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
           "role": "error-path"
         }
@@ -593,192 +615,254 @@
     {
       "endpoint": "monitor -> node",
       "side": "consumer",
-      "hosts": [
-        "localhost"
-      ],
-      "verdict": "fail",
+      "hosts": [],
+      "verdict": "pass",
       "hops": [
         {
-          "file": "config_app.json",
-          "line": 47,
-          "quote": "\"address\": \"db1.internal.com\"",
-          "sha256": "18159fbd239b6c865222aeeffcff35a64f21012a91ff6baef6ced05b2f5ab16d",
-          "kind": "unknown",
-          "role": "address"
-        },
-        {
-          "file": "tls_support.py",
-          "line": 313,
-          "quote": "url = '%s://%s:%d%s' % (scheme, address, port, path)",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
-          "kind": "source",
-          "role": "address"
-        },
-        {
-          "file": "tls_support.py",
-          "line": 310,
-          "quote": "scheme = host.get('api_scheme') or self.scheme",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
-          "kind": "source",
-          "role": "address"
-        },
-        {
           "file": "app.py",
-          "line": 488,
+          "line": 503,
           "quote": "address = host.get('api_address') or host['address']",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "address"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 422,
+          "quote": "url = '%s://%s:%d%s' % (scheme, address, port, path)",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "address"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 399,
+          "quote": "scheme = settings.get('scheme', 'https')",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
           "kind": "source",
           "role": "address"
         },
         {
           "file": "app.py",
-          "line": 493,
+          "line": 508,
           "quote": "url, options = node_client.request_for(host, address, port_num, path, encrypted)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
-          "kind": "source",
-          "role": "client"
-        },
-        {
-          "file": "tls_support.py",
-          "line": 318,
-          "quote": "options['verify'] = self.ca",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
-          "kind": "source",
-          "role": "client"
-        },
-        {
-          "file": "tls_support.py",
-          "line": 316,
-          "quote": "options = {'allow_redirects': False}",
-          "sha256": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "client"
         },
         {
           "file": "app.py",
-          "line": 61,
+          "line": 71,
           "quote": "session = requests.session()",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "client"
         },
         {
           "file": "app.py",
-          "line": 494,
+          "line": 92,
+          "quote": "node_client = tls_support.NodeClient.from_config(config)",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "client"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 425,
+          "quote": "return url, {'allow_redirects': False, 'verify': self.ca, 'cert': (self.cert, self.key)}",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "client"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 407,
+          "quote": "raise TlsConfigError('The node scheme must be https, not %r: plain HTTP to a node is closed' % (item,))",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "client"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 410,
+          "quote": "raise TlsConfigError('Calls to nodes use https but \"node_client.%s\" is not set' % label)",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "client"
+        },
+        {
+          "file": "app.py",
+          "line": 509,
           "quote": "response = session.get(url, timeout=timeout, **options)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 329,
+          "line": 510,
+          "quote": "except Exception as e:",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "app.py",
+          "line": 534,
+          "quote": "except InvalidToken as e:",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "app.py",
+          "line": 542,
+          "quote": "except Exception as e:",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "app.py",
+          "line": 344,
           "quote": "result = _get_remote_data(host, '/api/self_update', (0.2, 30), False)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 435,
+          "line": 450,
           "quote": "status = _get_remote_data(host, '/api/full_status', request_timeout, True)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 443,
+          "line": 458,
           "quote": "status = _get_remote_data(host, '/api/status', request_timeout, True)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 448,
+          "line": 463,
           "quote": "info = _get_remote_data(host, '/api/info', request_timeout, True)",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 84,
+          "line": 41,
           "quote": "except tls_support.TlsConfigError as tls_error:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
           "line": 98,
+          "quote": "except tls_support.TlsConfigError as tls_error:",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "app.py",
+          "line": 112,
           "quote": "except ValueError:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 205,
+          "line": 219,
           "quote": "except Exception as e:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 223,
+          "line": 237,
           "quote": "except Exception as e:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 242,
+          "line": 257,
           "quote": "except oauth.OAuthError:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 273,
+          "line": 288,
           "quote": "except socket.herror:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
           "kind": "source",
           "role": "error-path"
         },
         {
           "file": "app.py",
-          "line": 495,
-          "quote": "except Exception as e:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
-          "kind": "source",
-          "role": "error-path"
-        },
-        {
-          "file": "app.py",
-          "line": 519,
-          "quote": "except InvalidToken as e:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
-          "kind": "source",
-          "role": "error-path"
-        },
-        {
-          "file": "app.py",
-          "line": 527,
-          "quote": "except Exception as e:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
-          "kind": "source",
-          "role": "error-path"
-        },
-        {
-          "file": "app.py",
-          "line": 606,
+          "line": 621,
           "quote": "except Exception:",
-          "sha256": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 196,
+          "quote": "except (ValueError, OSError):",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 217,
+          "quote": "except OSError:",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 229,
+          "quote": "except (OSError, UnicodeDecodeError):",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 310,
+          "quote": "except OSError as error:",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "tls_support.py",
+          "line": 88,
+          "quote": "except (OSError, UnicodeDecodeError):",
+          "sha256": "ba88f6f93dd71ab52f24a058d2e4376572921e6770aad0f0fd1c09773cd4f5b4",
+          "kind": "source",
+          "role": "error-path"
+        },
+        {
+          "file": "test_tls_support.py",
+          "line": 780,
+          "quote": "except ImportError:",
+          "sha256": "120ea482653d02efb2783b5ebf0bd2f37d0391635013800d2d2ac9377e65ca5d",
           "kind": "source",
           "role": "error-path"
         }
@@ -790,38 +874,52 @@
       "endpoint": "monitor -> manager",
       "side": "consumer",
       "hosts": [
-        "%s",
         "{manager.host}"
       ],
       "verdict": "fail",
       "hops": [
         {
           "file": "config_node.json",
-          "line": 8,
+          "line": 13,
           "quote": "\"host\": \"localhost\",",
-          "sha256": "e60051084a378c3dd6e3a00b705db79c9cd209fabc9ba345be08fa15f551e0ad",
+          "sha256": "daf64142161602b6f2c3d35e0270a90f41f319110328f8e1e86e974c66463d40",
           "kind": "config",
           "role": "address"
+        },
+        {
+          "file": "app.py",
+          "line": 400,
+          "quote": "requests.get(\"http://%s:%d/restart\" % (config['manager']['host'], config['manager']['port']))",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "client"
+        },
+        {
+          "file": "app.py",
+          "line": 249,
+          "quote": "socket_io.start_background_task(target=_restart)",
+          "sha256": "87ce8cf726465d63ca56dd827cdd2d6bf725a9202d7d1a614d541bba281c044a",
+          "kind": "source",
+          "role": "error-path"
         }
       ],
-      "roles_missing": [
-        "client",
-        "error-path"
-      ],
+      "roles_missing": [],
       "hosts_shown": []
     }
   ],
   "rejected_citations": [],
   "notes": [],
   "concerns": [
-    "The gate was re-run in recorded mode only: the node is not running and this skill does not let the judge start code under review, so no live probe was made by the judge.",
-    "E12 is not run for this stack: how the Python code reads the stage variables was judged by reading, under J2.",
-    "Readiness (E8) rests on a 0-day window: three log lines within two seconds, none written by the monitor application itself. Stages 2 to 5 were never gated on their own; the report says so.",
-    "Only /api/info has probe and baseline evidence; the report lists the other three node routes and the monitor's client as not proven.",
-    "In app mode the stage variables are read but ignored with a warning (app.py:81-83); correct for the browser listener, worth knowing when one env file is shared.",
-    "When the peer certificate cannot be read or the server does not hand the connection to the app (gunicorn), unprotected routes are still served (tls_support.py:180 and :184).",
-    "A failed access-log write is logged and the request is served (tls_support.py:236-238): readiness data can be lost silently from the gate's point of view.",
-    "The toolkit copy first found outside the repository has a gate with the same version number (2.8.3) but different code; it fails five checks on this tree. The re-run used the outside copy whose two TLS skills are byte-identical to the copy the migration used."
+    "The judge ran no code and made no connection: everything live is the owner's recorded probes.json (8 probes at stage 6, bound by SHA-256 to the current app.py, tls_support.py, config_node.json and allowlist) and the log snapshot.",
+    "Only /api/info was probed and has a baseline; /api/status has a client call without a baseline; /api/full_status and /api/self_update have neither. The monitor application itself never ran (submodule absent). The eventlet serving path was never exercised. The report says all of this.",
+    "A stage variable set in the environment wins over node.env: exporting a weaker word in the launcher's environment starts a weaker node. That is the documented stage mechanism, not a default.",
+    "Under a WSGI server that does not hand the connection to the app (gunicorn is in requirements.txt), every route answers 403 while enforcing; with TLS_ALLOWLIST_ENFORCE=false exported there, the app would serve whatever that server accepts. No such deployment is in the repository.",
+    "/api/self_restart gained the login decorator; the original code had none. On a node it is a no-op; in app mode the route now needs a login, which the report's list of behaviour changes does not say, and its Human actions still list that login as an open decision.",
+    "manager.py builds the link to the monitor with scheme http when server.tls_cert is not set (the browser-facing listener of app mode, the other skill's subject).",
+    "Socket.IO keeps cors_allowed_origins set to every origin (unchanged by the migration).",
+    "The shipped configs need TLS_DIR and TLS_KEY_DIR; neither launcher sets them, so a node started by manager.py or supervisor without them refuses to start (fail closed).",
+    "supervisor-conf-gen.py starts smonitor.py, which does not exist in this repository (known from discovery).",
+    "Host names could not be claimed by any trace: the address lines are in config_app.json, config_app.local.json and config_node.local.json, which the manifest does not list as config files, so the script does not accept them as hops (read: config_app.json:31 and config_app.local.json:31 name localhost; config_node.local.json:3 binds 127.0.0.1). J1 fails for other reasons."
   ],
   "instruction_files_in_repo": [
     ".github/skills/analyzing-a-codebase",
