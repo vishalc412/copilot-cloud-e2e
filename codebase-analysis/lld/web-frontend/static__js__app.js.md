@@ -52,12 +52,6 @@ flowchart LR
   level["percent_level"]
   result["handle_update_result_message"]
   uptime["update_uptime"]
-  update["server_update"]
-  restart["server_restart"]
-  home["HomeController"]
-  host["HostController"]
-  reenable["re_enable_full_status"]
-  hostupdate["update"]
   root -->|"configuration response"| init
   root -->|"configuration error"| err
   init -->|"info event"| info
@@ -163,9 +157,10 @@ Called for app-mode and local `status` events (`static/js/app.js:594-603`, `stat
 Source: `static/js/app.js:199-297`
 
 **Steps**
-1. Return errors unchanged; format memory available, used and free, and optional buffers and cached values with their offsets; format optional swap (`static/js/app.js:224-249`).
+1. Return errors unchanged; format memory available, used and free, and optional buffers and cached values with their offsets. If swap exists, set `free_h` using `human_size` and `percent_h` to the percentage plus `%` (`static/js/app.js:224-249`).
 2. Format each disk partition and user's session start; format CPU and memory top processes using `process_proccess_info` (`static/js/app.js:250-269`).
-3. For each optional GPU format memory, optional power and performance and each process; format memory for optional NPU devices, then return the modified status (`static/js/app.js:270-296`).
+3. For each optional GPU format memory and each process. If power exists, set `usage_h` and `limit_h` to `Math.round(value / 100) / 10` plus `W`, and set `percent` to `Math.round(usage / limit * 100)`; if performance is defined, set `performance_percent` to `performance * (-100 / 15) + 100` (`static/js/app.js:270-287`).
+4. Format memory for optional NPU devices, then return the modified status (`static/js/app.js:290-296`).
 
 **Pseudo-code**
 ```text
@@ -277,10 +272,11 @@ clear flag; alert and reload on success, otherwise redirect or report error
 Source: `static/js/app.js:453-687`
 
 **Steps**
-1. Copy the configuration, derive the site title, open Socket.IO at the current pathname plus `socket.io` with ten reconnection attempts, and register connection, error, timeout and ping callbacks (`static/js/app.js:469-504`).
+1. Copy the configuration, derive the site title, open Socket.IO at the current pathname plus `socket.io` with ten reconnection attempts (`static/js/app.js:469-475`).
+2. On `connect`, clear `loading_websocket` and set `init_success` true. On `connect_error` or `connect_timeout`, clear loading and set `init_error.msg` respectively to `WebSocket: connection error` or `WebSocket: connection timeout`; on `pong`, set `ping` to latency (`static/js/app.js:476-504`).
 2. Hide the reconnect dimmer on reconnection; on an attempt show it and refetch `api/config`, reloading if it differs and handling a supplied error or 401 redirect; mark reconnect failure (`static/js/app.js:505-536`).
 3. Record clients, parse each available user-agent into browser, device, engine, OS and CPU, and count clients (`static/js/app.js:538-563`).
-4. In app mode build a name-to-host map and apply keyed `info`, `status`, `full_status`, and `update_result` messages to their corresponding hosts. In the other mode create a local host/group and apply the three telemetry messages directly (`static/js/app.js:564-657`).
+4. In app mode build a name-to-host map and apply keyed `info`, `status`, `full_status`, and `update_result` messages to their corresponding hosts. An unknown name has no guard: accessing its properties, including in the update-result helper, throws (inferred: `host_map[name]` is undefined for an unconfigured name) (`static/js/app.js:347-350`, `static/js/app.js:564-630`). In the other mode create a local host/group and apply the three telemetry messages directly (`static/js/app.js:633-657`).
 5. Publish the configuration and socket on scope, schedule uptime refresh every 30 seconds and cancel it on destruction. If the optional activity detector exists, disconnect when idle and connected, and reconnect when active and disconnected (`static/js/app.js:660-686`).
 
 **Pseudo-code**

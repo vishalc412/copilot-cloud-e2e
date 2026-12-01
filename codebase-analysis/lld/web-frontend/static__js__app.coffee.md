@@ -52,12 +52,6 @@ flowchart LR
   level["percent_level"]
   result["handle_update_result_message"]
   uptime["update_uptime"]
-  update["server_update"]
-  restart["server_restart"]
-  home["HomeController"]
-  host["HostController"]
-  reenable["re_enable_full_status"]
-  hostupdate["update"]
   root -->|"configuration response"| init
   root -->|"configuration error"| err
   init -->|"info event"| info
@@ -163,9 +157,10 @@ Called by app-mode and local `status` handlers (`static/js/app.coffee:322-325`, 
 Source: `static/js/app.coffee:114-157`
 
 **Steps**
-1. Return errors unchanged; format memory available, used and free, optional buffers/cache and their offsets, and optional swap (`static/js/app.coffee:115-130`).
+1. Return errors unchanged; format memory available, used and free, optional buffers/cache and their offsets. If swap exists, set `free_h` using `human_size` and `percent_h` to the percentage plus `%` (`static/js/app.coffee:115-130`).
 2. Format disk partitions and user start times and process CPU and memory top-process lists (`static/js/app.coffee:131-140`).
-3. Format optional GPU memory, power, performance and processes, and optional NPU memory; return the status (`static/js/app.coffee:141-157`).
+3. Format optional GPU memory and processes. If power exists, set `usage_h` and `limit_h` to `Math.round(value / 100) / 10` plus `W`, and `percent` to `Math.round(usage / limit * 100)`; if performance is defined, set `performance_percent` to `performance * (-100 / 15) + 100` (`static/js/app.coffee:141-152`).
+4. Format optional NPU memory and return the status (`static/js/app.coffee:153-157`).
 
 **Pseudo-code**
 ```text
@@ -275,10 +270,11 @@ clear flag; alert and reload on success, otherwise redirect or report error
 Source: `static/js/app.coffee:254-370`
 
 **Steps**
-1. Copy the configuration, derive the site title, open Socket.IO at the current pathname plus `socket.io` with ten reconnection attempts, and register connection, error, timeout and ping callbacks (`static/js/app.coffee:255-279`).
+1. Copy the configuration, derive the site title and open Socket.IO at the current pathname plus `socket.io` with ten reconnection attempts (`static/js/app.coffee:255-262`).
+2. On `connect`, clear `loading_websocket` and set `init_success` true. On `connect_error` or `connect_timeout`, clear loading and set `init_error.msg` respectively to `WebSocket: connection error` or `WebSocket: connection timeout`; on `pong`, set `ping` to latency (`static/js/app.coffee:263-279`).
 2. Hide the reconnect dimmer on reconnection; on an attempt show it and refetch `api/config`, reloading if different and handling a supplied error or 401 redirect. Mark reconnect failure (`static/js/app.coffee:280-297`).
 3. Store clients, parse each available user-agent into browser, device, engine, OS and CPU and count clients (`static/js/app.coffee:298-311`).
-4. In app mode map host names and dispatch keyed `info`, `status`, `full_status` and `update_result` messages. Otherwise create a local host/group and dispatch the three telemetry messages directly (`static/js/app.coffee:313-350`).
+4. In app mode map host names and dispatch keyed `info`, `status`, `full_status` and `update_result` messages. An unknown name has no guard: accessing its properties, including in the update-result helper, throws (inferred: `host_map[name]` is undefined for an unconfigured name) (`static/js/app.coffee:192-194`, `static/js/app.coffee:313-333`). Otherwise create a local host/group and dispatch the three telemetry messages directly (`static/js/app.coffee:334-350`).
 5. Publish config and socket on scope, schedule uptime every 30 seconds and cancel the interval on destruction. If the optional activity detector exists, disconnect when idle and connected, and reconnect when active and disconnected (`static/js/app.coffee:352-370`).
 
 **Pseudo-code**
