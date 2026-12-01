@@ -1,0 +1,17 @@
+environment: local
+stage: 6
+target:
+  host: localhost
+  https_port: 18443
+  http_port: 8999
+  path: /api/info
+  expected_status: 200
+  server_ca: tls-migration/local/certs/server-ca.crt
+  expected_issuer: local-dev-server-ca
+  expected_names: [localhost]
+allowed_client:
+  cert: tls-migration/local/certs/node-monitor.crt
+  key: $TLS_PRIVATE_DIR/local/node/monitor/client.key
+probe_certs: $TLS_PRIVATE_DIR/probe-local/node
+baseline: tls-migration/evidence/behaviour-before.json
+baseline_ignore: [boot_time, memory, swap, disk, package]   # live readings, and package = the git commit label of the running code (collector.py:104), which changes with every commit

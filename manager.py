@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -6,9 +7,15 @@ import threading
 from flask import Flask, jsonify
 from markupsafe import escape
 
+import tls_support
+
 app = Flask(__name__)
-with open('config.json') as f:
+# the same configuration file as the node (SMONITOR_CONFIG, default config.json)
+with open(os.environ.get('SMONITOR_CONFIG') or 'config.json') as f:
     config = json.load(f)
+# The node this manager starts gets the stage variables of tls-migration/env/node.env (the environment wins), so it
+# never starts on a weaker stage than the one on record. See tls_support.stage_environment.
+STAGE_ENV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), tls_support.STAGE_ENV_FILE)
 process = None
 process_lock = threading.Lock()
 
@@ -53,7 +60,8 @@ def _restart():
     with process_lock:
         if process:
             process.kill()
-        process = subprocess.Popen([sys.executable, 'app.py'])
+        process = subprocess.Popen([sys.executable, 'app.py'],
+                                   env=tls_support.stage_environment(os.environ, STAGE_ENV_FILE))
 
 
 if config['manager']['mode'] == 'self':

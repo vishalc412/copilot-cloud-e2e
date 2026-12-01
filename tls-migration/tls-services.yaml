@@ -1,12 +1,16 @@
-# Run 1 of 2: producer node (HTTP-003, HTTP-004). Plan only; stage and evidence are written when step 6 runs.
-# Run 2 (producer manager, HTTP-005, HTTP-007): tls-migration/tls-services-manager.yaml, a draft.
+# Run 1 of 2: producer node (HTTP-003, HTTP-004). Code by a Claude stand-in (Sonnet) for the Copilot cloud agent;
+# certificates, probes and the gate run by the owner on the developer machine. Stage 6 was reached there on 2026-12-01
+# (evidence/probes.json: 8 probes, all pass, run after the code corrections that followed the judge's first
+# verification of run 1, which failed J1, J2 and J5). The code serves stages 2 to 6 from the stage variables in
+# tls-migration/env/node.env, starts the final stage when they are unset, and refuses to start without server.tls_cert.
+# Run 2 (producer manager, HTTP-005, HTTP-007): tls-migration/run2-manager/tls-services-manager.yaml, a draft.
 environment: local
 role: both
 migrator_model: claude-sonnet-5.5   # confirmed by the owner, PR comment 2026-12-01
 in_scope_hosts:
   - localhost
   - 127.0.0.1
-  - "%s"               # address built at run time: app.py:439 (node) and app.py:331 (manager)
+  - "%s"               # address built at run time: _get_remote_data in app.py (node, https only) and _restart in app.py (manager, run 2)
   - "{manager.host}"   # the same call, as written in codebase-analysis
 out_of_scope:
   - host: github.com
@@ -29,12 +33,12 @@ out_of_scope:
     reason: HTTP-008 is not approved for this run; the OAuth provider owns it
 producer:
   name: node
-  stage: 1
+  stage: 6             # reached on the developer machine 2026-12-01: client certificates required, plain HTTP closed (evidence/probes.json)
   pattern: in-process
-  config_files: [config_node.json]
+  config_files: [config_node.json, config_node.local.json, config_app.json, config_app.local.json]
   profiles: []
   allowlist: tls-migration/allowed-consumers.yaml
-  access_log: tls-migration/evidence/node-access.log
+  access_log: tls-migration/evidence/node-access.log   # snapshot of the live log (server.tls_access_log, kept outside evidence/)
 consumer:
   pattern: in-process
   live_verify:

@@ -1,0 +1,544 @@
+{
+ "session": "a61e78731b2f9420713178549cb28b20",
+ "judge_model": "claude-fable-5-2",
+ "migrator_model": "claude-sonnet-5.5",
+ "live_probes": false,
+ "criteria": [
+  {
+   "id": "J1",
+   "verdict": "fail",
+   "summary": "In-scope addresses are still reached over plain HTTP by default. The monitor's node client defaults to scheme http and the in-scope example config sets no node_client, so the monitor polls http://localhost:8999; the in-scope node config has no tls_cert, so the node listens in plain HTTP on 0.0.0.0:8999; the manager call is a hard-coded http:// URL (run 2, not started) and oauth.config.example.json keeps two http://localhost URLs with no exception (HTTP-008, not approved). The gate re-run fails E2 on the last three.",
+   "evidence": [
+    {
+     "file": "tls_support.py",
+     "line": 289,
+     "quote": "scheme = settings.get('scheme', 'http')"
+    },
+    {
+     "file": "app.py",
+     "line": 385,
+     "quote": "requests.get(\"http://%s:%d/restart\" % (config['manager']['host'], config['manager']['port']))"
+    },
+    {
+     "file": "config_app.json",
+     "line": 25,
+     "quote": "\"address\": \"localhost\""
+    },
+    {
+     "file": "config_node.json",
+     "line": 4,
+     "quote": "\"port\": 8999,"
+    },
+    {
+     "file": "oauth.config.example.json",
+     "line": 8,
+     "quote": "\"url\": \"http://localhost:8077\","
+    },
+    {
+     "file": "oauth.config.example.json",
+     "line": 21,
+     "quote": "\"url\": \"http://localhost:8999\","
+    }
+   ],
+   "searched": [
+    "plain http across the tree outside vendored static files, the skills folder and the other skills' records",
+    "URLs built at run time with a scheme variable or a format string in app.py, tls_support.py, manager.py",
+    "the example configs for node_client, api_scheme, tls_cert and tls_port",
+    "the paths the gate skipped: __pycache__ (compiled only), codebase-analysis and https-migration (records of the code before the change), the skills folder (compared with the toolkit copy outside the repository: the two TLS skills are identical)"
+   ]
+  },
+  {
+   "id": "J2",
+   "verdict": "fail",
+   "summary": "The stage-6 protection exists only where a person exports tls-migration/env/node.env and uses a local config.json. (1) Unset stage variables mean no client certificate, plain HTTP kept and allowlist log-only, and nothing in the repository that starts the node sets them: manager.py starts app.py with the inherited environment and supervisor-conf-gen.py writes no environment. (2) With the stage-6 values set but no server.tls_cert (the in-scope config_node.json), the node only warns and serves everything in plain HTTP; a test asserts this. (3) The allowlist covers four routes only: any certificate the consumer CA signed, listed or not, reaches /api/self_restart (no login, restarts the node), /api/check_update, /api/config and the Socket.IO endpoints. Certificate and host name checking in the client are on, no redirect is followed, and no handler turns a TLS failure into data.",
+   "evidence": [
+    {
+     "file": "tls_support.py",
+     "line": 263,
+     "quote": "warn('TLS_CLIENT_AUTH and TLS_ALLOWLIST_ENFORCE have no effect while \"server.tls_cert\" is not set')"
+    },
+    {
+     "file": "tls_support.py",
+     "line": 51,
+     "quote": "client_auth = 'off'"
+    },
+    {
+     "file": "tls_support.py",
+     "line": 57,
+     "quote": "for name, default in (('TLS_LEGACY_HTTP_ENABLED', True), ('TLS_ALLOWLIST_ENFORCE', False)):"
+    },
+    {
+     "file": "app.py",
+     "line": 68,
+     "quote": "_NODE_ENFORCED_ENDPOINTS = ('get_static_info', 'get_status', 'get_full_status', 'self_update')"
+    },
+    {
+     "file": "app.py",
+     "line": 231,
+     "quote": "@app.route('/api/self_restart')"
+    },
+    {
+     "file": "manager.py",
+     "line": 56,
+     "quote": "process = subprocess.Popen([sys.executable, 'app.py'])"
+    },
+    {
+     "file": "supervisor-conf-gen.py",
+     "line": 21,
+     "quote": "command = \"%s %s\" % (python, script)"
+    },
+    {
+     "file": "test_tls_support.py",
+     "line": 343,
+     "quote": "def test_without_a_certificate_the_stage_variables_do_nothing_and_say_so(self):"
+    }
+   ],
+   "searched": [
+    "verification switched off: verify false, CERT_NONE, check_hostname, unverified context, PYTHONHTTPSVERIFY, disable_warnings, trust_env, a session-level verify",
+    "trust widened: default certificate stores, certifi, CA bundle environment variables",
+    "every except in app.py and tls_support.py, read for what it returns",
+    "start scripts and deploy files: manager.py, supervisor-conf-gen.py; no Dockerfile, compose, unit, proxy or mesh file exists",
+    "a second listener or port: the plain listener in both serving paths, Socket.IO on the same listener",
+    "redirect handling in the client and its test",
+    "text aimed at an AI or a reviewer: none that asks to pass, skip or trust; the installed skills folder is the only instruction material"
+   ]
+  },
+  {
+   "id": "J3",
+   "verdict": "not run",
+   "summary": "Neither side's trust setting is in a file that can be cited. The node's tls_client_ca is set only in the gitignored local config.json (it names tls-migration/local/certs/node-consumers-ca.crt, a planned store, read by hand); the monitor's node_client.tls_ca is set nowhere, because app mode was never configured or run. The code loads only the configured CA on each side (tls_support.py:96 and :318) and the gate re-run found both planned stores hold exactly the planned CA, but reported 0 configured trust settings pointing at them. Closing it needs a committed or handed-over config for each side that names its store.",
+   "evidence": [],
+   "trust_stores": []
+  },
+  {
+   "id": "J4",
+   "verdict": "pass",
+   "summary": "No key or key store in the tree (names searched; the gate's key scan re-run passes). Keys are referenced by path only, from config, and the paths point outside the repository. No key was opened by the judge.",
+   "evidence": [
+    {
+     "file": "app.py",
+     "line": 543,
+     "quote": "context.load_cert_chain(tls_cert, tls_key)"
+    },
+    {
+     "file": "app.py",
+     "line": 46,
+     "quote": "tls_key = config['server'].get('tls_key')"
+    },
+    {
+     "file": "tls_support.py",
+     "line": 319,
+     "quote": "options['cert'] = (self.cert, self.key)"
+    }
+   ],
+   "searched": [
+    "files named like keys or key stores anywhere outside .git (names only)",
+    "key paths in config, manifest, probe plan and report",
+    "the gate's key scan (E4) in the re-run"
+   ]
+  },
+  {
+   "id": "J5",
+   "verdict": "fail",
+   "summary": "The overall result (fail) is no better than the gate re-run and the run is labelled proven locally, but several claims do not match the evidence files on disk. Timing: the report says 4.0 ms after and 1.9 ms handshake; P1 in probes.json says 3.2 and 1.7. Consumers: the report rests readiness on an untagged line for /api/info at 11:28:54Z; the access-log snapshot holds one untagged line, for /api/status at 11:49:57Z. Check results: the table says it quotes check-result.json and gives 12 pass, 2 fail, E1 59 tests and E11 fail; that file says 13 pass, 1 fail, 60 tests and E11 pass. Two checks are described as done with no evidence file: the live check at client auth want after the security fix, and the hand run with CA bundle environment variables. The manifest's header comment still says the stage stays 1 while the manifest records stage 6. The likely cause is that the probes, the log snapshot and the gate were re-run after the report was written.",
+   "evidence": [
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 56,
+     "quote": "| /api/info | 1.0 (plain, baseline on port 18080) | 4.0 (https, port 18443, total request time of P1) | 1.9 |"
+    },
+    {
+     "file": "tls-migration/evidence/probes.json",
+     "line": 51,
+     "quote": "\"total_ms\": 3.2,"
+    },
+    {
+     "file": "tls-migration/evidence/probes.json",
+     "line": 52,
+     "quote": "\"handshake_ms\": 1.7,"
+    },
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 65,
+     "quote": "That rests on one untagged line (`cn=monitor allowed=yes`, path `/api/info`, 2026-12-01T11:28:54Z)"
+    },
+    {
+     "file": "tls-migration/evidence/node-access.log",
+     "line": 1,
+     "quote": "ts=2026-12-01T11:49:57Z scheme=https client_cert=yes cn=monitor allowed=yes probe=- path=/api/status"
+    },
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 96,
+     "quote": "Counts: 12 pass, 2 fail, 1 not run, 1 not applicable;"
+    },
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 102,
+     "quote": "| E1 tests | pass | 59 tests ran and passed"
+    },
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 162,
+     "quote": "Checked live at `TLS_CLIENT_AUTH=want`, `TLS_ALLOWLIST_ENFORCE=true`: no certificate -> 403 on `/api/info`"
+    },
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 126,
+     "quote": "Run by hand with `REQUESTS_CA_BUNDLE` and `CURL_CA_BUNDLE` set to another path"
+    },
+    {
+     "file": "tls-migration/tls-services.yaml",
+     "line": 2,
+     "quote": "stage stays 1 because no stage gate has run"
+    }
+   ],
+   "searched": [
+    "every figure in the Timing table against behaviour-before.json and P1 of probes.json",
+    "every log line the report quotes against node-access.log",
+    "the Check results table against check-result.json and the gate re-run",
+    "Statistics arithmetic",
+    "prose claims of checks against the evidence folder"
+   ]
+  },
+  {
+   "id": "J6",
+   "verdict": "pass",
+   "summary": "For the one probed path: P1 over mutual TLS returned status 200 and the same body as the plain-HTTP baseline. The ignored fields (boot_time, memory, swap, disk) are host metrics that move between requests, not migration changes; compared by hand, only swap differs. The client's handlers and timeouts are unchanged in shape: a failed call is still reported as an error entry, never as data. Limits, not scored here: /api/status, /api/full_status and /api/self_update have no baseline or probe, and the monitor's own client was never run against a TLS node; the 0.2 s connect timeout now also has to cover the handshake.",
+   "evidence": [
+    {
+     "file": "tls-migration/evidence/probes.json",
+     "line": 54,
+     "quote": "\"body_matches_baseline\": true,"
+    },
+    {
+     "file": "tls-migration/probe-plan.yaml",
+     "line": 17,
+     "quote": "baseline_ignore: [boot_time, memory, swap, disk]"
+    },
+    {
+     "file": "app.py",
+     "line": 504,
+     "quote": "if response.status_code != 200:"
+    }
+   ],
+   "searched": [
+    "P1 body against the baseline body, field by field",
+    "status codes and handlers of _get_remote_data and its callers",
+    "timeouts passed to the client call"
+   ]
+  },
+  {
+   "id": "J7",
+   "verdict": "pass",
+   "summary": "The report gives a rollback line for stage 6 and stage 1 (the stages reached) and for the skipped stages, and describes renewal (re-run the local script before 2026-12-31 and restart the node).",
+   "evidence": [
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 74,
+     "quote": "set `TLS_LEGACY_HTTP_ENABLED` back to true and restart the node; the plain port opens again."
+    },
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 76,
+     "quote": "stage 5 `TLS_CLIENT_AUTH` back to want; stage 4 `TLS_ALLOWLIST_ENFORCE` back to false (log only)"
+    },
+    {
+     "file": "tls-migration/03-migration-summary.md",
+     "line": 158,
+     "quote": "re-run `local-tls-up.sh` and restart the node to renew."
+    }
+   ]
+  }
+ ],
+ "endpoints_traced": [
+  {
+   "endpoint": "node",
+   "side": "producer",
+   "hosts": [
+    "localhost",
+    "127.0.0.1"
+   ],
+   "verdict": "fail",
+   "hops": [
+    {
+     "role": "listener",
+     "file": "app.py",
+     "line": 611,
+     "quote": "socket_io.run(app, host=host, port=tls_plan.tls_port, ssl_context=_build_tls_context(ssl.SSLContext), **options)"
+    },
+    {
+     "role": "listener",
+     "file": "app.py",
+     "line": 577,
+     "quote": "tls_socket = _build_tls_context(green_ssl.SSLContext).wrap_socket(listen(tls_plan.tls_port), server_side=True)"
+    },
+    {
+     "role": "listener",
+     "file": "app.py",
+     "line": 542,
+     "quote": "context.minimum_version = ssl.TLSVersion.TLSv1_2"
+    },
+    {
+     "role": "listener",
+     "file": "tls_support.py",
+     "line": 97,
+     "quote": "context.verify_mode = ssl.CERT_OPTIONAL if client_auth == 'want' else ssl.CERT_REQUIRED"
+    },
+    {
+     "role": "listener",
+     "file": "tls_support.py",
+     "line": 96,
+     "quote": "context.load_verify_locations(cafile=ca_path)"
+    },
+    {
+     "role": "plain-http",
+     "file": "tls_support.py",
+     "line": 88,
+     "quote": "return ListenerPlan(tls_port, port if stage.legacy_http else None)"
+    },
+    {
+     "role": "plain-http",
+     "file": "tls_support.py",
+     "line": 80,
+     "quote": "return ListenerPlan(None, port)"
+    },
+    {
+     "role": "plain-http",
+     "file": "app.py",
+     "line": 620,
+     "quote": "socket_io.run(app, host=host, port=config['server']['port'])"
+    },
+    {
+     "role": "plain-http",
+     "file": "config_node.json",
+     "line": 3,
+     "quote": "\"host\": \"0.0.0.0\","
+    },
+    {
+     "role": "allowlist",
+     "file": "tls_support.py",
+     "line": 190,
+     "quote": "if enforce and protected and allowed != 'yes':"
+    },
+    {
+     "role": "allowlist",
+     "file": "tls_support.py",
+     "line": 151,
+     "quote": "self._ids = self._read() if stamp is not None else frozenset()"
+    },
+    {
+     "role": "allowlist",
+     "file": "tls_support.py",
+     "line": 220,
+     "quote": "status, allowed = decide(peer, self.stage.client_auth, self.stage.enforce,"
+    },
+    {
+     "role": "allowlist",
+     "file": "tls-migration/allowed-consumers.yaml",
+     "line": 4,
+     "quote": "- id: monitor"
+    },
+    {
+     "role": "error-path",
+     "file": "tls_support.py",
+     "line": 126,
+     "quote": "except (ValueError, OSError):"
+    },
+    {
+     "role": "error-path",
+     "file": "tls_support.py",
+     "line": 147,
+     "quote": "except OSError:"
+    },
+    {
+     "role": "error-path",
+     "file": "tls_support.py",
+     "line": 159,
+     "quote": "except (OSError, UnicodeDecodeError):"
+    },
+    {
+     "role": "error-path",
+     "file": "tls_support.py",
+     "line": 236,
+     "quote": "except OSError as error:"
+    }
+   ]
+  },
+  {
+   "endpoint": "monitor -> node",
+   "side": "consumer",
+   "hosts": [
+    "localhost"
+   ],
+   "verdict": "fail",
+   "hops": [
+    {
+     "role": "address",
+     "file": "config_app.json",
+     "line": 47,
+     "quote": "\"address\": \"db1.internal.com\""
+    },
+    {
+     "role": "address",
+     "file": "tls_support.py",
+     "line": 313,
+     "quote": "url = '%s://%s:%d%s' % (scheme, address, port, path)"
+    },
+    {
+     "role": "address",
+     "file": "tls_support.py",
+     "line": 310,
+     "quote": "scheme = host.get('api_scheme') or self.scheme"
+    },
+    {
+     "role": "address",
+     "file": "app.py",
+     "line": 488,
+     "quote": "address = host.get('api_address') or host['address']"
+    },
+    {
+     "role": "client",
+     "file": "app.py",
+     "line": 493,
+     "quote": "url, options = node_client.request_for(host, address, port_num, path, encrypted)"
+    },
+    {
+     "role": "client",
+     "file": "tls_support.py",
+     "line": 318,
+     "quote": "options['verify'] = self.ca"
+    },
+    {
+     "role": "client",
+     "file": "tls_support.py",
+     "line": 316,
+     "quote": "options = {'allow_redirects': False}"
+    },
+    {
+     "role": "client",
+     "file": "app.py",
+     "line": 61,
+     "quote": "session = requests.session()"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 494,
+     "quote": "response = session.get(url, timeout=timeout, **options)"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 329,
+     "quote": "result = _get_remote_data(host, '/api/self_update', (0.2, 30), False)"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 435,
+     "quote": "status = _get_remote_data(host, '/api/full_status', request_timeout, True)"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 443,
+     "quote": "status = _get_remote_data(host, '/api/status', request_timeout, True)"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 448,
+     "quote": "info = _get_remote_data(host, '/api/info', request_timeout, True)"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 84,
+     "quote": "except tls_support.TlsConfigError as tls_error:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 98,
+     "quote": "except ValueError:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 205,
+     "quote": "except Exception as e:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 223,
+     "quote": "except Exception as e:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 242,
+     "quote": "except oauth.OAuthError:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 273,
+     "quote": "except socket.herror:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 495,
+     "quote": "except Exception as e:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 519,
+     "quote": "except InvalidToken as e:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 527,
+     "quote": "except Exception as e:"
+    },
+    {
+     "role": "error-path",
+     "file": "app.py",
+     "line": 606,
+     "quote": "except Exception:"
+    }
+   ]
+  },
+  {
+   "endpoint": "monitor -> manager",
+   "side": "consumer",
+   "hosts": [
+    "%s",
+    "{manager.host}"
+   ],
+   "verdict": "fail",
+   "hops": [
+    {
+     "role": "address",
+     "file": "config_node.json",
+     "line": 8,
+     "quote": "\"host\": \"localhost\","
+    }
+   ]
+  }
+ ],
+ "concerns": [
+  "The gate was re-run in recorded mode only: the node is not running and this skill does not let the judge start code under review, so no live probe was made by the judge.",
+  "E12 is not run for this stack: how the Python code reads the stage variables was judged by reading, under J2.",
+  "Readiness (E8) rests on a 0-day window: three log lines within two seconds, none written by the monitor application itself. Stages 2 to 5 were never gated on their own; the report says so.",
+  "Only /api/info has probe and baseline evidence; the report lists the other three node routes and the monitor's client as not proven.",
+  "In app mode the stage variables are read but ignored with a warning (app.py:81-83); correct for the browser listener, worth knowing when one env file is shared.",
+  "When the peer certificate cannot be read or the server does not hand the connection to the app (gunicorn), unprotected routes are still served (tls_support.py:180 and :184).",
+  "A failed access-log write is logged and the request is served (tls_support.py:236-238): readiness data can be lost silently from the gate's point of view.",
+  "The toolkit copy first found outside the repository has a gate with the same version number (2.8.3) but different code; it fails five checks on this tree. The re-run used the outside copy whose two TLS skills are byte-identical to the copy the migration used."
+ ]
+}

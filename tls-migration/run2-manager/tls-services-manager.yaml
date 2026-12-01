@@ -32,7 +32,7 @@ producer:
   pattern: in-process
   config_files: [config_app.json]
   profiles: []
-  allowlist: tls-migration/allowed-consumers-manager.yaml
+  allowlist: tls-migration/run2-manager/allowed-consumers-manager.yaml
   access_log: tls-migration/evidence/manager-access.log
 consumer:
   pattern: in-process

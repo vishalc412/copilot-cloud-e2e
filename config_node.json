@@ -2,7 +2,12 @@
   "server": {
     "host": "0.0.0.0",
     "port": 8999,
-    "secret": "ChangeThis"
+    "secret": "ChangeThis",
+    "tls_cert": "$TLS_DIR/node-server.crt",
+    "tls_key": "$TLS_KEY_DIR/node-server.key",
+    "tls_client_ca": "$TLS_DIR/node-consumers-ca.crt",
+    "tls_allowlist": "tls-migration/allowed-consumers.yaml",
+    "tls_access_log": "node-access.log"
   },
   "manager": {
     "host": "localhost",

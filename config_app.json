@@ -12,6 +12,12 @@
   "security": {
     "secret": "secretsecretsecretsecretsecretse"
   },
+  "node_client": {
+    "scheme": "https",
+    "tls_ca": "$TLS_DIR/server-ca.crt",
+    "tls_cert": "$TLS_DIR/client.crt",
+    "tls_key": "$TLS_KEY_DIR/client.key"
+  },
   "monitor": {
     "mode": "app",
     "site_name": "My Clusters",

@@ -30,7 +30,7 @@ Local names: `localhost`, `127.0.0.1`, `::1` (live probes bind 127.0.0.1, node 8
 | monitor (for manager) | client certificate, CN=`monitor` | CN only | `local-dev-manager-consumers-ca` | local test CA | same script | `tls-migration/local/certs/manager-monitor.crt`; key `$TLS_PRIVATE_DIR/local/manager/monitor/client.key` | 30 days |
 | operator (for manager) | client certificate, CN=`operator` | CN only | `local-dev-manager-consumers-ca` | local test CA | same script | `tls-migration/local/certs/manager-operator.crt`; key `$TLS_PRIVATE_DIR/local/manager/operator/client.key`; used with the consumer kit's command-line client, never installed in a browser | 30 days |
 
-Trust: the monitor's `ca-bundle.pem` is `server-ca.crt` (the root); each producer trusts only its own `<producer>-consumers-ca.crt` (root). Single-tier local CAs, so `partial_chain` is not needed. Refusal-probe certificates are made by the same script. Run the script once per producer: `--producer node --allowlist tls-migration/allowed-consumers.yaml`, then `--producer manager --allowlist tls-migration/allowed-consumers-manager.yaml`, both with `--names "localhost,127.0.0.1,::1"`; export the `TLS_PRIVATE_DIR` it prints. `local-dev-` names and the key folder stay out of every shared file (E10); the local paths go only in `tls-migration/local/` or `.env.local`.
+Trust: the monitor's `ca-bundle.pem` is `server-ca.crt` (the root); each producer trusts only its own `<producer>-consumers-ca.crt` (root). Single-tier local CAs, so `partial_chain` is not needed. Refusal-probe certificates are made by the same script. Run the script once per producer: `--producer node --allowlist tls-migration/allowed-consumers.yaml`, then `--producer manager --allowlist tls-migration/run2-manager/allowed-consumers-manager.yaml`, both with `--names "localhost,127.0.0.1,::1"`; export the `TLS_PRIVATE_DIR` it prints. `local-dev-` names and the key folder stay out of every shared file (E10); the local paths go only in `tls-migration/local/` or `.env.local`.
 
 ## Allowlists (proposed)
 
@@ -40,7 +40,7 @@ Trust: the monitor's `ca-bundle.pem` is `server-ca.crt` (the root); each produce
 | manager | `monitor` | repository owner | per release (recorded `quarterly`) |
 | manager | `operator` | repository owner | monthly (to confirm; open item 2 of `01-inventory.md`) |
 
-Files: `tls-migration/allowed-consumers.yaml` (node), `tls-migration/allowed-consumers-manager.yaml` (manager).
+Files: `tls-migration/allowed-consumers.yaml` (node), `tls-migration/run2-manager/allowed-consumers-manager.yaml` (manager).
 
 ## Plain HTTP that stays
 

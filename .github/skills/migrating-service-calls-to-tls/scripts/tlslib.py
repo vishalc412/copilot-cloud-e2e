@@ -112,15 +112,18 @@ def _strip_comment(line: str) -> str:
     return line.rstrip()
 
 
-def _parse_block(lines: list[tuple[int, str]], start: int, indent: int) -> tuple[Any, int]:
-    """Parses the block whose lines are indented exactly `indent`."""
+def _parse_block(lines: list[tuple[int, str, int]], start: int, indent: int, seen: list[Any] | None = None) -> tuple[Any, int]:
+    """Parses the block whose lines (indent, text, line number) are indented exactly `indent`.
+    seen[0] is the line being read, so an error can name its line."""
+    seen = [None] if seen is None else seen
     if start >= len(lines):
         return None, start
     is_list = lines[start][1].startswith("- ") or lines[start][1] == "-"
     result: Any = [] if is_list else {}
     index = start
     while index < len(lines):
-        line_indent, text = lines[index]
+        line_indent, text = lines[index][0], lines[index][1]
+        seen[0] = lines[index]
         if line_indent < indent:
             break
         if line_indent > indent:
@@ -130,18 +133,18 @@ def _parse_block(lines: list[tuple[int, str]], start: int, indent: int) -> tuple
                 break
             item_text = text[2:].strip() if text != "-" else ""
             if item_text == "":
-                value, index = _parse_block(lines, index + 1, _child_indent(lines, index + 1, indent))
+                value, index = _parse_block(lines, index + 1, _child_indent(lines, index + 1, indent), seen)
                 result.append(value)
                 continue
             if re.match(r"^[A-Za-z0-9_.\-\"']+\s*:(\s|$)", item_text):
                 # A map item: its first key is on the dash line, the rest are indented.
                 item_indent = indent + 2
-                synthetic = [(item_indent, item_text)]
+                synthetic = [(item_indent, item_text, lines[index][2])]
                 cursor = index + 1
                 while cursor < len(lines) and lines[cursor][0] >= item_indent:
                     synthetic.append(lines[cursor])
                     cursor += 1
-                value, _ = _parse_block(synthetic, 0, item_indent)
+                value, _ = _parse_block(synthetic, 0, item_indent, seen)
                 result.append(value)
                 index = cursor
                 continue
@@ -164,14 +167,14 @@ def _parse_block(lines: list[tuple[int, str]], start: int, indent: int) -> tuple
                     result[key] = None
                     index += 1
                 else:
-                    result[key], index = _parse_block(lines, index + 1, child)
+                    result[key], index = _parse_block(lines, index + 1, child, seen)
     return result, index
 
 
 def _child_indent(lines: list[tuple[int, str]], index: int, parent: int) -> Any:
     if index >= len(lines):
         return None
-    line_indent, text = lines[index]
+    line_indent, text = lines[index][0], lines[index][1]
     if line_indent > parent:
         return line_indent
     # YAML allows a list at the same indentation as its parent key.
@@ -232,13 +235,14 @@ def parse_yaml_subset(text: str) -> Any:
     while index < len(raw_lines):
         raw = raw_lines[index]
         index += 1
+        number = index                      # the line's number in the text, from 1
         if raw.strip() in ("---", "..."):
             continue
         cleaned = _strip_comment(raw)
         if not cleaned.strip():
             continue
         if "\t" in cleaned[: len(cleaned) - len(cleaned.lstrip())]:
-            raise ValueError("tabs are not allowed for indentation")
+            raise ValueError(f"tabs are not allowed for indentation (line {number})")
         indent = len(cleaned) - len(cleaned.lstrip(" "))
         block = BLOCK_HEAD.fullmatch(cleaned.strip())
         if block:
@@ -248,12 +252,16 @@ def parse_yaml_subset(text: str) -> Any:
             value, index = _literal_block(raw_lines, index, parent, block.group("chomp"), text.endswith(("\n", "\r")))
             blocks.append(value)
             cleaned = " " * indent + head + f" \x00block{len(blocks) - 1}\x00"
-        lines.append((indent, cleaned.strip()))
+        lines.append((indent, cleaned.strip(), number))
     if not lines:
         return None
-    value, index = _parse_block(lines, 0, lines[0][0])
+    seen: list[Any] = [None]
+    try:
+        value, index = _parse_block(lines, 0, lines[0][0], seen)
+    except ValueError as problem:
+        raise ValueError(f"{problem} (line {seen[0][2]})" if seen[0] else str(problem)) from problem
     if index != len(lines):
-        raise ValueError(f"could not parse from line: {lines[index][1]!r}")
+        raise ValueError(f"could not parse from line: {lines[index][1]!r} (line {lines[index][2]})")
     return _fill_blocks(value, blocks) if blocks else value
 
 
@@ -938,6 +946,16 @@ def leaf_days_within(info: dict[str, Any], moment: dt.datetime | None = None) ->
 
 def lifetime_days(info: dict[str, Any]) -> float:
     return (_parse_iso(info["not_after"]) - _parse_iso(info["not_before"])).total_seconds() / 86400
+
+
+# A host written as a format placeholder: %s, %(host)s, {x}, {{ x }}, ${X}, $(X), $X, <host>. No DNS name or
+# address holds these characters' forms; the host is filled in at run time.
+PLACEHOLDER_HOST = re.compile(r"%(?:\([^)]*\))?[-#0 +]*\d*(?:\.\d+)?[sdirx]|\{[^}]*\}|\$\([^)]*\)|\$[A-Za-z_]\w*|<[^>]*>")
+
+
+def is_placeholder_host(name: Any) -> bool:
+    """True when a "host" is a format placeholder, not a host name: no certificate name can be asked of it."""
+    return bool(PLACEHOLDER_HOST.search(str(name)))
 
 
 def name_covered(name: str, sans: dict[str, list[str]]) -> bool:
