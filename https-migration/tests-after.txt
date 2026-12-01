@@ -1,5 +1,5 @@
 Command: python3 -m py_compile app.py collector.py manager.py pyacl.py loggers.py repository.py supervisor-conf-gen.py
-Run after the change (Phase 2).
+Run after the change (Phase 2), re-run after the review fixes.
 Output: (none)
 Exit code: 0
 Ran 0 tests (the repository has no test suite; the command only byte-compiles the seven files)

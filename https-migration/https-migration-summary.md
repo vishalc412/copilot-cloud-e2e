@@ -24,7 +24,7 @@ Selected rows: HTTP-001, HTTP-002, HTTP-006 (local). Not touched: HTTP-003, HTTP
 ## Not proven
 | Endpoint | Check | Reason not run | Who can run it |
 | --- | --- | --- | --- |
-| HTTP-001, HTTP-002, HTTP-006 | Redirect, Form POST, Serves TLS, Scheme header, No redirect loop, Old protocols off, HSTS, Cookies, Configuration alone | Flask is not installed; application not run; no network probe; no certificate yet | Owner, on a deployed endpoint |
+| HTTP-001, HTTP-002, HTTP-006 | Redirect, Form POST, Scheme header, No redirect loop, HSTS, Cookies (app mode), Configuration alone | Not run in this session: Flask is not installed; application not run; no network probe; no certificate yet. Serves TLS, Socket.IO polling over TLS and Old protocols off passed on the developer machine (owner-run, node mode, head `7a39f8c`) | Owner, on a deployed endpoint |
 
 ## Rollback
 Remove `server.tls_cert` and `server.tls_key` (and `public_url`) from `config.json`: the listener serves plain HTTP again and the manager link returns to the old form. Code rollback: revert `app.py`, `manager.py` and the README section. The redirect and HSTS are not added here.
@@ -42,28 +42,27 @@ Files changed (`https-migration/changed-files.txt`): `app.py`, `manager.py`, `RE
 
 | Row | Change | Check | Result |
 | --- | --- | --- | --- |
-| HTTP-001 | Optional `server.tls_cert`, `server.tls_key`: the listener serves TLS 1.2 or later when both are set, plain HTTP when unset (`app.py:501-521`); an explicit TLS 1.2 minimum is set on the `SSLContext` in every branch (eventlet: its green `SSLContext` with a hand-built listener; other modes: `ssl_context`). Only one of the two set stops start-up. Unset in `config_app.json` and `config_node.json`. | Build command | pass |
-| HTTP-001 | Session cookie `Secure`, `HttpOnly`, `SameSite=Lax` when TLS is on or `public_url` is `https` (`app.py:48-52`) | Cookies check | not run |
-| HTTP-002 | No client change: the Socket.IO client has no scheme and follows the page (`static/js/app.coffee:259-262`) | Serves TLS check | not run |
-| HTTP-006 | Manager link built from `server.public_url`; without it, the old host and port, with `https` when `tls_cert` and `tls_key` are set; `localhost` substitution only without `public_url` (`manager.py:21-29`) | Build command | pass |
+| HTTP-001 | Optional `server.tls_cert`, `server.tls_key`: the listener serves TLS 1.2 or later when both are set, plain HTTP when unset (`app.py:505-530`); an explicit TLS 1.2 minimum is set on the `SSLContext` in every branch (eventlet: its green `SSLContext` with a hand-built listener; other modes: `ssl_context`). Only one of the two set stops start-up, and so does `tls_cert` together with a `public_url` that uses the plain HTTP scheme (`app.py:43-52`). In the eventlet branch the listener address family is resolved with `socket.getaddrinfo`, as `SocketIO.run` does, so an IPv6 `server.host` such as `::` works (`app.py:518-522`). The `tls_cert` and `tls_key` settings apply only when started with `python app.py`; under gunicorn or another WSGI server the server's own `--certfile` and `--keyfile` are used (README section "HTTPS for the monitor listener"). Unset in `config_app.json` and `config_node.json`. | Build command | pass |
+| HTTP-001 | Session cookie `Secure`, `HttpOnly`, `SameSite=Lax` when TLS is on or `public_url` starts with `https://`, compared case-insensitively (`app.py:53-56`) | Cookies check | not run |
+| HTTP-002 | No client change: the Socket.IO client has no scheme and follows the page (`static/js/app.coffee:259-262`) | Socket.IO polling over TLS, run by the owner on the developer machine (node mode, head `7a39f8c`) | pass |
+| HTTP-006 | Manager link built from `server.public_url`; without it, the old host and port, with `https` when `tls_cert` and `tls_key` are set; `localhost` substitution only without `public_url`. `public_url` is used only when it starts with `https://` (case-insensitive) and is HTML-escaped with `markupsafe.escape` (`manager.py:22-33`) | Build command | pass |
 
-Unchanged on purpose: `app.py:451` (HTTP-003/004), `app.py:343` (HTTP-005), `oauth.config.example.json:8` and `:21` (HTTP-008). The two redirect-following lines the strict scan reports (`app.py:42`, `app.py:343`) belong to those mutual-TLS rows.
+Unchanged on purpose: `app.py:456` (HTTP-003/004), `app.py:348` (HTTP-005), `oauth.config.example.json:8` and `:21` (HTTP-008). The two redirect-following lines the strict scan reports (`app.py:59`, `app.py:348`) belong to those mutual-TLS rows.
 
 Checks (Phase 3, `scripts/find-http-urls.sh` output in `https-migration/scan-strict.txt`):
 - Tests (build command, `https-migration/tests-after.txt`): pass. 0 tests before and after; the repository has no test suite and no test was added.
 - Outbound verification, strict scan: fail. Exit 1 only for the 2 redirect-following lines of the mutual-TLS rows above; 0 disabled-verification lines.
-- No leftovers: 4 plain-http lines remain, all accounted for: `app.py:343`, `app.py:451`, `oauth.config.example.json:8`, `oauth.config.example.json:21`.
-- In this session: Redirect, Form POST, Serves TLS, Scheme header, No redirect loop, Old protocols off, HSTS, Cookies, Configuration alone: not run (Flask not installed here, the application was not run and no connection was made). See the developer-machine evidence below.
+- No leftovers: 4 plain-http lines remain, all accounted for: `app.py:348`, `app.py:456`, `oauth.config.example.json:8`, `oauth.config.example.json:21`.
+- In this session: Redirect, Form POST, Scheme header, No redirect loop, HSTS, Cookies (app mode), Configuration alone: not run (Flask not installed here, the application was not run and no connection was made). The checks the owner ran are below.
 
-Deployment order: the TLS listener and the redirect must be live before the `Secure` cookie ships; with `tls_cert` set the cookie is Secure at once, and it is not sent over plain HTTP.
-
-Evidence from the developer machine (run by the owner on 2026-12-01, not from this session; node mode, eventlet 0.41.3, Flask-SocketIO from `requirements.txt`, throwaway local CA with a `localhost`/`127.0.0.1` server certificate, listener `127.0.0.1:18999`). This ran the earlier listener code that relied on the library default minimum; the explicit TLS 1.2 minimum added after it is built and compiled here, and not yet run:
+Evidence from the developer machine for head `7a39f8c` (run by the owner on the developer machine, not by this session; node mode, eventlet 0.41.3, listener `127.0.0.1:18999`, throwaway local CA):
 - Serves TLS: pass (`curl --cacert ca.crt https://localhost:18999/api/info` returned 200, `ssl_verify_result` 0).
+- HTTP-002 Socket.IO polling over TLS: pass (`curl --cacert ca.crt 'https://localhost:18999/socket.io/?EIO=4&transport=polling'` returned 200).
 - Plain HTTP on the TLS port: pass (no HTTP answer).
-- Old protocols off: pass (`openssl s_client -tls1` and `-tls1_1` with `-cipher DEFAULT:@SECLEVEL=0`: server alert 'protocol version'); TLS 1.2 and 1.3 negotiate with 'Verify return code: 0'.
-- Client-side certificate verification: pass (curl without the CA exited 60).
-- Cookies: not applicable in node mode (no session cookie set); app mode not run (`auth_connect` not checked out).
-- Redirect, HSTS: human actions, as decided. Configuration alone: not run. Re-run Serves TLS and Old protocols off on the developer machine against the explicit-minimum listener.
+- Old protocols off: pass (`openssl s_client -tls1` and `-tls1_1` with `-cipher DEFAULT:@SECLEVEL=0`: server alert 'protocol version'; `-tls1_2`: 'Verify return code: 0').
+- Cookies: not run (app mode not run; node mode sets no session cookie). Configuration alone: not run.
+- Redirect, HSTS: human actions, as decided.
+- Code changed after `7a39f8c` (review fixes: case-insensitive `https://` test, `public_url` start-up check, `getaddrinfo` in the eventlet branch, escaped `public_url` in the manager page) is compiled, not run; re-run the Serves TLS check on the developer machine against the final head, and once with an IPv6 host such as `::`.
 
 Human actions:
 1. Issue the certificate and key (for local, the test CA created by `local-tls-up.sh` of the mutual-TLS skill, on the developer machine); set `server.tls_cert`, `server.tls_key`, `server.public_url` in `config.json`; never commit keys.
