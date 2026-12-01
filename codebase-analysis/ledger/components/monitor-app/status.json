@@ -1,0 +1,13 @@
+{
+ "component": "monitor-app",
+ "packets_done": 4,
+ "packets_total": 4,
+ "state": "COMPONENT_DONE",
+ "drift": {
+  "files_changed": 0,
+  "in_component": 0,
+  "files": []
+ },
+ "last_job_digest": "08f74fd130e7c8a3",
+ "updated": "2026-12-01T08:51:31"
+}
