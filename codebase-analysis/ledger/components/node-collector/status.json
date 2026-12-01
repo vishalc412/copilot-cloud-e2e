@@ -1,13 +1,13 @@
 {
  "component": "node-collector",
- "packets_done": 2,
+ "packets_done": 6,
  "packets_total": 13,
- "state": "NEXT",
+ "state": "NEW_CHAT",
  "drift": {
   "files_changed": 0,
   "in_component": 0,
   "files": []
  },
- "last_job_digest": "bf3a9347e18a5645",
- "updated": "2026-12-01T08:34:16"
+ "last_job_digest": "6967062334cd8f28",
+ "updated": "2026-12-01T08:37:19"
 }
