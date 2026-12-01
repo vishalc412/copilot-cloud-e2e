@@ -1,22 +1,35 @@
 # Coverage ledger
 
-Depth: deep. Snapshot: 73 files, 2026-12-01. Inventory: ledger/inventory.json of 2026-12-01.
+Depth: deep. Snapshot: 73 files, 2026-12-01. Inventory: `ledger/inventory.json` of 2026-12-01.
 
-| Folder | Files | Opened | What it holds | Status | Pages |
+| Folder or file group | Files | Opened | What it holds | Status | Pages |
 | --- | --- | --- | --- | --- | --- |
-| . | 24 | 0 | Python modules, configs, docs, requirements | not read (pass 3 not started) | |
-| screenshots | 3 | 0 | PNG screenshots | not read (binary images) | |
-| static | 5 | 1 | Entry HTML and first-party styles | entry covered; child folders detailed below | `lld/web-frontend/README.md` |
-| static/css | 4 | 2 | First-party styles and vendored Semantic UI CSS | first-party styles documented; vendor CSS and source map excluded | `lld/web-frontend/app.css.md`, `lld/web-frontend/app.less.md` |
-| static/css/themes/default/assets | 17 | 0 | Vendored Semantic UI fonts and images | not read (binary or vendored) | |
-| static/image | 4 | 0 | Logo images | not read (binary images) | |
-| static/js | 14 | 3 | First-party AngularJS app and vendored minified libraries | first-party scripts documented; vendored libraries and source maps excluded | `lld/web-frontend/activity-detector.md`, `lld/web-frontend/static__js__app.coffee.md`, `lld/web-frontend/static__js__app.js.md` |
-| static/ui | 4 | 4 | AngularJS HTML templates | documented | `lld/web-frontend/404.md`, `lld/web-frontend/host.md`, `lld/web-frontend/README.md` |
-| stubs/acl | 10 | 0 | Type stubs for the Huawei ACL package | not read (pass 3 not started) | |
+| `.`, runtime modules | 7 | 7 | First-party Python application, collection, manager and generator modules | read in full | `lld/monitor-app/app.md`, `lld/monitor-app/loggers.md`, `lld/monitor-app/repository.md`, `lld/node-collector/collector.md`, `lld/node-collector/pyacl.md`, `lld/manager/manager.md`, `lld/manager/supervisor-conf-gen.md` |
+| `.`, configuration examples | 3 | 3 | App, node and OAuth example JSON; runtime keys are indexed in source | read in full | `lld/data-dictionary.md`, `reference/configuration.md` |
+| `.`, dependency list | 1 | 1 | Python requirements | read in full | `hld/02-architecture.md`, `hld/06-cross-cutting.md` |
+| `.`, vendored NVIDIA bindings | 1 | 0 | Third-party `pynvml.py` | excluded | `ledger/not-documented.md`; use documented in `lld/node-collector/README.md` |
+| `.`, project documents | 3 | 0 | License and upstream/product READMEs | excluded | `ledger/not-documented.md` |
+| `.`, repository metadata | 2 | 0 | Ignore rules and external submodule pointer | excluded | `ledger/not-documented.md` |
+| `screenshots` | 3 | 0 | Binary README screenshots | excluded | `ledger/not-documented.md` |
+| `static` | 1 | 1 | Browser entry page | read in full | `lld/web-frontend/README.md` |
+| `static/css`, first-party | 2 | 2 | App stylesheet and LESS source | read in full | `lld/web-frontend/app.css.md`, `lld/web-frontend/app.less.md` |
+| `static/css`, generated/vendor | 2 | 0 | CSS source map and Semantic UI stylesheet | excluded | `ledger/not-documented.md` |
+| `static/css/themes/default/assets/fonts` | 16 | 0 | Vendored Semantic UI fonts | excluded | `ledger/not-documented.md` |
+| `static/css/themes/default/assets/images` | 1 | 0 | Vendored Semantic UI flags image | excluded | `ledger/not-documented.md` |
+| `static/image` | 4 | 0 | Logo assets | excluded | `ledger/not-documented.md` |
+| `static/js`, first-party | 3 | 3 | Activity detector, CoffeeScript source and generated app JavaScript | read in full | `lld/web-frontend/activity-detector.md`, `lld/web-frontend/static__js__app.coffee.md`, `lld/web-frontend/static__js__app.js.md` |
+| `static/js`, vendored/generated | 10 | 0 | Third-party minified libraries and source maps | excluded | `ledger/not-documented.md` |
+| `static/ui` | 4 | 4 | Browser HTML templates | read in full | `lld/web-frontend/404.md`, `lld/web-frontend/host.md`, `lld/web-frontend/README.md` |
+| `stubs/acl` | 10 | 10 | ACL package declaration stubs | read in full | `lld/node-collector/README.md`, `lld/node-collector/__init__.md`, `lld/node-collector/blas.md`, `lld/node-collector/fv.md`, `lld/node-collector/himpi.md`, `lld/node-collector/mdl.md`, `lld/node-collector/media.md`, `lld/node-collector/op.md`, `lld/node-collector/prof.md`, `lld/node-collector/rt.md`, `lld/node-collector/util.md` |
 
 ## Totals
 
-The inventory contains 73 unique files. Folder-level counts above overlap for nested directories; status is recorded per folder.
+| Status | Groups | Files |
+| --- | --- | --- |
+| read in full | 8 | 31 |
+| sampled | 0 | 0 |
+| not read | 0 | 0 |
+| excluded | 9 | 42 |
 
 ## Coverage from coverage.py
-Not run yet.
+Not run yet; Pass 11.

@@ -2,6 +2,9 @@
 
 | Path | Symbol or route, or * for the whole file | Reason |
 | --- | --- | --- |
+| `LICENSE.md` | * | Repository license documentation, not application behavior |
+| `README.md` | * | Upstream project readme; product documentation is not source behavior |
+| `README.upstream.md` | * | Upstream project documentation; assistant-text search hits were reviewed during the sweep |
 | `static/js/angular-route.min.js` | * | AngularJS route module, minified third-party library |
 | `static/js/angular.min.js` | * | AngularJS, minified third-party library |
 | `static/js/jquery.min.js` | * | jQuery, minified third-party library |
