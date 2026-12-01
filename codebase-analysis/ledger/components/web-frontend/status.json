@@ -1,6 +1,6 @@
 {
  "component": "web-frontend",
- "packets_done": 1,
+ "packets_done": 2,
  "packets_total": 3,
  "state": "NEXT",
  "drift": {
@@ -8,6 +8,6 @@
   "in_component": 0,
   "files": []
  },
- "last_job_digest": "5ed480ec0e715f4a",
- "updated": "2026-12-01T08:34:15"
+ "last_job_digest": "a3a59ef7a1f84065",
+ "updated": "2026-12-01T08:35:37"
 }
