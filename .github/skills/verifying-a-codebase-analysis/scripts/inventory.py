@@ -41,6 +41,13 @@ INCLUDABLE_DIRS = {"bin", "build", "dist", "target", "out", "obj", "vendor", "th
 VCS_FILES = {".git"}
 TOOLKIT_FILES = {".DS_Store", ".migration-toolkit-version"}  # written by the OS and by this toolkit's installer
 DISCOVERY_RECORDS = {"https-migration/http-discovery.md", "https-migration/discovery/lessons-candidates.md"}
+# The run records the migration skills write at the repository root (inventories, plans, evidence, summaries): not
+# the system. Live Copilot run, 1 Dec 2026: a VERIFIED analysis read STALE once tls-migration/ was committed.
+TOOLKIT_RECORD_DIRS = {"https-migration", "tls-migration"}
+
+
+def toolkit_record(rel: str) -> bool:
+    return rel in DISCOVERY_RECORDS or rel.split("/", 1)[0] in TOOLKIT_RECORD_DIRS
 
 # The toolkit's own skills, wherever an assistant installed them, are not the system. Every folder of the package's
 # skills/ must be listed here: tests/test_analysis_gate.py compares this set with the package (code audit 1.12.0, H1:
@@ -647,8 +654,8 @@ def scan(repo: str, analysis_rel: str, extra_excludes):
             if os.path.islink(full) or name in TOOLKIT_FILES or name in VCS_FILES:
                 continue
             rel = os.path.normpath(os.path.join(rel_root, name)).replace(os.sep, "/")
-            if rel in DISCOVERY_RECORDS:
-                excluded.append({"path": rel, "reason": "this toolkit's HTTP discovery record"})
+            if toolkit_record(rel):
+                excluded.append({"path": rel, "reason": "this toolkit's migration run record"})
                 continue
             if is_sensitive_path(rel):
                 excluded.append({"path": rel, "reason": "credential file not read"})
@@ -701,7 +708,7 @@ def in_scope(rel: str, analysis_rel: str, extra_excludes) -> bool:
     parts = rel.split("/")
     analysis_rel = analysis_rel.replace("\\", "/").strip("/")
     if (rel == analysis_rel or rel.startswith(analysis_rel + "/") or parts[-1] in TOOLKIT_FILES
-            or parts[-1] in VCS_FILES or rel in DISCOVERY_RECORDS or is_sensitive_path(rel)):
+            or parts[-1] in VCS_FILES or toolkit_record(rel) or is_sensitive_path(rel)):
         return False
     for i, part in enumerate(parts[:-1]):
         if part in EXCLUDED_DIRS or (part in TOOLKIT_SKILLS and i > 0 and parts[i - 1] == "skills"):
