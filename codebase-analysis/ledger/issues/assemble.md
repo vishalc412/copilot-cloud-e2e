@@ -9,7 +9,8 @@ When the code changed since the plan's baseline it prints NEXT DELTA first: the 
 never in a component session. Continue until it prints DONE, then do its numbered steps in order.
 
 Stop and end the session when next.py prints NEW CHAT, COMPONENT DONE, WAITING FOR ANSWERS,
-STOP or DONE. Before you stop, write in the pull request description:
+STOP or DONE. Before you stop, write in the pull request description (in a later session on the same pull
+request, where the description cannot be edited, write it as a new pull request comment instead):
   - what you finished in this session,
   - the first line next.py printed last (for example "NEW CHAT" or "COMPONENT DONE ") and its last line verbatim,
   - any questions for the person, numbered.

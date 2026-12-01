@@ -213,8 +213,6 @@ The server restart route has no login decorator in the displayed handler, unlike
 - Risk: the server restart handler shown at `/api/self_restart` is not decorated with `requires_login`, while the client exposes a restart control (`app.py:177-181`, `static/ui/footer.html:14`).
 - Surprise: size formatting uses a 1000 threshold and a 1024 divisor (`static/js/app.js:55-59`).
 - Glossary: `full_status` is the detailed socket status requested for the selected host and cleared when its view is destroyed (`static/js/app.js:738-748`, `static/js/app.js:786-789`).
-- Assembly follow-up V-010: the shared component catalog lists 1760 lines, but the ten first-party `static/` files in the inventory total 2815 lines. Reconcile the catalog and its planning method during assembly; this component does not edit shared planning files. See [verification report](../../ledger/components/web-frontend/verification-report.md) and [revision log](../../ledger/components/web-frontend/revision-log.md).
-- Assembly follow-up N-02: the shared coverage ledger still labels the `static/` entries unread, although component pages now document the relevant files. Update the shared ledger during assembly; this component cannot edit it.
 
 <!-- cites app.py@5affa67a1401b461ab9e91048648ea5414a5bbed -->
 

@@ -16,7 +16,8 @@ next.py says so in its last line and in ledger/components/monitor-app/status.jso
 the update of the whole analysis runs later in a whole-mode session (the assembly).
 
 Stop and end the session when next.py prints NEW CHAT, COMPONENT DONE, WAITING FOR ANSWERS,
-STOP or DONE. Before you stop, write in the pull request description:
+STOP or DONE. Before you stop, write in the pull request description (in a later session on the same pull
+request, where the description cannot be edited, write it as a new pull request comment instead):
   - what you finished in this session,
   - the first line next.py printed last (for example "NEW CHAT" or "COMPONENT DONE monitor-app") and its last line verbatim,
   - any questions for the person, numbered.

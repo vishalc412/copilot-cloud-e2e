@@ -1,6 +1,6 @@
 # Revision log
 
-Status: CORRECTED AFTER VERIFICATION (report of 2026-12-01; changed statements not re-verified).
+Status: CORRECTED AFTER VERIFICATION (report of 2026-12-01; latest findings applied, not re-verified).
 
 Applied from verification-report.md, fingerprint 9e4a7becd159562e
 
@@ -40,3 +40,15 @@ None.
 ## Items not applied, with the reason
 
 V-010 and the stale shared ledger remain for assembly because component mode may not modify shared planning files. No component page is independently re-verified after this revision.
+
+Applied from verification-report-2026-12-01.md, fingerprint c2ff764f750e63dd
+
+| Item | Location | What was done | Old wording | Code re-opened | Agrees with the report? |
+| --- | --- | --- | --- | --- | --- |
+| V-010 | `components.md`, `components.json` | Refreshed inventory and discover output, then corrected the catalog's web-frontend line total to the 2,815 lines in its ten first-party static files; kept JSON and Markdown catalog totals consistent. | "The row says 1760 lines" | `static/index.html:1-27`, `static/css/app.less:1-286`, `static/css/app.css:1-255`, `static/js/app.js:1-804`, `static/js/app.coffee:1-429`, `static/js/activity-detector.js:1-154`, `static/ui/host.html:1-649`, `static/ui/home.html:1-159`, `static/ui/footer.html:1-41`, `static/ui/404.html:1-11` | Yes |
+| N-01 | `lld/web-frontend/static__js__app.js.md`, `static__js__app.coffee.md` | Fixed the duplicate step numbering in both `init` cards. | "2. Hide the reconnect dimmer on reconnection" | `static/js/app.js:469-686`, `static/js/app.coffee:254-370` | Yes |
+| N-02 | `ledger/coverage-ledger.md`, `lld/web-frontend/README.md` | Updated the static inventory rows with their documented pages and removed the resolved assembly handoff. | "Assembly follow-up N-02: the shared coverage ledger still labels the `static/` entries unread" | `static/index.html:1-27`, `static/ui/host.html:1-649` | Yes |
+
+## Items not applied, with the reason
+
+None. The revised pages have not been independently re-verified.

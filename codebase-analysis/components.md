@@ -7,7 +7,7 @@ Written by `discover.py` on 2026-12-01 from the plan under `## Components` in `p
 | `monitor-app` | `app.py`, `loggers.py`, `repository.py`, `config_app.json`, `oauth.config.example.json` | 3 | 517 | 4 | 2 | 8 | `node-collector` | `node-collector` |
 | `node-collector` | `collector.py`, `pyacl.py`, `stubs/`, `config_node.json` | 12 | 1287 | 13 | 4 | 0 | `monitor-app` | `monitor-app` |
 | `manager` | `manager.py`, `supervisor-conf-gen.py` | 2 | 99 | 2 | 2 | 2 | none | none |
-| `web-frontend` | `static/` | 10 | 1760 | 10 | 3 | 0 | none | none |
+| `web-frontend` | `static/` | 10 | 2815 | 10 | 3 | 0 | none | none |
 
 Sessions (est.) is the packets divided by the packets per session, rounded up, plus one for the component page and its check. Verification is one more session per component.
 
