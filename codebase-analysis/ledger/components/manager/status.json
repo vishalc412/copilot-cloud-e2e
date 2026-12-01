@@ -1,6 +1,6 @@
 {
  "component": "manager",
- "packets_done": 0,
+ "packets_done": 1,
  "packets_total": 2,
  "state": "NEXT",
  "drift": {
@@ -8,6 +8,6 @@
   "in_component": 0,
   "files": []
  },
- "last_job_digest": "37ef2c5c98755dc9",
- "updated": "2026-12-01T08:32:02"
+ "last_job_digest": "fd6ada7d526ba56b",
+ "updated": "2026-12-01T08:33:35"
 }
