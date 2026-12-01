@@ -1,0 +1,4 @@
+| Date | Skill | Source | Kind of slip | What was wrong | How it was caught | Lesson |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 | analyzing-a-codebase | packet check | Indexed range required longer pseudocode | The indexed `off` range exceeded the short-card threshold but its pseudocode had one line. | `next.py` requested a pseudocode block. | For indexed ranges of ten lines or more, provide at least three meaningful pseudocode lines. |
+| 2026-12-01 | analyzing-a-codebase | component check | Indexed range included factory tail | The indexed `stop` range included a factory initialization call after the function body. | The component call-graph check requested a `stop` to `init` edge. | Label indexed-range edges that are outside the function body so the graph does not imply a false runtime call. |

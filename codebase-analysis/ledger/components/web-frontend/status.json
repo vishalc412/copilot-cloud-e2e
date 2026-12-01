@@ -2,12 +2,12 @@
  "component": "web-frontend",
  "packets_done": 3,
  "packets_total": 3,
- "state": "NEXT",
+ "state": "COMPONENT_DONE",
  "drift": {
   "files_changed": 0,
   "in_component": 0,
   "files": []
  },
- "last_job_digest": "112d540339bfbea1",
- "updated": "2026-12-01T08:37:20"
+ "last_job_digest": "47c84e688e68d064",
+ "updated": "2026-12-01T08:38:55"
 }

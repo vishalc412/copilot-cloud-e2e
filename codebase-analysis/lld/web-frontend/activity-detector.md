@@ -33,7 +33,7 @@ The factory accepts event lists, idle timeout, initial state and automatic initi
 
 ## Call graph
 
-This graph shows named functions and direct calls; browser and timer APIs are omitted.
+This graph shows named functions and direct calls; browser and timer APIs are omitted. The indexed `stop` range includes the factory's auto-initialization after `stop` ends, so its dotted edge represents that indexed range rather than a call from `stop()` (`static/js/activity-detector.js:141-150`).
 
 ```mermaid
 flowchart LR
@@ -45,8 +45,9 @@ flowchart LR
   init["init"]
   on["on"]
   off["off"]
-  stop["stop"]
+  stop["stop and factory tail<br/>indexed range"]
   factory -->|"auto initialize"| init
+  stop -.->|"factory tail auto initialize"| init
   init -->|"initial state"| setstate
   activity -->|"active"| setstate
   inactivity -->|"idle"| setstate
