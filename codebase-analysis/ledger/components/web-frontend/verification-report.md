@@ -4,156 +4,161 @@
 | --- | --- |
 | Verdict | PASS AFTER CORRECTIONS |
 | Scope | component web-frontend |
-| Analysis fingerprint | 9e4a7becd159562e |
-| Analysis snapshot | 10 source files, 1760 lines (components.md row, 2026-12-01); the source-file count matches today's count (10), the line count does not (see V-010) |
-| Repository at verification | 10 first-party source files in `static/`, 2815 lines; version not given |
-| Depth stated / depth found | deep / deep (function cards with steps, pseudo-code, cited branches; no sequence diagrams) |
+| Re-check of | verification-report-2026-12-01.md |
+| Analysis fingerprint | c2ff764f750e63dd |
+| Analysis snapshot | 10 source files, 1760 lines (components.md row, 2026-12-01); the line count is still wrong (V-010) |
+| Repository at verification | 10 first-party source files in `static/`, 2815 lines (inventory); version not given |
+| Depth stated / depth found | deep / deep (function cards with steps, pseudo-code, cited branches; two sequence diagrams added in the README) |
 | Verified with | GitHub Copilot cloud agent (model not stated) |
 | Analysis produced with | not stated |
-| Sampling level | standard |
+| Sampling level | standard (bounded re-check, no new sample) |
 | Date | 2026-12-01 |
+
+After corrections: every flagged statement re-checked: 10 of 11 confirmed.
 
 ## Summary
 
-The component's four pages (README and three module pages) are accurate: of 125 sampled citation rows, 123 are confirmed exactly and 2 rest on one overstated sentence (README rule R-01). The coverage gate passes at 100%. Nothing was found that misleads about security, data or how the parts connect; the restart route without a login check is correctly reported.
-
-The weaknesses are depth and completeness. Of nine audited function cards, five are `Complete` and four are `Partial`: the `init` cards do not say what the socket callbacks set, and the `process_full_status_message` cards leave out the GPU power-percent and performance formulas. Three hand-written files have no page or card: `static/ui/host.html` (649 lines, the largest template), `static/css/app.less`/`app.css` and `static/ui/404.html`. The gate counted them as covered only because other pages mention their names. Depth (55.6%) is below the 80% a `PASS` needs, so the verdict is `PASS AFTER CORRECTIONS`: coverage, accuracy and usable depth meet that bar, and there is one major correction.
+This was a bounded re-check, not a full verification. It was allowed because the earlier report says `PASS AFTER CORRECTIONS`, its accuracy is 98.4% (at least 95%) and `revision-log.md` records the revision. I re-opened all 11 earlier corrections (V-001 to V-011) and the source they cite, plus the pages the status helper lists as changed or added. Ten corrections hold. One, V-010, is still open: `components.md` still gives the web-frontend row 1760 lines, but the inventory totals 2815. The revision did not change that shared planning file. It records the mismatch as a handoff in the README, which is accurate but does not correct the row. Because the re-check is accepted only when every item is confirmed, the verdict stays `PASS AFTER CORRECTIONS` and the open item is for the planning or assembly step. The coverage gate now passes with 407 of 407 citations resolving and 8 of 8 pages with front matter. No new blocking finding turned up.
 
 ## Scores
 
+Measured scores of the earlier round, unchanged (no new sample was drawn).
+
 | Measure | Value |
 | --- | --- |
-| Source files with a page | 10 / 10 (100.0%) by the gate; 6 of 10 by my reading (V-002, V-003) |
+| Source files with a page | 10 / 10 (100.0%) by the gate; now 10 of 10 by my reading (host, app.less, app.css, 404 have pages) |
 | Symbols accounted for | 18 / 18 (100.0%) |
 | Functions with a full card (pseudo-code, branches cited) | 8 / 8 (100.0%) |
-| Branch lines cited / call-graph edges drawn / front matter | 7 / 7, 5 / 5, 4 / 4 (100.0%) |
+| Branch lines cited / call-graph edges drawn / front matter | 7 / 7, 5 / 5, 8 / 8 (100.0%) |
 | Routes with an endpoint card | 3 / 3 (100.0%) |
-| Citations that resolve | 352 / 352 (100.0%) |
+| Citations that resolve | 407 / 407 (100.0%) |
 | Coverage gate | PASS |
-| Citations in the analysis / checked | 352 / 125 |
-| Confirmed / Citation off / Overstated / Wrong / Unsupported | 123 / 0 / 2 / 0 / 0 |
-| Omissions (significant) / Inconsistent | 2 (0) / 5 |
-| Accuracy / citation quality | 98.4% / 98.4% |
-| Cards audited: Complete / Partial / Shallow / Wrong | 5 / 4 / 0 / 0 |
-| Depth / depth, usable | 55.6% / 100.0% |
+| Citations in the analysis / checked | 352 / 125 (earlier round) |
+| Confirmed / Citation off / Overstated / Wrong / Unsupported | 123 / 0 / 2 / 0 / 0 (earlier round) |
+| Omissions (significant) / Inconsistent | 2 (0) / 5 (earlier round) |
+| Accuracy / citation quality | 98.4% / 98.4% (earlier round) |
+| Cards audited: Complete / Partial / Shallow / Wrong | 5 / 4 / 0 / 0 (earlier round; the four Partial cards were re-opened, see below) |
+| Depth / depth, usable | 55.6% / 100.0% (earlier round) |
 
 ## How the sample was selected
 
-Standard level on `ledger/components/web-frontend/citations.tsv` (352 rows). Group A is the component README (rows 1-87, all). Groups B and C contributed no further rows: no row outside the README carries an `inferred` or `assumed` label or mark, and no module-page citation sits under a heading containing "rule", "outbound", "calls out", "integration", "security", "secret", "auth" or "permission". Group D is every row outside the README whose index is divisible by 7 (38 rows: 91, 98, ..., 350). Total 125 rows, each judged with its cited lines opened. Group E: the component records no calls into another component (the gate lists 0); I still opened the browser-to-`monitor-app` request lines in README rows 54-66 and the matching `app.py` handlers.
+No new sample. The list is: (1) every earlier correction V-001 to V-011, with every occurrence of each pattern (the `init` and `process_full_status_message` cards exist in both the JavaScript and CoffeeScript pages, so each was fixed and re-checked in both); (2) every earlier claim outside `Confirmed` (README R-01, citation rows 40 and 41, is V-001); (3) the pages `status.py --pages-changed-since verification-report-2026-12-01.md --component web-frontend` lists: added `404.md`, `app.css.md`, `app.less.md`, `host.md`; changed `README.md`, `static__js__app.coffee.md`, `static__js__app.js.md`. On those pages I opened the lines named in the revision log, then the standard sample: all five rows of `app.css.md` and of `app.less.md`, both of `404.md`, all 14 of `host.md` (its table checked against `static/ui/host.html`), and the changed README sections (R-01, the outbound table, both sequence diagrams, the handoff bullets); on the two code pages a sample of rows by index (`citations.tsv` rows 203-406 divisible by 7). Bookkeeping named in the log was re-checked: the revision log's own status line and the `components.md` row.
 
 ## Earlier corrections re-confirmed
 
-Not applicable: this is a first verification of the component.
+| Earlier item | Outcome | Lines re-opened |
+| --- | --- | --- |
+| V-001 (R-01 overstated) | Confirmed. R-01 now says a missing percentage gets the class name `N/A` and that display text is formed separately by appending `%`. `percent_level` returns `N/A` as a class; `percent_h` is `percent + '%'` | `static/js/app.js:68-79`, `static/js/app.js:192-195`, `static/ui/home.html:62-65` |
+| V-002 (no page for host.html) | Confirmed. `host.md` exists with 14 citation rows; each table row matches the template (user and breadcrumb dropdowns, error and update messages, update button on a package label mismatch, CPU, memory and swap, disk, GPU idle test, NPU, users with PID hidden on Windows, footer directive) | `static/ui/host.html:1-649`, `static/js/app.js:734-798` |
+| V-003 (no pages for app.less, app.css, 404) | Confirmed. Three pages exist, are linked in the README module table, and their cited ranges resolve and describe the files | `static/css/app.less:1-286`, `static/css/app.css:1-255`, `static/ui/404.html:1-11` |
+| V-004 (app.js `init` partial) | Confirmed. The card now states `connect` sets `init_success`, the error and timeout messages, `pong` stores `ping`, and the unknown-host throw (marked inferred) | `static/js/app.js:469-504`, `static/js/app.js:564-630`, `static/js/app.js:347-350` |
+| V-005 (app.coffee `init` partial) | Confirmed, same additions | `static/js/app.coffee:254-279`, `static/js/app.coffee:313-333`, `static/js/app.coffee:190-194` |
+| V-006 (app.js `process_full_status_message` partial) | Confirmed. The card gives `Math.round(value / 100) / 10` plus `W`, `percent = Math.round(usage / limit * 100)`, `performance * (-100 / 15) + 100`, and the swap `free_h` and `percent_h` | `static/js/app.js:240-245`, `static/js/app.js:270-287` |
+| V-007 (app.coffee same) | Confirmed, same formulas | `static/js/app.coffee:128-152` |
+| V-008 (unmarked absences) | Confirmed. Both outbound rows (`check_update`/`self_update`, `self_restart`) carry `(inferred: ...)`; the call sites supply no timeout option and the callbacks do not retry | `static/js/app.js:390-451` |
+| V-009 (isolated call-graph nodes) | Confirmed. `home`, `host`, `reenable`, `hostupdate`, `update`, `restart` are gone from the app.js graph; all remaining nodes have edges | `static/js/app.js:706-800`, page lines 33-67 |
+| V-010 (components.md line count) | Not confirmed. `components.md:10` still says 1760; the inventory total is 2815. The README handoff bullet states the discrepancy accurately but the row is uncorrected | `codebase-analysis/components.md:10`, `codebase-analysis/ledger/inventory.json` |
+| V-011 (no sequence diagrams) | Confirmed. The README has a configuration flow and a server-update flow; branches match the code (matching labels alert; declined confirmation clears the flag; 401 with redirect URL redirects; other failure alerts the error), and each has an evidence table | `static/js/app.js:390-429`, `static/js/app.js:469-504`, `static/js/app.js:688-702`, `static/ui/footer.html:15`, `app.py:90-105`, `app.py:144-174` |
+
+Result: 10 of 11 confirmed.
 
 ## Corrections
 
+Unresolved from the earlier round:
+
 | # | Page and line, or citation row | Verdict | Weight | What the code shows | Evidence | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| V-001 | lld/web-frontend/README.md:76 (rows 40, 41) | Overstated | minor | `percent_level` returns the string `N/A` as a CSS class name for a missing percentage; the text shown comes from `percent_h`, which is built as `percent + '%'` | `static/js/app.js:68-71`, `static/js/app.js:193-195`, `static/ui/home.html:65` | Reword R-01: a missing percentage gets the class name `N/A`, not displayed text |
-| V-002 | lld/web-frontend (no page) | Omission | major | `static/ui/host.html` (649 lines) is the host detail template and has no page or card, and no row in `ledger/not-documented.md`; only a diagram node and two route sentences mention it | `static/ui/host.html:1-649`, `lld/web-frontend/README.md:33` | Add a page for `host.html` covering the telemetry fields it binds, or list it in `not-documented.md` with a reason |
-| V-003 | lld/web-frontend (no page) | Omission | minor | `static/css/app.less`, `static/css/app.css` and `static/ui/404.html` are hand-written and have no page, no citation and no `not-documented.md` row | `static/css/app.less:1-286`, `static/css/app.css:1-255`, `static/ui/404.html:1-11` | Add a short page or a not-documented row for each |
-| V-004 | lld/web-frontend/static__js__app.js.md:271 (`init`) | Inconsistent | minor | Card is `Partial`: "register ... ping callbacks" does not say that `pong` stores latency in `ping`, that `connect` sets `init_success`, or that errors set the messages `WebSocket: connection error` and `WebSocket: connection timeout`; a keyed message for an unknown host name would throw on `host_map[name]` | `static/js/app.js:476-504`, `static/js/app.js:574-630` | State what each callback sets and the unknown-host case |
-| V-005 | lld/web-frontend/static__js__app.coffee.md:271 (`init`) | Inconsistent | minor | Same gap in the CoffeeScript card | `static/js/app.coffee:259-279`, `static/js/app.coffee:313-350` | Same |
-| V-006 | lld/web-frontend/static__js__app.js.md:167 (`process_full_status_message`) | Inconsistent | minor | Card is `Partial`: it does not state `gpu.power.percent = round(usage / limit * 100)`, `gpu.power.usage_h`/`limit_h` as value / 1000 in W, or `performance_percent = performance * (-100/15) + 100`; swap `free_h` and `percent_h` are not named | `static/js/app.js:272-281`, `static/js/app.js:239-242` | Add the formulas and the swap fields |
-| V-007 | lld/web-frontend/static__js__app.coffee.md:166 (`process_full_status_message`) | Inconsistent | minor | Same gap in the CoffeeScript card | `static/js/app.coffee:128-157` | Same |
-| V-008 | lld/web-frontend/README.md:96-98 | Inconsistent | minor | "No explicit timeout or retry in these calls" rests on an absence but carries no `(inferred` mark | `static/js/app.js:390-451` | Add `(inferred: ...)` to the three absence statements |
-| V-009 | lld/web-frontend/static__js__app.js.md:33-75 (call graph) | Inconsistent | minor | Nodes `home`, `host`, `reenable`, `hostupdate`, `update` and `restart` are drawn with no edge and no evidence row | `static/js/app.js:706-800` | Remove the isolated nodes or draw their edges |
-| V-010 | components.md (web-frontend row) | Inconsistent | minor | The row says 1760 lines; the 10 first-party source files total 2815 lines (inventory) and there is no drift | `codebase-analysis/ledger/inventory.json` | Correct the line count (this file belongs to the planning step) |
-| V-011 | lld/web-frontend (diagrams) | Omission | minor | No sequence diagram for the flows with three or more participants (page load and configuration, live telemetry subscription, server update and restart: browser, `monitor-app`, user) | `static/js/app.js:390-451`, `static/js/app.js:690-702` | Add sequence diagrams for at least the configuration and server-update flows |
+| V-010 | components.md:10 (web-frontend row) | Inconsistent | minor | The row says 1760 lines; the ten first-party source files total 2815 in the inventory. The file is a shared planning file, so the component revision left it unchanged | `codebase-analysis/ledger/inventory.json` | Correct the line count in `components.md` in the planning or assembly step, then re-check this item |
 
 ## Coverage findings
 
-- The gate result is `PASS` (table above). Its "page" test is name-based, so V-002 and V-003 pass it.
-- `ledger/not-documented.md`: the rows for the component are third-party minified libraries, vendored fonts and images, source maps and logos. Each is acceptable. `app.less`, `app.css`, `host.html` and `404.html` are not listed (V-002, V-003).
-- Totals: source-file count agrees with `components.md` (10); line count does not (V-010).
-- Source drift: none (gate and `status.json` agree).
+- Gate: `PASS` at depth deep (table in `verification-coverage.md`): 10 / 10 files, 18 / 18 symbols, 8 / 8 functions, 3 / 3 routes, 407 / 407 citations resolve, 7 / 7 branch lines, 5 / 5 call edges, 8 / 8 front matter, 0 calls into other components.
+- `ledger/not-documented.md`: unchanged; its rows are third-party libraries, fonts, images, source maps and screenshots, each acceptable. The four files omitted earlier now have pages.
+- Totals: source-file count 10 agrees with `components.md`; the line count does not (V-010). Source drift: none.
+- The mark sweep lists 9 candidates, the same ones the earlier round judged supported by the cited lines. No change.
 
 ## Depth findings
 
-Files: five largest (`app.js` 804, `host.html` 649, `app.coffee` 429, `app.less` 286, `app.css` 255), the file declaring the most routes (`app.js`), the 3rd (`index.html`) and 7th (`404.html`) in path order. Only `app.js`, `app.coffee` and `activity-detector.js` hold functions; the others have no card to audit (host.html, app.less, app.css and 404.html have no page, see V-002, V-003; `index.html` is only a README row). Cards audited: the three largest of each of the three JavaScript files.
+No new audit. The four earlier `Partial` cards (`init` and `process_full_status_message`, in `app.js` and `app.coffee`) were re-opened and now state the missing branches, callbacks and formulas (V-004 to V-007); I did not re-score the earlier depth numbers because a bounded re-check carries them.
 
 | File | Card | Score | What is missing |
 | --- | --- | --- | --- |
-| static/js/app.js | `init` | Partial | Effects of the socket callbacks; unknown-host case (V-004) |
-| static/js/app.js | `process_full_status_message` | Partial | GPU power and performance formulas; swap fields (V-006) |
-| static/js/app.js | `HostController` | Complete | |
-| static/js/app.coffee | `init` | Partial | Same as app.js (V-005) |
-| static/js/app.coffee | `process_full_status_message` | Partial | Same (V-007) |
-| static/js/app.coffee | `HostController` | Complete | |
-| static/js/activity-detector.js | `stop` | Complete | |
-| static/js/activity-detector.js | `init` | Complete | |
-| static/js/activity-detector.js | `setState` | Complete | |
-
-Route cards: `/`, `/hosts/:hid` and the fallback route match `static/js/app.js:13-23`; the pages state the template, the controller and the hash-based mode (`$locationProvider.html5Mode(false)`, `static/js/app.coffee:4`). No server endpoints belong to this component.
+| static/js/app.js | `init` | Partial (earlier); gap closed | none found on re-check |
+| static/js/app.js | `process_full_status_message` | Partial (earlier); gap closed | none found on re-check |
+| static/js/app.coffee | `init` | Partial (earlier); gap closed | none found on re-check |
+| static/js/app.coffee | `process_full_status_message` | Partial (earlier); gap closed | none found on re-check |
 
 ## Diagram findings
 
 | Diagram | D1 | D2 | D3 | D4 | D5 | D7 | D9 | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README structure | Missing sequences (V-011) | ok | ok | ok | ok | ok | ok (read) | Every edge has an evidence row and each row was judged `Confirmed` |
-| app.js call graph | ok | ok | ok | ok | ok | ok | ok (read) | Isolated nodes (V-009) |
-| app.coffee call graph | ok | ok | ok | ok | ok | ok | ok (read) | Same isolated-node pattern as app.js |
-| activity-detector call graph | ok | ok | ok | ok | ok | ok | ok (read) | The dotted "factory tail" edge is a documented artefact of the indexed range, not a call |
-
-No outside system or data store is missing from the README diagram: the only target is `monitor-app` (HTTP and Socket.IO). I found no other network client, storage or external program in `static/`.
+| README structure | ok | ok | ok | ok | ok | ok | ok (read) | Unchanged |
+| README configuration flow (new) | ok | ok | ok | ok | ok (alt branches present) | ok | ok (read) | Every step row cites lines that show it |
+| README server-update flow (new) | ok | ok | ok | ok | ok | ok | ok (read) | Host updates are stated to be separate socket events |
+| app.js and app.coffee call graphs | ok | ok | ok | ok | ok | ok | ok (read) | No isolated nodes remain |
 
 ## Data dictionary and mind map findings
 
-Not in component scope: the data dictionary and mind map do not exist yet. Data owned by this component is in-memory Angular scope state only (README "Data"); no browser storage was found in `static/js/app.js` or `static/js/activity-detector.js`.
+Not in component scope.
 
 ## Knowledge base findings
 
-Not in component scope. The four pages carry knowledge-graph front matter (gate: 4 / 4).
+Not in component scope. Front matter on all eight pages (gate: 8 / 8).
 
 ## Readability and prose findings
 
-- The README and the three module pages open with a table or summary, follow a sensible order, and every function is findable from the index. No claim numbers or template text remain.
-- I checked every cited README row (all in the sample) and found nothing stated beyond its citation except V-001 and the unmarked absences (V-008).
-- Nine mark-sweep candidates from the gate: each is backed by the cited lines (`every 30 seconds` is `30 * 1000`, `nothing`/`only` match the branch code); no change needed.
+The new pages open with a summary and a table, and no template text or claim numbers remain.
 
 ## Ledger findings
 
-`ledger/coverage-ledger.md` still shows the `static` rows as "not read (pass 3 not started)". It belongs to the planning step, so it is not a finding for this component. No folder is missing.
+`ledger/coverage-ledger.md` still shows the `static` rows as unread. It belongs to the planning step, and the README records it as assembly follow-up N-02. Not a component finding.
 
 ## Consistency findings
 
-Component, store and outside-system names agree across the README and module pages (`monitor-app`, `static/js/app.js`). The README's function ranges agree with the module pages. No secret value appears in the pages. The line total in `components.md` is wrong (V-010). The README's claim that `/api/self_restart` has no login decorator is correct (`app.py:177`), and it is the most useful finding in the component for the whole-system pages.
+The revision log's status line still reads "changed statements not re-verified"; this report supersedes it. No secret value appears in the pages. The README follow-up bullet for V-010 links to `verification-report.md` and `revision-log.md`, which exist.
 
 ## Noticed outside the re-check
 
-Not applicable.
+| # | Page and line | Note |
+| --- | --- | --- |
+| N-1 | lld/web-frontend/static__js__app.js.md:274 and static__js__app.coffee.md:272 | The `init` steps are numbered 1, 2, 2, 3, 4, 5 (two steps numbered 2) |
 
 ## Limits
 
-- A sample was checked (125 of 352 rows), not every citation.
-- The coverage script matches names, not meaning; the depth audit covers nine cards, not all.
+- Bounded re-check: no new random sample. Scores are the earlier round's. README rows the revision did not touch were not all re-opened; the gate shows their citations resolve and the page fingerprint shows the page changed only where the log says.
+- The coverage script matches names, not meaning.
 - Verification shows the analysis matches the code, not what runs in production. The application was not run.
-- Diagrams were read, not rendered (no renderer installed).
-- The model that wrote the pages is not stated, so I cannot say whether the same model verified them. I recommend a person re-check V-002 and a few confirmed statements.
-- The data dictionary, mind map, HLD and knowledge graph do not exist yet and are left to the whole verification.
+- Diagrams were read, not rendered.
+- The model that wrote the revision is not stated; I recommend a person re-check V-010 once the planning step has corrected `components.md`.
 
 ## Page fingerprints
 
 | Page | Fingerprint |
 | --- | --- |
-| `lld/web-frontend/README.md` | `9651b733c1dc` |
+| `lld/web-frontend/404.md` | `94ea9c8f640a` |
+| `lld/web-frontend/README.md` | `fbd84f280b64` |
 | `lld/web-frontend/activity-detector.md` | `21128adb7e74` |
-| `lld/web-frontend/static__js__app.coffee.md` | `672d5199565b` |
-| `lld/web-frontend/static__js__app.js.md` | `e0d64063ce0f` |
-| (fingerprint) | `9e4a7becd159562e` |
+| `lld/web-frontend/app.css.md` | `cacd6779bf98` |
+| `lld/web-frontend/app.less.md` | `a4a1e19140b3` |
+| `lld/web-frontend/host.md` | `3411cdf331a5` |
+| `lld/web-frontend/static__js__app.coffee.md` | `eb67eec3b6dc` |
+| `lld/web-frontend/static__js__app.js.md` | `fe29ac9bb1f3` |
+| (fingerprint) | `c2ff764f750e63dd` |
 | (scope) | `component:web-frontend` |
 
 ## Everything checked
 
 | Citation row | Why selected | Verdict | Note |
 | --- | --- | --- | --- |
-| 1-39, 42-87 | A: README | Confirmed | Lines opened; 57-59 also carry V-008 as a separate mark finding |
-| 40, 41 | A: README R-01 | Overstated | V-001 |
-| 91, 98, 105, 112, 119, 126, 133, 140, 147, 154, 161, 168, 175, 182, 189, 196, 203, 210, 217, 224, 231, 238, 245, 252, 259, 266, 273, 280, 287, 294, 301, 308, 315, 322, 329, 336, 343, 350 | D: index divisible by 7 | Confirmed | Lines opened in `activity-detector.js`, `app.coffee`, `app.js`; row 105 default values checked at `activity-detector.js:5-24` |
-
-Statements checked outside the sample: the `/api/config`, `/api/check_update`, `/api/self_update`, `/api/self_restart` and `connect`/`update` handlers in `app.py` (matching the browser calls); `app.js:540-560` (clients), `app.js:596-660` (keyed and local dispatch), `activity-detector.js:1-53` and `76-95`; `inventory.json` line counts against `components.md`. Gate, ledger and consistency checks are in the sections above.
+| 1-2 | `404.md`, new page | Confirmed | V-003 |
+| 173-182 | `app.css.md`, `app.less.md`, new pages | Confirmed | V-003; ranges open on the stylesheet sections described |
+| 183-196 | `host.md`, new page | Confirmed | V-002; table compared with the template |
+| 203, 210, 217, 224, 231, 238, 245, 252, 259, 266, 273, 280, 287, 294, 301 | D: changed `app.coffee` page, index divisible by 7 | Confirmed | 245 and 273 also carry V-005 to V-007 |
+| 308, 315, 322, 329, 336, 343, 350, 357, 364, 371, 378, 385, 392, 399, 406 | D: changed `app.js` page, index divisible by 7 | Confirmed | 336, 350, 378, 385 also carry V-001, V-004, V-006 |
+| README R-01, outbound table, two sequence flows, handoff bullets | Changed sections | Confirmed, except the V-010 bookkeeping | V-001, V-008, V-011 |
+| `components.md:10` | Bookkeeping named in the log | Inconsistent | V-010, open |
 
 ## For the skills
 
-- Ran git status and branch (guardrail slip).
-- Gate page test counts name mentions.
+- Ran git log (guardrail slip).
+- Checks reference omits re-check coverage note.
