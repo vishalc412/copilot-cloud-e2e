@@ -2,12 +2,12 @@
  "component": "node-collector",
  "packets_done": 12,
  "packets_total": 13,
- "state": "NEW_CHAT",
+ "state": "NEXT",
  "drift": {
   "files_changed": 0,
   "in_component": 0,
   "files": []
  },
- "last_job_digest": "b93a271a37c7bd3a",
- "updated": "2026-12-01T08:42:59"
+ "last_job_digest": "a8926929cdb86987",
+ "updated": "2026-12-01T08:49:01"
 }
