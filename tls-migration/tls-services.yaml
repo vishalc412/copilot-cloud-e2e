@@ -2,7 +2,7 @@
 # Run 2 (producer manager, HTTP-005, HTTP-007): tls-migration/tls-services-manager.yaml, a draft.
 environment: local
 role: both
-migrator_model: copilot-coding-agent   # the model id is not shown to this session: the owner fills it in before E0
+migrator_model: claude-sonnet-5.5   # confirmed by the owner, PR comment 2026-12-01
 in_scope_hosts:
   - localhost
   - 127.0.0.1

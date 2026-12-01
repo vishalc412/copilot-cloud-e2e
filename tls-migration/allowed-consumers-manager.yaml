@@ -4,10 +4,10 @@ consumers:
   - id: monitor
     owner: repository owner (@vishalc412)
     contact: repository owner
-    cadence: continuous       # on demand (update or self restart); proposed, owner to confirm
+    cadence: quarterly   # owner said "per release"; the gate accepts continuous|daily|weekly|monthly|quarterly, so quarterly is the nearest (owner to change if wrong)
     added: 2026-12-01
   - id: operator
     owner: repository owner (@vishalc412)
     contact: repository owner
-    cadence: monthly          # proposed, owner to confirm; a command-line client, not a browser (open item 2)
+    cadence: quarterly   # owner said "per release"; the gate accepts continuous|daily|weekly|monthly|quarterly, so quarterly is the nearest (owner to change if wrong)
     added: 2026-12-01

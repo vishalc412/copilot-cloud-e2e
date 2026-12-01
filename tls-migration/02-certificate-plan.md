@@ -2,7 +2,15 @@
 
 Environment **local**, side **both**. Mode: the local test CA from `local-tls-up.sh`, run by the owner on the developer machine, not in this session. No operator policy file (not needed in `local`). No certificate, key or code is made or changed by this plan. Keys stay in `$TLS_PRIVATE_DIR`; no one opens, prints or commits them.
 
-## Patterns (to confirm)
+**Confirmed by: vishalc412, in a comment on this pull request on 2026-12-01**
+
+Confirmed answers: (1) two runs, node first (`tls-services.yaml`), then manager (`tls-services-manager.yaml`); (2) manager: command-line client `operator` only once client certificates are required; (3) pattern in-process on the Werkzeug threading server (eventlet is not used locally): the client certificate's CN must reach the app through the server's request handler, the developer-machine probe decides, the proxy pattern is the fallback; (4) allowlist contact `repository owner`, cadence `per release` (recorded as `quarterly`, the nearest value the gate accepts), `migrator_model` = `claude-sonnet-5.5`, the `*.internal.com` example nodes are out of local scope (localhost only).
+
+**Known effect:** once the manager requires client certificates, its browser page stops working; only the `operator` command-line client reaches it.
+
+Step 6 (code change) is not part of this pull request: it runs as a separate task after the HTTPS listener change is merged, because both touch `app.py:490`.
+
+## Patterns
 
 | Service | Side | Pattern | Stack page | Run |
 | --- | --- | --- | --- | --- |
@@ -28,8 +36,8 @@ Trust: the monitor's `ca-bundle.pem` is `server-ca.crt` (the root); each produce
 
 | Producer | Consumer id | Owner | Cadence |
 | --- | --- | --- | --- |
-| node | `monitor` | repository owner | continuous |
-| manager | `monitor` | repository owner | continuous (on demand; to confirm) |
+| node | `monitor` | repository owner | per release (recorded `quarterly`) |
+| manager | `monitor` | repository owner | per release (recorded `quarterly`) |
 | manager | `operator` | repository owner | monthly (to confirm; open item 2 of `01-inventory.md`) |
 
 Files: `tls-migration/allowed-consumers.yaml` (node), `tls-migration/allowed-consumers-manager.yaml` (manager).
@@ -50,7 +58,7 @@ Both runs use the six producer stages with `TLS_CLIENT_AUTH`, `TLS_LEGACY_HTTP_E
 
 HTTP/1.1 calls only: Socket.IO/WebSocket on the node, manager and monitor listeners is not migrated or judged. Python ran end to end once only (on a laptop). E12 reads written-out stage variables, not how the code uses them. Proven locally only; no CRL or OCSP; one host (127.0.0.1) is probed.
 
-## Owner confirmation needed before steps 4 to 6
+## Owner confirmation (done; see the top of this file)
 
 1. Pattern in-process for node, monitor and manager, subject to open item 3 (can the server expose the client certificate's CN?).
 2. Two runs (node first, manager second) instead of one.
