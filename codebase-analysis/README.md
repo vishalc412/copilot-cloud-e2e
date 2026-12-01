@@ -1,13 +1,13 @@
 # smonitor: system reference
 
-Status: DRAFT. Whole-system assembly and the coverage gate are complete; independent verification is reserved for a separate post-merge session.
+Status: CORRECTED AFTER VERIFICATION (report of 2026-12-01; 7 corrections applied, individual statements added or changed not counted, not re-verified). Independent re-check is reserved for a separate session.
 
 | | |
 | --- | --- |
 | Depth | deep for all four components |
 | Version given by the user | Not specified |
 | Snapshot | 73 inventoried files, 7,165 source lines, 2026-12-01 |
-| Coverage | 28/28 source files with a page, 100.0% symbols, 10/10 HTTP routes with endpoint cards, 2,308/2,308 citations (`coverage.py`, 2026-12-01; PASS); the inventory separately lists 36 source-file entries |
+| Coverage | 28/28 source files with a page, 100.0% symbols, 10/10 HTTP routes with endpoint cards, 2,360/2,360 citations (`coverage.py`, 2026-12-01; PASS); the inventory separately lists 36 source-file entries |
 
 The source defines 10 HTTP routes and all 10 have endpoint cards. The coverage gate reports 13 route matches because it also matches 3 UI-route strings in excluded minified vendor files (`static/js/semantic.min.js:11` twice and `static/js/socket.io.min.js:6`).
 | Produced with | Copilot Coding Agent; session model not recorded |

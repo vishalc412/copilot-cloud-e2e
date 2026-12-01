@@ -5,15 +5,15 @@
  "provenance": {
   "repository": "copilot-cloud-e2e",
   "remote": "vishalc412/copilot-cloud-e2e",
-  "commit": "59bd62404231dab436b099bd82e0df74b0724a56",
-  "branch": "copilot/verify-whole-analysis",
+  "commit": "665df66c79c867b2d1b6871445d9a06c1bf268a8",
+  "branch": "copilot/codebase-analysis-apply-verification-corrections",
   "baseline": {
    "recorded": "2026-12-01T09:49:54",
    "label": "start",
    "commit": null
   },
   "toolkit_version": null,
-  "analysis_fingerprint": "5beb1a84a00d6d58",
+  "analysis_fingerprint": "eff21d8959ff8d92",
   "verified_fingerprint": "5beb1a84a00d6d58",
   "verifier_model": "GitHub Copilot cloud agent, claude-sonnet-5.5",
   "author_model": "Copilot Coding Agent; session model not recorded"
@@ -43,7 +43,7 @@
   "node-collector": {
    "state": "STALE",
    "verdict": "PASS",
-   "why": "pages changed since the verification (fingerprint 1b7eef62151f0dd7 then, 7431b1770fce154c now): verify the changed parts"
+   "why": "pages changed since the verification (fingerprint 1b7eef62151f0dd7 then, 7f58ef878f2f528f now): verify the changed parts"
   },
   "manager": {
    "state": "STALE",
@@ -61,5 +61,5 @@
   "0 of 4 components verified"
  ],
  "notes": [],
- "checked": "2026-12-01T10:22:58"
+ "checked": "2026-12-01T10:29:57"
 }

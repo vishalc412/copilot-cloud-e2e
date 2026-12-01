@@ -128,10 +128,31 @@ Source: `static/js/app.js:98-164`
 **Pseudo-code**
 ```text
 if error: return info
-format memory and disk totals, filling absent disk categories
-format optional swap, partitions, GPU and NPU totals
-derive boot-time display and uptime; return info
+format memory total
+for system, boot and others: format total if present, else replace with N/A
+if swap exists: format total
+if partitions exist: format each partition total
+derive boot-time display and uptime
+if GPU exists: format each GPU memory total
+if NPU exists: format each NPU memory total
+return info
 ```
+
+**Branches and errors**
+| Line | Branch | When | What happens |
+| --- | --- | --- | --- |
+| `static/js/app.js:111-112` | if | `info.error` truthy | Return unchanged; otherwise format fields. |
+| `static/js/app.js:115-120` | if/else | System disk present | Format its total; otherwise replace with `total_h: 'N/A'`. |
+| `static/js/app.js:122-127` | if/else | Boot disk present | Format its total; otherwise replace with `total_h: 'N/A'`. |
+| `static/js/app.js:129-134` | if/else | Other disks present | Format their total; otherwise replace with `total_h: 'N/A'`. |
+| `static/js/app.js:136-137` | if | Swap present | Format its total; otherwise skip. |
+| `static/js/app.js:139-141` | if/loop | Partitions present | Format each total; otherwise skip. |
+| `static/js/app.js:149-151` | if/loop | GPU present | Format each device memory total; otherwise skip. |
+| `static/js/app.js:156-158` | if/loop | NPU present | Format each device memory total; otherwise skip. |
+
+**Output and side effects**: Returns the original error-bearing object unchanged or the same object with formatted totals, `boot_time_moment`, `boot_time_h` and `up_time` added (`static/js/app.js:111-163`).
+
+**Errors**: There is no local exception handler; missing required nested fields or errors from formatting calls propagate (`static/js/app.js:111-163`).
 
 Called for app-mode and local `info` events (`static/js/app.js:582-591`, `static/js/app.js:641-645`).
 
@@ -281,13 +302,49 @@ Source: `static/js/app.js:453-687`
 
 **Pseudo-code**
 ```text
-copy config; create socket and register connection and client callbacks
-on reconnect attempt fetch configuration and reload if changed
-if app mode: map hosts by name and dispatch keyed telemetry and results
-else: create local host and dispatch telemetry to it
-publish config/socket; schedule uptime; cancel interval on destroy
-if activity detector exists: disconnect on idle and reconnect on activity
+copy config, set site title and loading flag; create socket
+on connect clear loading and set success; on connection error or timeout set error
+on pong save latency; on reconnect hide dimmer; on failure mark reconnect_failed
+on reconnect attempt show dimmer and fetch api/config:
+  if config differs reload; on failed response with data:
+    if 401 and redirect_url, redirect; else if error, alert
+on clients: for each client parse user agent if present, then count it
+if mode is app:
+  for each group and host map host by name
+  for each info, status, full_status or update_result message entry:
+    dispatch to mapped host (unknown name is unguarded)
+else:
+  create local host and group; dispatch three telemetry events to local host
+publish config/socket; schedule uptime every 30 seconds; cancel on destroy
+if activity detector exists:
+  on idle disconnect if connected; on active connect if disconnected
+  return registration of active handler
+otherwise return undefined
 ```
+
+**Branches and errors**
+| Line | Branch | When | What happens |
+| --- | --- | --- | --- |
+| `static/js/app.js:476-490` | callback | Connect / connect error | Clear loading; set success / connection-error message. |
+| `static/js/app.js:492-499` | callback | Connect timeout | Clear loading and set timeout message. |
+| `static/js/app.js:507-520` | callback/if | Reconnect attempt, fetched configuration differs | Show dimmer, fetch config and reload if different; otherwise do not reload. Reconnect hides the dimmer. |
+| `static/js/app.js:523-530` | error/if | Config fetch fails with response data | If status is 401 and `redirect_url` exists, redirect and return; otherwise alert `error` if present; without data or error do nothing. |
+| `static/js/app.js:535-537` | callback | Reconnect failed | Set `reconnect_failed`. |
+| `static/js/app.js:548-559` | loop/if | Each client / user agent present | Parse five user-agent fields when present and count each client. |
+| `static/js/app.js:563` | if/else | Mode is `app` | Map configured hosts and register keyed callbacks; otherwise construct a local host/group and register local callbacks (`static/js/app.js:564-658`). |
+| `static/js/app.js:566-571` | loops | Each host group and host | Map each host by name. |
+| `static/js/app.js:581-583` | loop | Each keyed info entry | Process and assign host info. |
+| `static/js/app.js:595-597` | loop | Each keyed status entry | Process and assign host status. |
+| `static/js/app.js:609-611` | loop | Each keyed full-status entry | Process and assign host full status. |
+| `static/js/app.js:623-626` | loop | Each keyed update-result entry | Pass mapped host and result to the helper. |
+| `static/js/app.js:581-583` | error | Unknown host name | Unguarded property access throws; the other keyed callbacks also lack a host guard (`static/js/app.js:595-597`, `static/js/app.js:609-611`, `static/js/app.js:623-626`, `static/js/app.js:347-350`). |
+| `static/js/app.js:668-669` | if | Activity detector exists | Install idle and active handlers; otherwise skip them. |
+| `static/js/app.js:676-677` | if | Socket connected on idle | Disconnect; otherwise do nothing. |
+| `static/js/app.js:682-683` | if | Socket disconnected on activity | Connect; otherwise do nothing. |
+
+**Output and side effects**: Publishes copied config and socket on scope, registers callbacks and a 30-second interval, and returns the active-handler registration if the detector exists; otherwise it returns `undefined` (`static/js/app.js:660-687`).
+
+**Errors**: Connection failure and timeout set scope errors; the reconnect config request handles a 401 redirect or an error message when supplied. Unknown mapped hosts can throw inside the event callbacks; no local catch is present (`static/js/app.js:483-499`, `static/js/app.js:517-533`, `static/js/app.js:581-626`).
 
 Called by the successful configuration request (`static/js/app.js:690-693`).
 
