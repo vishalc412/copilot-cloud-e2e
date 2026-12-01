@@ -36,7 +36,7 @@ flowchart LR
   manager -->|"Local process spawn, app.py"| app
   app -->|"HTTP GET telemetry and update<br/>host api_port/port/server.port"| remote
   app -->|"In-process OAuth calls"| oauth
-  app -.->|"git fetch and pull"| gitremote
+  app -.->|"Git fetch and pull; scheme and port unspecified"| gitremote
   manager -->|"Local process, restart smonitor"| supervisor
   generator -->|"Writes two program files"| conf
   app -->|"Reads at start-up"| runtimeconfig

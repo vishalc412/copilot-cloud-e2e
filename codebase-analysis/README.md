@@ -1,13 +1,13 @@
 # smonitor: system reference
 
-Status: DRAFT. Whole-system assembly and the quality gate are complete; independent verification remains pending.
+Status: DRAFT. Whole-system assembly and the coverage gate are complete; independent verification did not pass and remains outstanding.
 
 | | |
 | --- | --- |
 | Depth | deep for all four components |
 | Version given by the user | Not specified |
 | Snapshot | 73 inventoried files, 7,165 source lines, 2026-12-01 |
-| Coverage | 100.0% files, 100.0% symbols, 100.0% routes, 100.0% citations (`coverage.py`, 2026-12-01; PASS); whole-system gate completed by `next.py` |
+| Coverage | 28/28 source files with a page, 100.0% symbols, 100.0% routes, 2,281/2,281 citations (`coverage.py`, 2026-12-01; PASS); the inventory separately lists 36 source-file entries |
 | Produced with | Copilot Coding Agent; session model not recorded |
 | Diagrams | Static syntax pre-flight passed; not rendered because no Mermaid CLI is installed |
 
@@ -39,7 +39,7 @@ flowchart LR
   app -->|"HTTP GET telemetry and update<br/>host api_port/port/server.port"| remote
   collector -->|"In-process library and driver calls"| hostapis
   app -->|"OAuth calls"| auth
-  app -.->|"git fetch and pull"| gitremote
+  app -.->|"Git fetch and pull; scheme and port unspecified"| gitremote
   manager -->|"restart smonitor"| supervisor
 ```
 
@@ -68,7 +68,7 @@ The component catalog and its call relationships are in [`components.md`](compon
 | --- | --- |
 | Manager or new joiner | This page, [mind map](00-mind-map.md), [system context](hld/01-system-context.md), [key flows](hld/05-key-flows.md) |
 | Architect | [HLD 01](hld/01-system-context.md) through [HLD 06](hld/06-cross-cutting.md), then each component README |
-| Engineer changing a component | Its `lld/<component>/README.md`, module pages, served endpoint cards and [data dictionary](lld/data-dictionary.md) |
+| Engineer changing a component or route | Its `lld/<component>/README.md`, module pages, [API endpoint index](lld/api/README.md), endpoint cards and [data dictionary](lld/data-dictionary.md) |
 | Operator | [Deployment and runtime](hld/02-architecture.md), [cross-cutting concerns](hld/06-cross-cutting.md), [configuration](reference/configuration.md) |
 
 ## Files
@@ -76,6 +76,7 @@ The component catalog and its call relationships are in [`components.md`](compon
 One line per analysis document, in reading order.
 
 - [`README.md`](README.md)
+- [`revision-log.md`](revision-log.md)
 - [`00-mind-map.md`](00-mind-map.md)
 - [`components.md`](components.md)
 - [`hld/01-system-context.md`](hld/01-system-context.md)
@@ -90,6 +91,7 @@ One line per analysis document, in reading order.
 - [`lld/monitor-app/repository.md`](lld/monitor-app/repository.md)
 - [`lld/monitor-app/loggers.md`](lld/monitor-app/loggers.md)
 - [`lld/api/monitor-app/routes.md`](lld/api/monitor-app/routes.md)
+- [`lld/api/README.md`](lld/api/README.md)
 - [`lld/node-collector/README.md`](lld/node-collector/README.md)
 - [`lld/node-collector/collector.md`](lld/node-collector/collector.md)
 - [`lld/node-collector/pyacl.md`](lld/node-collector/pyacl.md)
@@ -165,7 +167,7 @@ One line per analysis document, in reading order.
 
 | Measure | Count |
 | --- | --- |
-| Components / source files / source lines | 4 / 36 / 7,165 |
+| Components / inventoried source-file entries / source lines | 4 / 36 / 7,165 |
 | Classes and functions documented / full cards | 243 symbols accounted for; 70 of 70 functions have full cards |
 | Routes documented | 13 of 13 endpoint cards |
 | Outside systems / data stores / tables / input files | See [integrations](hld/03-integrations.md) and [data dictionary](lld/data-dictionary.md); no first-party database schema found |
@@ -173,7 +175,7 @@ One line per analysis document, in reading order.
 | Business rules | 20 rows across the four component pages |
 | Statements marked inferred / assumed | 50 explicit marks across analysis pages, excluding progress and ledger records |
 | Risks and surprises / open questions | 14 risks and surprises / 0 recorded questions |
-| Knowledge graph / edges / chunks | 400 nodes / 789 edges / 397 chunks |
+| Knowledge graph / edges / chunks | 401 nodes / 789 edges / 399 chunks |
 
 <!-- cites app.py@5affa67a1401b461ab9e91048648ea5414a5bbed -->
 

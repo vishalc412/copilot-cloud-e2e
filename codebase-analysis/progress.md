@@ -1,7 +1,7 @@
 # Progress
 
 Repository: copilot-cloud-e2e. Date: 2026-12-01. Depth: deep.
-Inventory: 73 files, 36 source files, 7165 source lines, 243 symbols, 13 routes.
+Inventory: 73 files, 36 entries classified as source, 7,165 source lines, 243 symbols, 13 routes.
 
 ## Scope
 
@@ -18,7 +18,7 @@ Components: all
 
 ## Next step
 
-Run discover.py, then start each component in its own chat. No component started.
+Assembly is complete. Refresh the knowledge graph and analysis status after the requested documentation corrections, then run the whole-repository verification; the previous independent verification did not pass.
 
 ## Sweep
 
@@ -64,12 +64,12 @@ The first-party matches describe HTTP and OAuth integration, REST requests, Sock
 
 ## Quality gate
 
-1. **Coverage:** PASS at deep depth: 28/28 source files, 243/243 symbols, 70/70 full function cards, 13/13 route cards and 2,239/2,239 citations. The final mark-sweep list has 30 candidates; the cited source supports all 30 without further qualification. Two earlier candidates were marked inferred after source review (`ledger/coverage-report.md`).
+1. **Coverage:** PASS at deep depth: 28/28 source files with a page, 243/243 symbols, 70/70 full function cards, 13/13 route cards and 2,281/2,281 citations. The inventory separately records 36 entries classified as source; the coverage gate's source-file count is the subset it requires to have pages. The latest list has 31 mark-sweep candidates; the 30 previously reviewed candidates remain source-supported, and the added authentication-mode candidate is supported by `app.py:67-75`.
 2. **Depth audit:** PASS. The largest source files and their cards were reviewed for branch, value, field, call and error-path coverage; `loggers.py` and `repository.py` were also spot-checked. No further card or route defects were identified.
 3. **Reader test:** PASS; all 15 answers above name the analysis page or source evidence used.
 4. **Diagrams:** PASS by static pre-flight: 44 diagrams, five mind maps, maximum 19 flowchart nodes and 38 mind-map leaves. Required deployment, pipeline, data-model and lifecycle diagrams do not apply because the repository defines no corresponding manifests, schema or code-managed lifecycle. No Mermaid renderer was installed, so diagrams were not rendered.
 5. **Evidence and safety:** PASS for the every-tenth citation sample, business-rule rows, HLD diagram evidence and outbound integrations. Platform-name search found only two `.github/workflows` absence claims, both tied to the recorded search. Assistant-addressed text hits and their review are in [`run-notes.md`](run-notes.md); coverage reported no multi-range citations, self-citations, machine paths or unresolved citations.
-6. **Knowledge base:** PASS; `knowledge.py` reports 400 nodes, 789 edges and 397 chunks, with no front-matter names unmatched. The four unresolved calls are `acl.init` and `acl.rt.get_device_count` (external ACL API calls), `Exception.__new__` (runtime), and `self.__dict__.__str__` (built-in dictionary behavior in vendored bindings); none is a front-matter name. The 1,743-word agent context is below 3,000 words; Config and External node names have no duplicates. Smoke tests answered reader questions 1, 5 and 9 using `knowledge/AGENT-CONTEXT.md#what-the-system-is`, `hld/03-integrations.md#outbound-connections` and `hld/05-key-flows.md#2-poll-remote-host-telemetry`, with symbol-index lookups for the status and remote-request handlers.
+6. **Knowledge base:** Rebuilt after the latest page changes: 401 nodes, 789 edges and 399 chunks. Four unresolved calls remain (`acl.init`, `acl.rt.get_device_count`, `Exception.__new__`, and the vendored dictionary string conversion); none is a front-matter mismatch (`run-notes.md`, Whole-system quality gate).
 
 <!-- cites README.md@8b2300fe8aef7725e461377eb562e0786c842199 -->
 

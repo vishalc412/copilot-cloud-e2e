@@ -952,6 +952,7 @@
     "lld/manager/manager.md#get_index"
    ],
    "chunks": [
+    "lld/api/README.md#api-endpoint-index",
     "lld/api/manager/routes.md#get-",
     "lld/api/manager/routes.md#manager-endpoints",
     "lld/manager/README.md#business-rules",
@@ -977,6 +978,7 @@
     "lld/manager/manager.md#restart"
    ],
    "chunks": [
+    "lld/api/README.md#api-endpoint-index",
     "lld/api/manager/routes.md#get-restart",
     "lld/api/manager/routes.md#manager-endpoints",
     "lld/manager/README.md#business-rules",

@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-01T09:50:35",
+ "generated": "2026-12-01T10:03:14",
  "tool": "analyzing-a-codebase/scripts/knowledge.py 1.5.0",
  "stats": {
-  "nodes": 400,
+  "nodes": 401,
   "edges": 789,
-  "chunks": 397,
+  "chunks": 399,
   "calls_unresolved": 4,
   "by_node_type": {
    "File": 76,
@@ -12,7 +12,7 @@
    "Class": 30,
    "Method": 8,
    "Route": 16,
-   "Page": 48,
+   "Page": 49,
    "Component": 4,
    "External": 1,
    "Config": 12
@@ -885,6 +885,14 @@
    "name": "ledger/coverage-ledger.md",
    "path": "ledger/coverage-ledger.md",
    "kind": "",
+   "summary": ""
+  },
+  {
+   "id": "page:lld/api/README.md",
+   "type": "Page",
+   "name": "lld/api/README.md",
+   "path": "lld/api/README.md",
+   "kind": "endpoint-group",
    "summary": ""
   },
   {

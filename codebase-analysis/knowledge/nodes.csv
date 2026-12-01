@@ -103,6 +103,7 @@ page:hld/05-key-flows.md,Page,hld/05-key-flows.md,hld/05-key-flows.md,hld,,,,,,,
 page:hld/06-cross-cutting.md,Page,hld/06-cross-cutting.md,hld/06-cross-cutting.md,hld,,,,,,,"Authentication, configuration, transport, resilience and operations are split across the monitor, manager and browser."
 page:knowledge/AGENT-CONTEXT.md,Page,knowledge/AGENT-CONTEXT.md,knowledge/AGENT-CONTEXT.md,,,,,,,,
 page:ledger/coverage-ledger.md,Page,ledger/coverage-ledger.md,ledger/coverage-ledger.md,,,,,,,,
+page:lld/api/README.md,Page,lld/api/README.md,lld/api/README.md,endpoint-group,,,,,,,
 page:lld/api/manager/routes.md,Page,lld/api/manager/routes.md,lld/api/manager/routes.md,endpoint-group,,,,,,,
 page:lld/api/monitor-app/routes.md,Page,lld/api/monitor-app/routes.md,lld/api/monitor-app/routes.md,endpoint-group,,,,,,,
 page:lld/data-dictionary.md,Page,lld/data-dictionary.md,lld/data-dictionary.md,data-dictionary,,,,,,,
