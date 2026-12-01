@@ -67,7 +67,7 @@ sequenceDiagram
   participant Collector as node-collector
   participant Remote as remote monitor node
   participant Browser as web-frontend
-  Note over Worker,Remote: Remote handlers require requires_login, caller sends no explicit OAuth cookie or token
+  Note over Worker,Remote: In app mode, remote handlers use requires_login; other modes replace it with a pass-through. Caller sends no explicit OAuth cookie or token
   loop Clients remain connected
     alt App mode
       Worker->>Remote: GET /api/status or /api/full_status with encrypted=1
@@ -96,7 +96,7 @@ sequenceDiagram
 | 6-7 | Turn connection, HTTP status, decrypt or parse failures into typed error objects; retry wait doubles up to 20. | `app.py:397-411`, `app.py:433-483` |
 | 8-10 | In non-app mode, the worker gets local status from the collector and emits it. | `app.py:336-353`, `collector.py:80-99` |
 
-**Authentication boundary:** remote telemetry handlers are decorated with `requires_login`; the polling call site passes a URL and timeout but no explicit OAuth cookie or token. Successful remote authentication therefore depends on external `auth_connect` behavior and is not established by this repository (`app.py:67-75`, `app.py:108-141`, `app.py:433-442`).
+**Authentication boundary:** remote telemetry handlers use `requires_login` in app mode; outside app mode the decorator is replaced with a pass-through. The polling call site passes a URL and timeout but no explicit OAuth cookie or token. Successful remote authentication in app mode therefore depends on external `auth_connect` behavior and is not established by this repository (`app.py:59-75`, `app.py:108-141`, `app.py:433-442`).
 
 **Failure paths:** the remote client uses a connect/read timeout tuple based on configured `monitor.interval`; non-200 responses, including an authorization rejection, become typed status errors, and the worker retains retry state with a cap of 20. The direct manager restart request is a separate flow (`app.py:336-340`, `app.py:397-411`, `app.py:443-460`).
 

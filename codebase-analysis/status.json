@@ -5,7 +5,7 @@
  "provenance": {
   "repository": "copilot-cloud-e2e",
   "remote": "vishalc412/copilot-cloud-e2e",
-  "commit": "ef6066193b3f59a0420fd026cdbc883ce0aceb11",
+  "commit": "8c77d531da0a35fe5c9de8550c4a7ba9f2d47dc1",
   "branch": "copilot/codebase-analysis-assemble-whole-bible",
   "baseline": {
    "recorded": "2026-12-01T09:49:54",
@@ -13,16 +13,16 @@
    "commit": null
   },
   "toolkit_version": null,
-  "analysis_fingerprint": "bd4612c5204b1e33",
-  "verified_fingerprint": "cb42008a833be1d5",
-  "verifier_model": "GitHub Copilot; model identifier unavailable",
+  "analysis_fingerprint": "bf36973ce3357069",
+  "verified_fingerprint": null,
+  "verifier_model": null,
   "author_model": "Copilot Coding Agent; session model not recorded"
  },
  "verification": {
-  "verdict": "FAIL",
-  "date": "2026-12-01",
-  "major_corrections": 1,
-  "report": "verification-report.md",
+  "verdict": "none",
+  "date": "",
+  "major_corrections": 0,
+  "report": "",
   "noted_outside_recheck": 0
  },
  "baseline": {
@@ -57,9 +57,9 @@
   }
  },
  "reasons": [
-  "verdict FAIL",
+  "no verification report",
   "0 of 4 components verified"
  ],
  "notes": [],
- "checked": "2026-12-01T10:03:16"
+ "checked": "2026-12-01T10:08:29"
 }

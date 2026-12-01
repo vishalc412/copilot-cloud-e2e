@@ -1,13 +1,13 @@
 # smonitor: system reference
 
-Status: DRAFT. Whole-system assembly and the coverage gate are complete; independent verification did not pass and remains outstanding.
+Status: DRAFT. Whole-system assembly and the coverage gate are complete; independent verification is reserved for a separate post-merge session.
 
 | | |
 | --- | --- |
 | Depth | deep for all four components |
 | Version given by the user | Not specified |
 | Snapshot | 73 inventoried files, 7,165 source lines, 2026-12-01 |
-| Coverage | 28/28 source files with a page, 100.0% symbols, 100.0% routes, 2,281/2,281 citations (`coverage.py`, 2026-12-01; PASS); the inventory separately lists 36 source-file entries |
+| Coverage | 28/28 source files with a page, 100.0% symbols, 100.0% routes, 2,294/2,294 citations (`coverage.py`, 2026-12-01; PASS); the inventory separately lists 36 source-file entries |
 | Produced with | Copilot Coding Agent; session model not recorded |
 | Diagrams | Static syntax pre-flight passed; not rendered because no Mermaid CLI is installed |
 

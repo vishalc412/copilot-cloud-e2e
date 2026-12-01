@@ -135,7 +135,7 @@ No component test evidence is established by these source files.
 
 ## Surprises
 
-The restart route lacks `requires_login`, while the adjacent update routes use it (`app.py:144-145`, `app.py:157-158`, `app.py:177-181`). Socket.IO is configured with `cors_allowed_origins='*'` (`app.py:41`). Data collection happens before the unencrypted remote-address check (`app.py:110-117`, `app.py:122-129`, `app.py:134-141`).
+The restart route lacks `requires_login`, while the adjacent update routes declare it; the decorator is effective in app mode and is a pass-through otherwise (`app.py:59-75`, `app.py:144-145`, `app.py:157-158`, `app.py:177-181`). Socket.IO is configured with `cors_allowed_origins='*'` (`app.py:41`). Data collection happens before the unencrypted remote-address check (`app.py:110-117`, `app.py:122-129`, `app.py:134-141`).
 
 ## For the whole-system pages
 

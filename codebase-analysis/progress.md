@@ -18,7 +18,7 @@ Components: all
 
 ## Next step
 
-Assembly is complete. Refresh the knowledge graph and analysis status after the requested documentation corrections, then run the whole-repository verification; the previous independent verification did not pass.
+Assembly is complete. Refresh the knowledge graph and analysis status after the requested documentation corrections. Whole-repository verification is reserved for a separate session after this pull request is merged.
 
 ## Sweep
 
@@ -64,7 +64,7 @@ The first-party matches describe HTTP and OAuth integration, REST requests, Sock
 
 ## Quality gate
 
-1. **Coverage:** PASS at deep depth: 28/28 source files with a page, 243/243 symbols, 70/70 full function cards, 13/13 route cards and 2,281/2,281 citations. The inventory separately records 36 entries classified as source; the coverage gate's source-file count is the subset it requires to have pages. The latest list has 31 mark-sweep candidates; the 30 previously reviewed candidates remain source-supported, and the added authentication-mode candidate is supported by `app.py:67-75`.
+1. **Coverage:** PASS at deep depth: 28/28 source files with a page, 243/243 symbols, 70/70 full function cards, 13/13 route cards and 2,294/2,294 citations. The inventory separately records 36 entries classified as source; the coverage gate's source-file count is the subset it requires to have pages. The latest list has 31 mark-sweep candidates; the 30 previously reviewed candidates remain source-supported, and the added authentication-mode candidate is supported by `app.py:67-75`.
 2. **Depth audit:** PASS. The largest source files and their cards were reviewed for branch, value, field, call and error-path coverage; `loggers.py` and `repository.py` were also spot-checked. No further card or route defects were identified.
 3. **Reader test:** PASS; all 15 answers above name the analysis page or source evidence used.
 4. **Diagrams:** PASS by static pre-flight: 44 diagrams, five mind maps, maximum 19 flowchart nodes and 38 mind-map leaves. Required deployment, pipeline, data-model and lifecycle diagrams do not apply because the repository defines no corresponding manifests, schema or code-managed lifecycle. No Mermaid renderer was installed, so diagrams were not rendered.

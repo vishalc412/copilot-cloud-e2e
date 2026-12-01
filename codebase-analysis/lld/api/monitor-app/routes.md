@@ -10,20 +10,20 @@ The login decorator is imported in app mode and is a pass-through in other modes
 
 | Method | Path | Handler | Auth | Card |
 | --- | --- | --- | --- | --- |
-| GET | `/` | `index` | `requires_login` | [index](#get-) |
-| GET | `/api/config` | `get_config` | `requires_login` | [config](#get-apiconfig) |
-| GET | `/api/info` | `get_static_info` | `requires_login` and local-or-encrypted | [info](#get-apiinfo) |
-| GET | `/api/status` | `get_status` | `requires_login` and local-or-encrypted | [status](#get-apistatus) |
-| GET | `/api/full_status` | `get_full_status` | `requires_login` and local-or-encrypted | [full status](#get-apifull_status) |
-| GET | `/api/check_update` | `check_update` | `requires_login` | [check update](#get-apicheck_update) |
-| GET | `/api/self_update` | `self_update` | `requires_login` | [self update](#get-apiself_update) |
+| GET | `/` | `index` | `requires_login` in app mode; pass-through otherwise | [index](#get-) |
+| GET | `/api/config` | `get_config` | `requires_login` in app mode; pass-through otherwise | [config](#get-apiconfig) |
+| GET | `/api/info` | `get_static_info` | `requires_login` in app mode; pass-through otherwise; data local-or-encrypted | [info](#get-apiinfo) |
+| GET | `/api/status` | `get_status` | `requires_login` in app mode; pass-through otherwise; data local-or-encrypted | [status](#get-apistatus) |
+| GET | `/api/full_status` | `get_full_status` | `requires_login` in app mode; pass-through otherwise; data local-or-encrypted | [full status](#get-apifull_status) |
+| GET | `/api/check_update` | `check_update` | `requires_login` in app mode; pass-through otherwise | [check update](#get-apicheck_update) |
+| GET | `/api/self_update` | `self_update` | `requires_login` in app mode; pass-through otherwise | [self update](#get-apiself_update) |
 | GET | `/api/self_restart` | `self_restart` | no decorator | [restart](#get-apiself_restart) |
 
 ## GET `/`
 
 Handler: [`index`](../../monitor-app/app.md#index). Source: `app.py:90-93` <!-- code: d3b5e31dfd1a -->
 
-**Who may call**: decorated with `requires_login` (`app.py:90-93`).
+**Who may call**: `requires_login` applies in app mode; non-app mode uses the pass-through decorator (`app.py:59-75`, `app.py:90-93`).
 
 **Request**: no inputs are read by this handler (`app.py:90-93`).
 
@@ -52,7 +52,7 @@ sequenceDiagram
 
 Handler: [`get_config`](../../monitor-app/app.md#get_config). Source: `app.py:96-105` <!-- code: c28f4fa818aa -->
 
-**Who may call**: decorated with `requires_login` (`app.py:96-97`). The UI loads configuration initially and on reconnect (`static/js/app.js:517-521`, `static/js/app.js:690-692`).
+**Who may call**: `requires_login` applies in app mode; non-app mode uses the pass-through decorator (`app.py:59-75`, `app.py:96-97`). The UI loads configuration initially and on reconnect (`static/js/app.js:517-521`, `static/js/app.js:690-692`).
 
 **Request**: no inputs are read by the handler (`app.py:98-105`).
 
@@ -83,7 +83,7 @@ sequenceDiagram
 
 Handler: [`get_static_info`](../../monitor-app/app.md#get_static_info). Source: `app.py:108-117` <!-- code: dcdab8e49b91 -->
 
-**Who may call**: `requires_login` applies; absent a truthy `encrypted` query value, only `request.remote_addr == '127.0.0.1'` receives data (`app.py:108-117`). The app polls remote hosts through `_get_remote_data` (`app.py:393-396`).
+**Who may call**: `requires_login` applies in app mode; non-app mode uses the pass-through decorator. Independently, absent a truthy `encrypted` query value, only `request.remote_addr == '127.0.0.1'` receives data (`app.py:59-75`, `app.py:108-117`). The app polls remote hosts through `_get_remote_data` (`app.py:393-396`).
 
 **Request**
 
@@ -130,7 +130,7 @@ sequenceDiagram
 
 Handler: [`get_status`](../../monitor-app/app.md#get_status). Source: `app.py:120-129` <!-- code: 6c8f4b17aee6 -->
 
-**Who may call**: `requires_login` applies; an unencrypted response requires the loopback address (`app.py:120-129`). Remote app-mode polling calls this route (`app.py:388-390`).
+**Who may call**: `requires_login` applies in app mode; non-app mode uses the pass-through decorator. An unencrypted response also requires the loopback address (`app.py:59-75`, `app.py:120-129`). Remote app-mode polling calls this route (`app.py:388-390`).
 
 **Request**
 
@@ -177,7 +177,7 @@ sequenceDiagram
 
 Handler: [`get_full_status`](../../monitor-app/app.md#get_full_status). Source: `app.py:132-141` <!-- code: 09316e472a15 -->
 
-**Who may call**: `requires_login` applies; an unencrypted response requires the loopback address (`app.py:132-141`). App-mode polling uses this route for hosts with room subscribers (`app.py:376-381`).
+**Who may call**: `requires_login` applies in app mode; non-app mode uses the pass-through decorator. An unencrypted response also requires the loopback address (`app.py:59-75`, `app.py:132-141`). App-mode polling uses this route for hosts with room subscribers (`app.py:376-381`).
 
 **Request**
 
@@ -224,7 +224,7 @@ sequenceDiagram
 
 Handler: [`check_update`](../../monitor-app/app.md#check_update). Source: `app.py:144-154` <!-- code: 14279f4a4033 -->
 
-**Who may call**: decorated with `requires_login` (`app.py:144-145`); the UI requests it before updating (`static/js/app.js:390-403`).
+**Who may call**: `requires_login` applies in app mode; non-app mode uses the pass-through decorator (`app.py:59-75`, `app.py:144-145`); the UI requests it before updating (`static/js/app.js:390-403`).
 
 **Request**: no handler inputs (`app.py:146-154`). **Processing**: see [`check_update`](../../monitor-app/app.md#check_update). **Data**: reads repository and runtime labels (`app.py:147-150`, `app.py:320-325`). **Outbound**: `repository.fetch` invokes a fetch subprocess (`repository.py:8-11`).
 
@@ -264,7 +264,7 @@ sequenceDiagram
 
 Handler: [`self_update`](../../monitor-app/app.md#self_update). Source: `app.py:157-174` <!-- code: 48f963a3fb3d -->
 
-**Who may call**: decorated with `requires_login` (`app.py:157-158`); UI calls it after confirmation (`static/js/app.js:399-403`), and the socket update handler calls the remote route (`app.py:261-275`).
+**Who may call**: `requires_login` applies in app mode; non-app mode uses the pass-through decorator (`app.py:59-75`, `app.py:157-158`); UI calls it after confirmation (`static/js/app.js:399-403`), and the socket update handler calls the remote route (`app.py:261-275`).
 
 **Request**: no handler inputs (`app.py:159-174`). **Processing**: see [`self_update`](../../monitor-app/app.md#self_update). **Data**: reads labels; may pull the repository and schedule restart (`app.py:162-168`). **Outbound**: `repository.fetch`, optionally `repository.pull`, and background `_restart` (`app.py:162-168`, `app.py:320-331`).
 
