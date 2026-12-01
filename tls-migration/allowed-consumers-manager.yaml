@@ -1,0 +1,13 @@
+producer: manager
+trust_domain: local.invalid   # local: the placeholder is accepted; sign-csr.sh refuses it outside local
+consumers:
+  - id: monitor
+    owner: repository owner (@vishalc412)
+    contact: repository owner
+    cadence: continuous       # on demand (update or self restart); proposed, owner to confirm
+    added: 2026-12-01
+  - id: operator
+    owner: repository owner (@vishalc412)
+    contact: repository owner
+    cadence: monthly          # proposed, owner to confirm; a command-line client, not a browser (open item 2)
+    added: 2026-12-01

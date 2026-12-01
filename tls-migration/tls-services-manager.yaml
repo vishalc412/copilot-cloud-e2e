@@ -1,0 +1,54 @@
+# Run 2 of 2 (draft, not read by check.sh): producer manager (HTTP-005, HTTP-007). Copy over tls-services.yaml after run 1 is reported.
+environment: local
+role: both
+migrator_model: copilot-coding-agent   # the model id is not shown to this session: the owner fills it in before E0
+in_scope_hosts:
+  - localhost
+  - 127.0.0.1
+  - "%s"               # address built at run time: app.py:439 (node) and app.py:331 (manager)
+  - "{manager.host}"   # the same call, as written in codebase-analysis
+out_of_scope:
+  - host: github.com
+    reason: licence and documentation links in vendored static/css and static/js files, not requests
+  - host: www.semantic-ui.com
+    reason: licence comment in vendored static/css/semantic.min.css and static/js/semantic.min.js
+  - host: momentjs.com
+    reason: comment and URL text inside the vendored static/js/moment.min.js
+  - host: angularjs.org
+    reason: licence comment in the vendored angular bundles
+  - host: errors.angularjs.org
+    reason: error-message link text inside the vendored static/js/angular.min.js
+  - host: blogs.msdn.com
+    reason: comment text inside a vendored bundle
+  - file: https-migration/http-discovery.md
+    reason: discovery report, documentation only
+  - file: codebase-analysis
+    reason: generated analysis documents, not deployed
+  - file: oauth.config.example.json
+    reason: HTTP-008 is not approved for this run; the OAuth provider owns it
+producer:
+  name: manager
+  stage: 1
+  pattern: in-process
+  config_files: [config_app.json]
+  profiles: []
+  allowlist: tls-migration/allowed-consumers-manager.yaml
+  access_log: tls-migration/evidence/manager-access.log
+consumer:
+  pattern: in-process
+  live_verify:
+    - kit: tls-migration/kits/kit-manager-for-monitor
+      cert: tls-migration/kits/kit-manager-for-monitor/client.crt
+      key: $TLS_PRIVATE_DIR/local/manager/monitor/client.key
+cert_plan: tls-migration/local/certs-to-check.yaml
+probe_plan: tls-migration/probe-plan.yaml
+evidence:
+  inventory: tls-migration/evidence/inventory.json
+  tests: [build/test-results]
+  certs: tls-migration/evidence/certs.json
+  probes: tls-migration/evidence/probes.json
+  readiness: tls-migration/evidence/readiness.json
+  consumer_verify: [tls-migration/evidence/verify-result-monitor.json]
+kits: tls-migration/kits
+report: tls-migration/03-migration-summary.md
+exceptions: tls-migration/exceptions.yaml
