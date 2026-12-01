@@ -18,7 +18,7 @@ Components: all
 
 ## Next step
 
-Assembly is complete; the knowledge graph and analysis status are refreshed. Whole-repository verification in a separate session after this pull request is merged is next.
+The seven corrections from the whole verification report have been applied. An independent re-check of the flagged and changed statements is next, in a separate session.
 
 ## Sweep
 
@@ -64,12 +64,14 @@ The first-party matches describe HTTP and OAuth integration, REST requests, Sock
 
 ## Quality gate
 
-1. **Coverage:** PASS at deep depth: 28/28 source files with a page, 243/243 symbols, 70/70 full function cards, 10/10 HTTP routes with endpoint cards and 2,308/2,308 citations. The coverage gate reports 13 route matches because it also matches 3 UI-route strings in excluded minified vendor files (`static/js/semantic.min.js:11` twice; `static/js/socket.io.min.js:6`). The inventory separately records 36 entries classified as source; the coverage gate's source-file count is the subset it requires to have pages. The latest list has 38 mark-sweep candidates: 30 previously reviewed candidates, the authentication-mode candidate, and seven repeated route labels; all are source-supported by their citations.
-2. **Depth audit:** PASS. The largest source files and their cards were reviewed for branch, value, field, call and error-path coverage; `loggers.py` and `repository.py` were also spot-checked. No further card or route defects were identified.
+1. **Coverage:** PASS at deep depth: 28/28 source files with a page, 243/243 symbols, 70/70 full function cards, 10/10 HTTP routes with endpoint cards and 2,360/2,360 citations. The coverage gate reports 13 route matches because it also matches 3 UI-route strings in excluded minified vendor files (`static/js/semantic.min.js:11` twice; `static/js/socket.io.min.js:6`). The inventory separately records 36 entries classified as source; the coverage gate's source-file count is the subset it requires to have pages. The 42 mark-sweep candidates comprise 38 previously reviewed candidates and four source-supported conditions in the revised cards.
+2. **Depth audit:** The whole verification found five Partial cards despite the prior author audit. This revision reopened and expanded those five cards for branches, fields, errors and outputs; the additions await an independent re-check.
 3. **Reader test:** PASS; all 15 answers above name the analysis page or source evidence used.
 4. **Diagrams:** PASS by static pre-flight: 44 diagrams, five mind maps, maximum 19 flowchart nodes and 38 mind-map leaves. Required deployment, pipeline, data-model and lifecycle diagrams do not apply because the repository defines no corresponding manifests, schema or code-managed lifecycle. No Mermaid renderer was installed, so diagrams were not rendered.
 5. **Evidence and safety:** PASS for the every-tenth citation sample, business-rule rows, HLD diagram evidence and outbound integrations. Platform-name search found only two `.github/workflows` absence claims, both tied to the recorded search. Assistant-addressed text hits and their review are in [`run-notes.md`](run-notes.md); coverage reported no multi-range citations, self-citations, machine paths or unresolved citations.
-6. **Knowledge base:** Rebuilt after the latest page changes: 401 nodes, 789 edges and 399 chunks. Four unresolved calls remain (`acl.init`, `acl.rt.get_device_count`, `Exception.__new__`, and the vendored dictionary string conversion); none is a front-matter mismatch (`run-notes.md`, Whole-system quality gate).
+6. **Knowledge base:** Rebuilt after the latest page changes: 401 nodes, 789 edges and 400 chunks. Four unresolved calls remain (`acl.init`, `acl.rt.get_device_count`, `Exception.__new__`, and the vendored dictionary string conversion); none is a front-matter mismatch (`run-notes.md`, Whole-system quality gate).
+
+Revision audit: the two modified LLD pages have unchanged diagrams; the revised cards were compared with their complete source ranges, including the branches and newly cited evidence. The readme exclusion is supported by the two readmes. No application or tests were run. These author checks are not independent verification.
 
 <!-- cites README.md@8b2300fe8aef7725e461377eb562e0786c842199 -->
 

@@ -1,5 +1,21 @@
 # Revision log
 
+Applied from verification-report.md, fingerprint 5beb1a84a00d6d58, of 2026-12-01, verdict PASS AFTER CORRECTIONS.
+
+| Item | Location | What was done | Old wording | Code re-opened | Agrees with the report? |
+| --- | --- | --- | --- | --- | --- |
+| V-001 | `ledger/not-documented.md` | Identified the test-repository and upstream readmes separately. | "Upstream project readme; product documentation is not source behavior" | `README.md:1-9`, `README.upstream.md:3-7` | Yes |
+| V-002 | `lld/node-collector/collector.md`, `run-notes.md` | Removed the inference mark from the positive-total branch and corrected the earlier gate note. | "inferred from the positive-total branch" | `collector.py:140-141`, `collector.py:193-196` | Yes |
+| V-003 | `lld/node-collector/collector.md` | Added device fields, the brand fallback branch, output, side effects and propagating errors to the static-info card. | none | `collector.py:135-217` | Yes |
+| V-004 | `lld/node-collector/collector.md` | Expanded process and returned fields and added output, side effects and errors to the psutil full-status card. | none | `collector.py:318-421` | Yes |
+| V-005 | `lld/node-collector/collector.md` | Added the unguarded PID lookup and KeyError, GPU memory formula, sorting fallback, output and errors to the NVML full-status card. | none | `collector.py:443-499` | Yes |
+| V-006 | `lld/web-frontend/static__js__app.js.md` | Added complete branches, ordered pseudo-code, output and errors for `process_info_message`. The report's evidence range refers to a different function; used the requested corrected range. | none | `static/js/app.js:98-164` | Yes, except the report's evidence range |
+| V-007 | `lld/web-frontend/static__js__app.js.md` | Added the complete initializer's branches, callbacks, loops, error paths, output and ordered pseudo-code. | none | `static/js/app.js:453-687`, `static/js/app.js:347-350` | Yes |
+
+## Current round summary
+
+The five Partial cards now include pseudo-code, branches and errors, and outputs. No questions were closed. The corrected and added statements await independent re-check; no report item was deliberately left unapplied.
+
 Applied from verification-report.md, fingerprint cb42008a833be1d5, of 2026-12-01, verdict FAIL.
 
 | Item | Location | What was done | Old wording | Code re-opened | Agrees with the report? |

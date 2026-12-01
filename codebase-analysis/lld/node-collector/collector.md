@@ -256,7 +256,7 @@ Source: `collector.py:135-217` <!-- code: 5dc2e82bb127 -->
 **Steps**
 1. Read memory and swap, enumerate disks, skip CD-ROM and loop devices, group mount points by device and retain name and filesystem type (`collector.py:136-157`).
 2. Create private disk state. For each device read usage at its first mount point; classify Linux `/` as system and `/boot/efi` as boot, Windows `C:\` as system, and remaining devices as others. Sum other-device totals (`collector.py:158-192`).
-3. Represent others as a total only when the sum is positive (inferred from the positive-total branch). Save CPU counts and brand, memory/swap totals, classified disk totals, sorted devices and boot time in public inventory (`collector.py:193-217`).
+3. Represent others as a total only when the sum is positive; otherwise leave it `None` (`collector.py:140-141`, `collector.py:193-196`). Save CPU counts and brand, memory/swap totals, classified disk totals, sorted devices and boot time in public inventory (`collector.py:197-217`).
 
 **Pseudo-code**
 ```text
@@ -268,7 +268,7 @@ for each device:
   read first mount usage
   categorize by platform and mount point, accumulate other total
   retain total
-if other total positive: create other total record
+if other total positive: create other total record; otherwise retain None
 save CPU, memory, swap, disk and boot time inventory
 ```
 
@@ -286,6 +286,11 @@ save CPU, memory, swap, disk and boot time inventory
 | `collector.py:179` | elif | Windows | Use Windows mount classification; other platforms mark others. |
 | `collector.py:180` | if | Mounts contain `C:\` | Mark system; otherwise other. |
 | `collector.py:193` | if | Other total positive | Produce aggregate, otherwise retain `None`. |
+| `collector.py:202` | or | CPU brand is falsy | Use `brand_raw`; otherwise use `brand`. |
+
+**Output and side effects**: Returns `None` implicitly. Private disk state contains `partitions`, `others`, and any classified `system` and `boot` devices; each device has `name`, `fstype`, `mount_points`, `category` and `total`. Public inventory receives CPU `count`, `cores`, `brand`, memory and swap `total`, disk category totals and name-sorted `partitions`, and `boot_time` (`collector.py:148-161`, `collector.py:163-217`).
+
+**Errors**: There is no local exception handler; errors from the psutil, platform or CPU-info calls propagate (`collector.py:135-217`).
 
 ### `_update_nvml_static_info`
 
@@ -379,7 +384,7 @@ Source: `collector.py:318-421` <!-- code: bb1f428a8465 -->
 
 **Steps**
 1. Collect each partition's free, used and percent values, and derive system, boot and aggregate other percentages (`collector.py:319-346`).
-2. Under the process lock, clear and repopulate the process cache with selected process attributes; convert CPU times and memory fields and round percentages (`collector.py:348-364`).
+2. Under the process lock, clear and repopulate the process cache by PID with `pid`, `name`, `username`, `cmdline`, `ppid`, `status`, `cpu_times`, `cpu_percent`, `memory_info` and `memory_percent`. Replace CPU times with a rounded user-plus-system `total`, memory info with `rss`, `vms` and optional `shared`, and round memory percent to one decimal (`collector.py:348-364`).
 3. Select up to 30 processes with positive CPU or memory percentage, sorted descending; construct memory usage and, on Linux, buffers and cached values and percentages (`collector.py:365-383`).
 4. Return basic CPU, memory and disk values and full per-CPU, memory, swap, partition and logged-in user data (`collector.py:385-421`).
 
@@ -388,7 +393,8 @@ Source: `collector.py:318-421` <!-- code: bb1f428a8465 -->
 read memory and swap
 for each partition: record usage, categorize system, boot or other
 if other total > 0: calculate aggregate percentage
-under lock: replace process cache with normalized process attributes
+under lock: clear cache; for each process normalize CPU times, rss/vms,
+  optional shared and memory percent, then store by pid
 select top 30 positive CPU and memory processes
 build memory status; on Linux include buffers and cache
 return basic status and full CPU, memory, swap, disks and users
@@ -403,7 +409,13 @@ return basic status and full CPU, memory, swap, disks and users
 | `collector.py:343` | if | Other total positive | Calculate percentage, else leave `None`. |
 | `collector.py:350` | loop | Each process | Normalize and cache attributes. |
 | `collector.py:360` | if | Memory info has `shared` | Include shared bytes. |
+| `collector.py:365-366` | filter | CPU percent positive | Include in descending CPU list, capped at 30; exclude otherwise. |
+| `collector.py:367-368` | filter | Memory percent positive | Include in descending memory list, capped at 30; exclude otherwise. |
 | `collector.py:379` | if | Linux | Include buffers and cached values. |
+
+**Output and side effects**: Returns `basic` CPU and memory percentages and disk category percentages, and `full` per-CPU percentages and top CPU processes, memory `available`, `used`, `free`, `used_percent`, `free_percent` and top processes, swap `free` and `percent`, partition `free`, `used`, `percent`, and user `name`, `terminal`, `host`, `started`, `pid`. Linux adds memory `buffers`, `cached` and their percentages. It replaces the shared process cache (`collector.py:329-364`, `collector.py:370-421`).
+
+**Errors**: No exception is caught here; lookup, library and arithmetic errors propagate, including division by zero if `vm.total` is zero (`collector.py:329-421`).
 
 ### `_get_status_nvml`
 
@@ -441,16 +453,18 @@ Source: `collector.py:443-499` <!-- code: 85a95d74b994 -->
 | Calls | NVML utilization, memory, processes, fan, temperature, performance and power functions |
 
 **Steps**
-1. For each GPU handle, collect utilization, memory and compute process data and construct a basic entry (`collector.py:444-456`).
-2. Under the process lock, retrieve each process by PID from the host cache, attach GPU memory, and sort descending by GPU memory with `None` treated as zero (`collector.py:457-463`).
+1. For each GPU handle, collect GPU and memory utilization, memory and compute process data; the basic entry's memory percentage is `int(1000.0 * used / total) / 10.0` and its `processes` is the count (`collector.py:444-456`).
+2. Under the process lock, retrieve each process by PID from the host cache without a guard, attach GPU memory, and sort descending by GPU memory with falsy values treated as zero; a missing PID raises `KeyError` (`collector.py:457-463`).
 3. Build the full entry with free and used memory and processes. Try fan speed, temperature, performance state and power usage/limit separately, omitting a field when its call raises `NVMLError_NotSupported` (`collector.py:464-490`).
 4. Return basic and full device lists (`collector.py:491-499`).
 
 **Pseudo-code**
 ```text
 for each GPU handle:
-  collect utilization, memory, processes and basic entry
-  under lock: attach GPU memory to cached processes
+  collect utilization, memory and processes
+  append basic utilization, int(1000.0 * used / total) / 10.0 and process count
+  under lock: for each process look up PID (missing raises KeyError)
+    attach gpu_memory and append cached process
   sort processes by GPU memory descending
   build full entry with memory and processes
   independently try fan, temperature, performance and power
@@ -463,10 +477,16 @@ return basic and full devices
 | --- | --- | --- | --- |
 | `collector.py:446` | loop | Each GPU handle | Build basic and full entries. |
 | `collector.py:459` | loop | Each GPU process | Attach GPU memory to cached PID. |
+| `collector.py:460` | error | PID absent from process cache | Unguarded lookup raises `KeyError`. |
+| `collector.py:463` | or | GPU memory is falsy | Sort using zero; otherwise use GPU memory. |
 | `collector.py:473` | except | Fan speed unsupported | Omit fan speed. |
 | `collector.py:477` | except | Temperature unsupported | Omit temperature. |
 | `collector.py:481` | except | Performance state unsupported | Omit performance. |
 | `collector.py:488` | except | Power unsupported | Omit power. |
+
+**Output and side effects**: Returns `basic.devices` with utilization, memory percentage and process count, and `full.devices` with memory free/used, sorted process list and supported optional metrics; cached process records are mutated with `gpu_memory` (`collector.py:450-499`).
+
+**Errors**: `NVMLError_NotSupported` is swallowed separately for each optional metric; missing cached PIDs raise `KeyError`, zero memory total can raise `ZeroDivisionError`, and other errors are not caught here (`collector.py:450-488`).
 
 ### `_get_status_acl`
 

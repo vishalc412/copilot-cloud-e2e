@@ -12,7 +12,7 @@ The matches were reviewed as repository/product or vendor text, not instructions
 
 ## Whole-system quality gate
 
-- The deep coverage gate passed. Its final 30 mark-sweep candidates were source-supported; the two prior candidates based on same-process architecture and positive-total disk handling were marked inferred after reopening their source.
+- The deep coverage gate passed. Its final 30 mark-sweep candidates were source-supported; same-process architecture was marked inferred. The positive-total disk branch was later corrected to a direct statement after reopening its source (`collector.py:193-196`).
 - The integration evidence review corrected the remote caller/authentication boundary, endpoint paths and encrypted-query distinction, timeout/retry wording, browser restart authentication wording, manager listener binding and manager response tuple description. Every change is limited to analysis pages and is source-cited.
 - The 10th-row citation sample, component business-rule rows, HLD diagram evidence and HLD outbound table were reviewed; no unsupported citation was found.
 - Diagram pre-flight checked 44 diagrams and found no static syntax issues. There is no installed Mermaid renderer, so rendering was not performed. The large monitor-app call graph was split into four smaller, functional graphs.
@@ -24,8 +24,20 @@ The matches were reviewed as repository/product or vendor text, not instructions
 
 The 16 most recent completed Actions runs were successful. No failed run was present to inspect.
 
+
+
+
+## Whole verification revision
+
+- V-006 uses `static/js/app.js:98-164`, the actual `process_info_message` range; the report's range is in the next function. The user supplied the corrected range.
+- The five revised cards and added statements remain unverified; the verification report is unchanged and the re-check belongs in a separate session.
+
 <!-- cites README.md@8b2300fe8aef7725e461377eb562e0786c842199 -->
 
+<!-- cites collector.py@514f64300dad6e4590f02b7fe62df6de66da6cb1 -->
+
 <!-- cites static/css/semantic.min.css@66cec4045dec249500ad7452325ee7bd20bac532 -->
+
+<!-- cites static/js/app.js@8eda678b61802d475d69d150b02c62d2b9b7447f -->
 
 <!-- cites static/js/semantic.min.js@7efd12e18de2f755462cf80d71dd902f9c0a996b -->
