@@ -63,7 +63,14 @@ RECHECK_LINE = re.compile(r"After corrections:[^\n]{0,300}?\b(\d{1,6})[ \t]{1,10
 ACCURACY_ROW = re.compile(r"^\|[ \t]*Accuracy[^|\n]{0,200}\|[ \t]*(\d{1,3}(?:\.\d{1,6})?)[ \t]*%", re.M | re.I)
 RECHECK_MIN_ACCURACY = 95.0  # a re-check judges a bounded list: only after a round as accurate as a PASS needs
 REPORT_FILE = re.compile(r"^verification-report[\w.-]*\.md$")
-RECHECK_OF_ROW = re.compile(r"^\|[ \t]*Re-check of[ \t]*\|[ \t]*`?([^|`\s][^|`\n]{0,200}?)`?[ \t]*\|[ \t]*$", re.M | re.I)
+# The earlier report's file name, backticked or plain; a backticked name may carry a short note after it, such as
+# "(PASS AFTER CORRECTIONS, accuracy 100.0%)" (live Copilot run, 1 Dec 2026). Every quantifier stays bounded (M2).
+RECHECK_OF_ROW = re.compile(r"^\|[ \t]*Re-check of[ \t]*\|[ \t]*(?:`([^`|\n]{1,200})`[^|\n]{0,200}?|([^|`\s][^|`\n]{0,200}?))"
+                            r"[ \t]*\|[ \t]*$", re.M | re.I)
+
+
+def recheck_of_name(match) -> str:
+    return (match.group(1) or match.group(2) or "").strip()
 # A report larger than this, or with a longer line, is not read at all: its verdict is UNREADABLE.
 MAX_REPORT_CHARS = 4 * 1024 * 1024
 MAX_REPORT_LINE = 100000
@@ -254,7 +261,7 @@ def base_accuracy(report_path, depth=0):
     own = min(found) if found else None
     base = RECHECK_OF_ROW.search(visible)
     if base and RECHECK_LINE.search(visible):
-        name = base.group(1).strip()
+        name = recheck_of_name(base)
         nxt = safe_report(os.path.dirname(report_path), name) if REPORT_FILE.match(os.path.basename(name)) else None
         older = base_accuracy(nxt, depth + 1) if nxt else None
         if older is None:
