@@ -1,0 +1,38 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "secret": "ChangeThis"
+  },
+  "manager": {
+    "host": "localhost",
+    "port": 6999,
+    "mode": "self"
+  },
+  "security": {
+    "secret": "secretsecretsecretsecretsecretse"
+  },
+  "node_client": {
+    "scheme": "https",
+    "tls_ca": "tls-migration/local/certs/server-ca.crt",
+    "tls_cert": "tls-migration/local/certs/node-monitor.crt",
+    "tls_key": "$TLS_PRIVATE_DIR/local/node/monitor/client.key"
+  },
+  "monitor": {
+    "mode": "app",
+    "site_name": "My Clusters",
+    "interval": 3,
+    "host_groups": [
+      {
+        "name": "Local",
+        "hosts": [
+          {
+            "name": "node",
+            "address": "localhost",
+            "api_port": 18443
+          }
+        ]
+      }
+    ]
+  }
+}

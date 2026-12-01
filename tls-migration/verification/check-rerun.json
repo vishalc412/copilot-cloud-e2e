@@ -1,0 +1,286 @@
+{
+  "tool": "check.sh",
+  "version": "2.8.3",
+  "generated_at": "2026-12-01T11:56:24Z",
+  "repo": ".",
+  "role": "both",
+  "environment": "local",
+  "stage": 6,
+  "mode": "recorded",
+  "result": "fail",
+  "counts": {
+    "pass": 13,
+    "fail": 1,
+    "not run": 1,
+    "not applicable": 1
+  },
+  "exceptions": 0,
+  "signed_off": 0,
+  "checks": [
+    {
+      "id": "E0",
+      "title": "The run's manifest (tls-services.yaml) exists and names role, environment, stage and migrating model",
+      "result": "pass",
+      "detail": "role both, environment local",
+      "evidence": []
+    },
+    {
+      "id": "E1",
+      "title": "The services' own tests pass, and ran after the last code change",
+      "result": "pass",
+      "detail": "60 tests ran and passed (0 skipped, not counted)",
+      "evidence": [
+        "the reports' counts are read as written; the XML itself is not verified"
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "No plain http:// to an in-scope endpoint left, except those in exceptions.yaml",
+      "result": "fail",
+      "detail": "3 plain http:// finding(s) for in-scope endpoints outside exceptions.yaml; HTTP calls only: not covered: gRPC, Kafka, JDBC, AMQP, Redis, WebSocket, MongoDB, MQTT",
+      "evidence": [
+        "app.py:385 repo text \u00abhttp://%s:%d/restart\u00bb  (the host is filled in at run time: cannot be told from an in-scope endpoint)",
+        "oauth.config.example.json:8 repo text \u00abhttp://localhost:8077\u00bb",
+        "oauth.config.example.json:21 repo text \u00abhttp://localhost:8999\u00bb",
+        "static/css/semantic.min.css:4 repo text \u00abhttp://www.semantic-ui.com/\u00bb",
+        "static/css/semantic.min.css:13 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:21 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:29 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:37 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:45 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:53 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:61 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:69 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:77 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:85 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:93 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:101 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:109 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:117 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:125 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:133 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:141 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:149 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:157 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:165 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:173 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:181 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:189 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:198 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:206 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:214 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:222 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:230 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:238 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:246 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:254 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:262 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:270 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:278 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:286 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:294 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:302 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:310 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:318 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:326 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:334 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:342 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:350 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/css/semantic.min.css:358 repo text \u00abhttp://github.com/semantic-org/semantic-ui/\u00bb",
+        "static/js/angular-route.min.js:3 repo text \u00abhttp://angularjs.org\u00bb",
+        "static/js/angular.min.js:3 repo text \u00abhttp://angularjs.org\u00bb",
+        "static/js/angular.min.js:6 repo text \u00abhttp://errors.angularjs.org/1.6.5/\u00bb",
+        "static/js/moment.min.js:1 repo text \u00abhttp://momentjs.com/guides/#/warnings/define-locale/\u00bb",
+        "static/js/moment.min.js:1 repo text \u00abhttp://momentjs.com/guides/#/warnings/js-date/\u00bb",
+        "static/js/moment.min.js:1 repo text \u00abhttp://momentjs.com/guides/#/warnings/min-max/\u00bb",
+        "static/js/moment.min.js:1 repo text \u00abhttp://momentjs.com/guides/#/warnings/min-max/\u00bb",
+        "static/js/moment.min.js:1 repo text \u00abhttp://momentjs.com/guides/#/warnings/add-inverted-param/\u00bb",
+        "static/js/moment.min.js:1 repo text \u00abhttp://momentjs.com/guides/#/warnings/zone/\u00bb",
+        "static/js/moment.min.js:1 repo text \u00abhttp://momentjs.com/guides/#/warnings/dst-shifted/\u00bb",
+        "static/js/semantic.min.js:4 repo text \u00abhttp://www.semantic-ui.com/\u00bb",
+        "static/js/socket.io.min.js.map:1 repo text \u00abhttp://blogs.msdn.com/b/ieinternals/archive/2010/05/13/xdomainrequest-restrictions-limitat\u2026\u00bb"
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "No known way of switching certificate checking off is in the code or config",
+      "result": "pass",
+      "detail": "none of the known patterns (trust-all, hostname check off, verify=False, -k and the like) found; pattern matching cannot prove checking is on, the verification judge reads the code",
+      "evidence": []
+    },
+    {
+      "id": "E4",
+      "title": "No private key or key store in the repository",
+      "result": "pass",
+      "detail": "no key files, key stores or encoded PRIVATE KEY blocks anywhere but .git: dependency folders, build output, archives and tls-migration/ included",
+      "evidence": []
+    },
+    {
+      "id": "E5",
+      "title": "Every certificate is right for its role (re-checked from the files)",
+      "result": "pass",
+      "detail": "2 certificate(s) re-checked: usage, names (every in-scope name), chain, validity, key",
+      "evidence": [
+        "limits: more than 7 day(s) left, lifetime at most 90 (server) / 90 (client) days, from the toolkit's defaults; the plan can be stricter, not looser"
+      ]
+    },
+    {
+      "id": "E6",
+      "title": "Live probes pass, refusals included (results re-derived from what was observed)",
+      "result": "pass",
+      "detail": "recorded probes.json: 8 probes for stage 6, all as required",
+      "evidence": [
+        "P1 pass: HTTP 200",
+        "P2 pass: refused by TLS (curl exit 56)",
+        "P3 pass: refused by TLS (curl exit 55)",
+        "P4 pass: HTTP 403",
+        "P5 pass: server refused the handshake",
+        "P6 pass: server refused the handshake",
+        "P7 pass: plain HTTP port closed (ports tried: 8077, 8080, 8999)",
+        "P9 pass: TLSv1.3, issuer local-dev-server-ca"
+      ]
+    },
+    {
+      "id": "E7",
+      "title": "Trust stores hold only the planned CA, and each service is configured to trust its planned store",
+      "result": "pass",
+      "detail": "2 trust store(s) hold exactly the planned CA, by name and fingerprint, and every planned certificate they vouch for verifies against them the way a runtime does; 0 configured trust setting(s) point at the planned store for their side",
+      "evidence": []
+    },
+    {
+      "id": "E8",
+      "title": "Client certificates required / HTTP closed only with every consumer ready, or a sign-off",
+      "result": "pass",
+      "detail": "every consumer seen on mutual TLS",
+      "evidence": [
+        "monitor: ready (seen on mutual TLS with its own certificate)",
+        "plain-HTTP calls in window: 0",
+        "HTTPS calls without a client certificate in window: 0",
+        "observation window: 0 day(s); the log is a file in the repository, read as written",
+        "log lines with the access marker that are not an exact access record (rejected, never read): 0"
+      ]
+    },
+    {
+      "id": "E9",
+      "title": "Consumer kits are complete, untampered, and hold no key or key bundle",
+      "result": "not applicable",
+      "detail": "local run: consumers took their certificates from local-tls-up.sh",
+      "evidence": []
+    },
+    {
+      "id": "E10",
+      "title": "No local-dev CA in shared config, code or kits (by name, fingerprint or parsed certificate)",
+      "result": "pass",
+      "detail": "local-dev CAs appear only in local-only files",
+      "evidence": []
+    },
+    {
+      "id": "E11",
+      "title": "The summary report matches the evidence",
+      "result": "pass",
+      "detail": "1 migrated row(s) each cite passing evidence from the recorded probes as E6 re-derived them, for the endpoint it names; statistics, percentages and warnings add up",
+      "evidence": []
+    },
+    {
+      "id": "E12",
+      "title": "The services' configuration, with profiles and deployment overrides: the producer matches its stage, each consumer's client has a key store",
+      "result": "not run",
+      "detail": "stack python, stage 6: TLS_ALLOWLIST_ENFORCE=true, TLS_CLIENT_AUTH=need, TLS_LEGACY_HTTP_ENABLED=false in every file that sets them (3 assignment(s)); consumers: .: stack not read (python): it calls an in-scope host and E12 reads Spring Boot only; check its client certificate and trust by hand (references/python.md)",
+      "evidence": [
+        ".: stack not read (python): it calls an in-scope host and E12 reads Spring Boot only; check its client certificate and trust by hand (references/python.md)",
+        "stack python: read the stage variables TLS_CLIENT_AUTH, TLS_LEGACY_HTTP_ENABLED, TLS_ALLOWLIST_ENFORCE (references/python.md)",
+        "tls-migration/env/node.env:8: TLS_CLIENT_AUTH=need",
+        "tls-migration/env/node.env:9: TLS_LEGACY_HTTP_ENABLED=false",
+        "tls-migration/env/node.env:10: TLS_ALLOWLIST_ENFORCE=true",
+        "the code is held only to naming the variables; how it reads them (want/need, the plain listener, the allowlist filter) is the verification judge's to check"
+      ]
+    },
+    {
+      "id": "E13",
+      "title": "Every endpoint left on HTTP has a host, an owner, a reason and a future review date",
+      "result": "pass",
+      "detail": "0 exception(s), all complete",
+      "evidence": []
+    },
+    {
+      "id": "E14",
+      "title": "The producer cutover is finished (stage 6)",
+      "result": "pass",
+      "detail": "stage 6: client certificates required and plain HTTP closed",
+      "evidence": []
+    },
+    {
+      "id": "E15",
+      "title": "Every file that could change a verdict was read",
+      "result": "pass",
+      "detail": "nothing unreadable; 5 folder(s) or file(s) left out on purpose, each listed",
+      "evidence": [
+        ".github/skills/: an installed skill (it quotes the patterns): read by the key scan only",
+        "__pycache__/: dependency cache, editor state or installer backup: read by the key scan only",
+        "codebase-analysis/ (analyzing-a-codebase's pages, knowledge graph and ledger): another skill's record of the code before the change: E2 and E3 do not count it, the key scan reads it; refresh it with tracking-codebase-changes after the merge",
+        "https-migration/ (migrating-http-to-https's discovery, inventory, scans and summary): another skill's record of the HTTPS run: E2 and E3 do not count it, the key scan reads it",
+        "tls-migration/ (reports, plans, evidence): the run's own records: E2 and E3 read them field by field"
+      ]
+    }
+  ],
+  "skipped": {
+    "blocking": [],
+    "noted": [
+      {
+        "path": ".github/skills/",
+        "reason": "an installed skill (it quotes the patterns): read by the key scan only"
+      },
+      {
+        "path": "__pycache__/",
+        "reason": "dependency cache, editor state or installer backup: read by the key scan only"
+      },
+      {
+        "path": "codebase-analysis/ (analyzing-a-codebase's pages, knowledge graph and ledger)",
+        "reason": "another skill's record of the code before the change: E2 and E3 do not count it, the key scan reads it; refresh it with tracking-codebase-changes after the merge"
+      },
+      {
+        "path": "https-migration/ (migrating-http-to-https's discovery, inventory, scans and summary)",
+        "reason": "another skill's record of the HTTPS run: E2 and E3 do not count it, the key scan reads it"
+      },
+      {
+        "path": "tls-migration/ (reports, plans, evidence)",
+        "reason": "the run's own records: E2 and E3 read them field by field"
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "tls-migration/local/certs-to-check.yaml": "c6d85bb9e4aa1ab6ea94f8e6bfd21091334095e304a43d0bf6fad1e117e0a3e1",
+    "tls-migration/probe-plan.yaml": "a2bdaf5e213f1bd21a1b281834403191b0e3b91c9d55091cdb09da9c0f3ac52f",
+    "tls-migration/03-migration-summary.md": "53665a93de86d18cbd607b4a7a4c63d6d1d146913d5ea722806617f8e7c9a29e",
+    "tls-migration/exceptions.yaml": "8afd672eedaa4f879f8a10f889c2c11b149d384733ffcb4a237ec21a337e03ca",
+    "tls-migration/evidence/inventory.json": "ef4624ee0f64cf7251553b468e5a19a3331f9e7bcda7bcb300c46cccdc97e914",
+    "tls-migration/evidence/probes.json": "0952a6f54a080572826c7afc6ef5f64ce836223bea6e6a132ed430995126bcff",
+    "config_node.json": "e60051084a378c3dd6e3a00b705db79c9cd209fabc9ba345be08fa15f551e0ad",
+    "app.py": "7747ab2f22b51e791024e8d1529e53a2057826dbfb2144ca9dd77e2d4a99edd7",
+    "collector.py": "b25b06dd1af0c80024a03958e5c8ea23bd426e1b18fc65a8c0d55dcaef7066af",
+    "loggers.py": "e4c37dd2fd2822e1b8f6d1fefdcdd01f4b6a183df4cd8d722f16edd587b57567",
+    "manager.py": "26c840ea6bf9b65f29118614e59077a1e55ee09f6208335f83989c9f98d25957",
+    "pyacl.py": "eb99566113de79de57d2dcfc0fa0ebde76ba51be5cce5168fa64412830e9835a",
+    "pynvml.py": "655ce65a434d5f6d6ca19dfb7db468930e8e2642b07db8bbfd0b9747357558db",
+    "repository.py": "17c8a41e7ec1407d7eee33607ce7a02c742dfc8782c4f277e6e5a488587ca68b",
+    "requirements.txt": "b7ccb8af64070b12ce7a64f5ef4fdf808998af2215a82200eec5a827a5cf686c",
+    "static/js/activity-detector.js": "2de29abd64a70d8c57ec5e01ddade64033377907eae1c901f57ea399e3dd59a7",
+    "static/js/angular-route.min.js": "13a5ee6dc813e1aeb4d7defb6593f8630ff4502076fc4c7e05acecb7e251c355",
+    "static/js/angular.min.js": "cc1cb5976581021daf3c5f2b9e314c517ba3b1f90a8f26b4272e63eb22a3d3e4",
+    "static/js/app.js": "3f3021a470544aebfa71cf756c96dca3644d0a5a47cef82a6e619e04582dad4b",
+    "static/js/jquery.min.js": "160a426ff2894252cd7cebbdd6d6b7da8fcd319c65b70468f10b6690c45d02ef",
+    "static/js/moment.min.js": "0c42c23a0a15b19aa34fbf250c2ef3717f98169f8f123875936de604ca03070a",
+    "static/js/semantic.min.js": "44a3662fdfba8ffde307bd8e70883c390afdd418b83a014f9ca40e152d4ef9fa",
+    "static/js/socket.io.min.js": "875adc7b4c0258cc213ed534f0a0c083d3438b71f38ae9f7af59f7d610109316",
+    "static/js/ua-parser.min.js": "add554ae6eb172aacf9f78ba2b4bd7149c0ad84c4e5f424fee8aa0ac09d0e7ca",
+    "supervisor-conf-gen.py": "a49f80bb53eacb3f8bf6a688c78bcce8be7919d7086772e19330a4ed39fba78a",
+    "test_tls_support.py": "d08fee58dcfb77661935df35765fe157e87f8b54f6ceca26342c3418e636c84d",
+    "tls_support.py": "e5c403cd2c556017ba232b28720d554e1bbc967141feb01f8906350567c4dfb4",
+    "tls-migration/allowed-consumers.yaml": "955e164a3ff0764e3306e2739f61bd0c31fe6ed7878b97771d15a806df2d45f0",
+    "tls-migration/local/certs/node-server.crt": "0f8ec9c9f63b6613a75af71e21588a9dcde1fc2431ab71bbf7014f5d7d7a77fd",
+    "tls-migration/local/certs/node-monitor.crt": "33e3b7962c4b9978b5fb2ade1f8fba20ee715139610b22a8d024a8a989b7f4f5",
+    "tls-migration/local/certs/node-consumers-ca.crt": "f79196840dbfe0fcc5a43398f7aa7c39335b6f1ae40f323dbb93a67efd64d71f",
+    "tls-migration/local/certs/server-ca.crt": "f7ebac0ebe9ac7cbd5851e8282efaf767f7964be581d14c0eaba615c593e2031",
+    "tls-migration/tls-services.yaml": "8c5db5438ca3b341a3bde59f98a25f994d2cbde4c7ce074ff00faf06f148a8d2"
+  }
+}

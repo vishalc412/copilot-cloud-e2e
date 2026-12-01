@@ -85,7 +85,7 @@ import readiness  # noqa: E402
 import scan_rules  # noqa: E402
 import tlslib  # noqa: E402
 
-GATE_VERSION = "2.8.3"
+GATE_VERSION = "2.8.4"
 HERE = Path(__file__).resolve().parent
 TEST_PATH = re.compile(r"(^|/)(src/test|test|tests|__tests__|spec|testdata)/|[._-](test|spec)\.[a-z]+$|Tests?\.java$|IT\.java$")
 # Test SOURCE files only. A deployment descriptor called values-test.yaml, or

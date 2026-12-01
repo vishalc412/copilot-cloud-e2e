@@ -1,0 +1,5 @@
+# Monitor's own node client (tls_support.NodeClient, as app.py _get_remote_data) against the node at stage 6
+# run by the owner on the developer machine, 2026-12-01T12:08:46Z; driver: a script outside the repository that imports tls_support and makes app.py's call (session.get(url, timeout, **options))
+# config: config_app.local.json; node: config_node.local.json with tls-migration/env/node.env
+/api/status https://localhost:18443/api/status 200 options=allow_redirects,cert,verify
+/api/info https://localhost:18443/api/info 200 options=allow_redirects,cert,verify

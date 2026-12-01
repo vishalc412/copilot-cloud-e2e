@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="unittest" tests="60" failures="0" errors="0" skipped="0" time="0.013">
+<testsuite name="unittest" tests="107" failures="0" errors="0" skipped="0" time="0.048">
   <testcase classname="test_tls_support.AccessLineTest" name="test_exact_fields_in_order" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.AccessLineTest" name="test_no_certificate_and_plain_http" time="0.000">
@@ -20,9 +20,17 @@
   </testcase>
   <testcase classname="test_tls_support.AllowlistTest" name="test_the_planned_allowlist_of_this_run_lists_the_monitor" time="0.000">
   </testcase>
-  <testcase classname="test_tls_support.AppWiringTest" name="test_the_enforced_endpoints_are_the_routes_the_monitor_calls" time="0.003">
+  <testcase classname="test_tls_support.AppWiringTest" name="test_every_api_route_requires_login_self_restart_included" time="0.002">
+  </testcase>
+  <testcase classname="test_tls_support.AppWiringTest" name="test_the_config_file_can_be_named_by_the_environment" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.AppWiringTest" name="test_the_node_has_no_public_route_so_the_allowlist_covers_every_route" time="0.003">
   </testcase>
   <testcase classname="test_tls_support.AppWiringTest" name="test_the_node_polling_call_has_no_hard_coded_scheme_and_goes_through_the_client" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.AppWiringTest" name="test_the_socket_io_requests_are_gated_outside_the_flask_socketio_middleware" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.AppWiringTest" name="test_the_tls_path_settings_are_expanded_before_anything_reads_them" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.AppWiringTest" name="test_verification_is_not_switched_off_anywhere" time="0.000">
   </testcase>
@@ -36,11 +44,25 @@
   </testcase>
   <testcase classname="test_tls_support.CommonNameTest" name="test_single_cn" time="0.000">
   </testcase>
+  <testcase classname="test_tls_support.ConfigFilesTest" name="test_the_example_monitor_config_calls_its_nodes_over_https_with_its_certificate" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.ConfigFilesTest" name="test_the_example_monitor_config_refuses_to_start_without_its_files" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.ConfigFilesTest" name="test_the_example_node_config_names_keys_by_path_outside_the_repository" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.ConfigFilesTest" name="test_the_example_node_config_serves_tls_with_client_certificates_and_the_allowlist" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.ConfigFilesTest" name="test_the_local_configs_hold_no_certificate_or_key_only_paths" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.ConfigFilesTest" name="test_the_local_monitor_config_calls_the_local_node_over_https_with_the_monitor_certificate" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.ConfigFilesTest" name="test_the_local_node_config_points_at_the_local_certificates_and_the_key_outside_the_repository" time="0.000">
+  </testcase>
   <testcase classname="test_tls_support.DecideTest" name="test_a_certificate_with_no_usable_cn_is_refused" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.DecideTest" name="test_a_listed_consumer_is_served_when_enforcing" time="0.000">
   </testcase>
-  <testcase classname="test_tls_support.DecideTest" name="test_a_route_the_monitor_does_not_call_is_not_enforced" time="0.000">
+  <testcase classname="test_tls_support.DecideTest" name="test_a_public_route_is_not_enforced" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.DecideTest" name="test_an_empty_allowlist_allows_nobody" time="0.000">
   </testcase>
@@ -56,6 +78,24 @@
   </testcase>
   <testcase classname="test_tls_support.DecideTest" name="test_tls_without_a_certificate_is_served_while_wanted_and_answers_400_when_needed" time="0.000">
   </testcase>
+  <testcase classname="test_tls_support.ExpandPathsTest" name="test_a_config_with_no_tls_settings_is_left_alone" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.ExpandPathsTest" name="test_an_unset_variable_is_refused_not_left_in_the_path" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.ExpandPathsTest" name="test_variables_in_path_settings_are_expanded_from_the_given_environment" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.LauncherTest" name="test_a_stage_file_with_an_undocumented_word_stops_the_generator" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.LauncherTest" name="test_the_manager_reads_the_same_config_file_as_the_node" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.LauncherTest" name="test_the_manager_starts_the_node_with_the_stage_variables" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.LauncherTest" name="test_the_supervisor_config_of_the_manager_is_left_alone" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.LauncherTest" name="test_the_supervisor_config_of_the_node_carries_the_stage_variables" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.LauncherTest" name="test_without_a_stage_file_the_supervisor_config_has_no_environment_line_and_still_builds" time="0.000">
+  </testcase>
   <testcase classname="test_tls_support.ListenerPlanTest" name="test_a_certificate_without_a_tls_port_means_one_tls_listener_on_the_port" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.ListenerPlanTest" name="test_no_certificate_means_one_plain_listener_as_before" time="0.000">
@@ -66,7 +106,7 @@
   </testcase>
   <testcase classname="test_tls_support.NodeClientTest" name="test_a_blank_or_other_scheme_is_refused" time="0.002">
   </testcase>
-  <testcase classname="test_tls_support.NodeClientTest" name="test_a_host_can_move_to_https_while_the_others_stay_on_http" time="0.000">
+  <testcase classname="test_tls_support.NodeClientTest" name="test_a_host_can_name_https_explicitly" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.NodeClientTest" name="test_a_redirect_is_not_followed" time="0.000">
   </testcase>
@@ -74,23 +114,35 @@
   </testcase>
   <testcase classname="test_tls_support.NodeClientTest" name="test_https_without_ca_certificate_or_key_is_refused_at_start_up" time="0.000">
   </testcase>
-  <testcase classname="test_tls_support.NodeClientTest" name="test_the_default_is_the_old_behaviour_and_asks_nothing_of_the_client" time="0.000">
+  <testcase classname="test_tls_support.NodeClientTest" name="test_no_node_client_settings_means_refusing_to_start_never_plain_http" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.NodeClientTest" name="test_plain_http_to_a_node_is_refused_by_default_and_per_host" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.NodeClientTest" name="test_the_default_is_https_not_plain_http" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.NodeClientTest" name="test_verification_is_never_switched_off" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.NodeConfigTest" name="test_a_missing_access_log_path_is_warned_about" time="0.000">
   </testcase>
+  <testcase classname="test_tls_support.NodeConfigTest" name="test_a_node_without_a_certificate_refuses_to_start_whatever_the_stage_variables_say" time="0.000">
+  </testcase>
   <testcase classname="test_tls_support.NodeConfigTest" name="test_client_certificates_need_a_ca_bundle" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.NodeConfigTest" name="test_enforcing_needs_client_certificates_and_an_allowlist" time="0.000">
   </testcase>
-  <testcase classname="test_tls_support.NodeConfigTest" name="test_without_a_certificate_the_stage_variables_do_nothing_and_say_so" time="0.000">
+  <testcase classname="test_tls_support.NodeConfigTest" name="test_the_built_filter_protects_every_route" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.NodeConfigTest" name="test_unset_stage_variables_with_a_certificate_but_no_trust_or_allowlist_refuse_to_start" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.NodeConfigTest" name="test_unset_stage_variables_with_a_certificate_start_the_final_stage" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.NodeTlsTest" name="test_a_missing_allowlist_file_allows_nobody" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.NodeTlsTest" name="test_a_removed_line_takes_effect_on_the_next_request" time="0.001">
   </testcase>
   <testcase classname="test_tls_support.NodeTlsTest" name="test_a_required_certificate_that_is_missing_answers_400" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.NodeTlsTest" name="test_a_route_with_no_endpoint_is_protected_too" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.NodeTlsTest" name="test_a_server_that_reports_no_peer_is_logged_by_its_url_scheme_and_refused_when_enforcing" time="0.000">
   </testcase>
@@ -102,6 +154,10 @@
   </testcase>
   <testcase classname="test_tls_support.NodeTlsTest" name="test_log_only_mode_serves_everyone" time="0.000">
   </testcase>
+  <testcase classname="test_tls_support.NodeTlsTest" name="test_only_an_explicitly_listed_public_route_is_served_to_an_unlisted_caller" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.NodeTlsTest" name="test_the_allowlist_covers_every_route_not_only_the_ones_the_monitor_calls" time="0.001">
+  </testcase>
   <testcase classname="test_tls_support.NodeTlsTest" name="test_without_an_access_log_path_nothing_is_written" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.PeerIdentityTest" name="test_an_unreadable_certificate_is_unknown_not_absent" time="0.000">
@@ -112,12 +168,50 @@
   </testcase>
   <testcase classname="test_tls_support.PeerIdentityTest" name="test_tls_without_a_certificate" time="0.000">
   </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_a_caller_without_a_certificate_is_refused" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_a_listed_consumer_reaches_socket_io" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_a_path_that_only_starts_like_socket_io_is_not_socket_io" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_a_server_that_reports_no_peer_is_refused_when_enforcing" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_an_unlisted_certificate_is_refused_before_engine_io_sees_the_request" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_every_socket_io_request_is_logged_in_the_access_format_with_the_probe_tag" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_log_only_serves_an_unlisted_certificate_and_says_so" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_other_paths_pass_through_untouched_and_unlogged_for_flask_to_judge" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateTest" name="test_the_environment_is_passed_on_unchanged" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateWithFlaskSocketIoTest" name="test_a_listed_consumer_gets_an_engine_io_session" time="0.018">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateWithFlaskSocketIoTest" name="test_an_unlisted_certificate_gets_no_engine_io_session" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateWithFlaskSocketIoTest" name="test_no_certificate_gets_400_and_no_session" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.SocketIoGateWithFlaskSocketIoTest" name="test_the_same_request_without_the_gate_would_have_been_served" time="0.001">
+  </testcase>
+  <testcase classname="test_tls_support.StageEnvFileTest" name="test_a_missing_file_gives_nothing" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.StageEnvFileTest" name="test_reads_the_stage_variables_and_nothing_else" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.StageEnvFileTest" name="test_the_environment_wins_over_the_file" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.StageEnvFileTest" name="test_the_stage_file_of_this_run_is_what_the_launchers_load" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.StageSettingsTest" name="test_a_variable_that_is_written_still_decides_when_tls_is_configured" time="0.000">
+  </testcase>
   <testcase classname="test_tls_support.StageSettingsTest" name="test_a_word_that_is_not_documented_is_refused" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.StageSettingsTest" name="test_stage_files_of_this_run" time="0.000">
   </testcase>
   <testcase classname="test_tls_support.StageSettingsTest" name="test_the_words_of_the_gate_and_their_aliases" time="0.000">
   </testcase>
-  <testcase classname="test_tls_support.StageSettingsTest" name="test_unset_means_the_behaviour_before_the_migration" time="0.000">
+  <testcase classname="test_tls_support.StageSettingsTest" name="test_unset_with_tls_configured_is_the_final_stage_not_off" time="0.000">
+  </testcase>
+  <testcase classname="test_tls_support.StageSettingsTest" name="test_unset_without_tls_is_the_behaviour_before_the_migration" time="0.000">
   </testcase>
 </testsuite>

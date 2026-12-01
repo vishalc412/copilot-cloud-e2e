@@ -14,4 +14,4 @@ allowed_client:
   key: $TLS_PRIVATE_DIR/local/node/monitor/client.key
 probe_certs: $TLS_PRIVATE_DIR/probe-local/node
 baseline: tls-migration/evidence/behaviour-before.json
-baseline_ignore: [boot_time, memory, swap, disk]
+baseline_ignore: [boot_time, memory, swap, disk, package]   # live readings, and package = the git commit label of the running code (collector.py:104), which changes with every commit

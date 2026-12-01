@@ -22,14 +22,24 @@ import tls_support
 
 logger = loggers.get_logger(__name__)
 
+# The configuration file is "config.json" in the current working directory, or the file named by SMONITOR_CONFIG
+# (for example "config_node.local.json" on a developer machine; see the README).
+config_file = os.environ.get('SMONITOR_CONFIG') or 'config.json'
 config = None
-if os.path.isfile('config.json'):
-    with open('config.json') as f_config:
+if os.path.isfile(config_file):
+    with open(config_file) as f_config:
         config = json.load(f_config)
 else:
-    print('Configuration file "config.json" was not found. Please create it and put it in the current working '
-          'directory.\nIn the root folder of this repository, "config_app.json" is an example configuration for '
-          'an app server and "config_node.json" is an example configuration for a node server.')
+    print('Configuration file "%s" was not found. Please create it and put it in the current working '
+          'directory (or name it in SMONITOR_CONFIG).\nIn the root folder of this repository, "config_app.json" is an '
+          'example configuration for an app server and "config_node.json" is an example configuration for a node '
+          'server.' % config_file)
+    exit(1)
+try:
+    # TLS path settings may name environment variables ($TLS_PRIVATE_DIR/...); an unset variable stops the start
+    tls_support.expand_tls_paths(config, os.environ)
+except tls_support.TlsConfigError as tls_error:
+    print('TLS configuration error: %s' % tls_error)
     exit(1)
 
 app = Flask(__name__)
@@ -61,19 +71,23 @@ socket_io = SocketIO(app, cors_allowed_origins='*')
 session = requests.session()
 
 # Mutual TLS (migration rows HTTP-003 and HTTP-004; see tls_support.py and the README).
-# Producer (monitor.mode "node"): the node routes the monitor calls refuse a caller whose certificate CN is not on the
-# allowlist when TLS_ALLOWLIST_ENFORCE is true. Consumer (monitor.mode "app"): the calls to nodes use the scheme,
-# CA bundle and client certificate configured under "node_client".
-# Endpoint names of the routes the monitor calls on a node: /api/info, /api/status, /api/full_status, /api/self_update.
-_NODE_ENFORCED_ENDPOINTS = ('get_static_info', 'get_status', 'get_full_status', 'self_update')
+# Producer (monitor.mode "node"): EVERY route of the node, Socket.IO and Engine.IO included, refuses a caller whose
+# certificate CN is not on the allowlist when TLS_ALLOWLIST_ENFORCE is true (the final stage, which is also what
+# unset stage variables mean). A route is public only if its endpoint name is in this list: none is.
+# Consumer (monitor.mode "app"): the calls to nodes use https, the CA bundle and the client certificate configured
+# under "node_client"; plain HTTP is refused at start-up.
+_NODE_PUBLIC_ENDPOINTS = ()
 node_tls = None
 node_client = None
 tls_client_ca = None
 try:
     if config['monitor']['mode'] == 'node':
         node_tls, tls_stage, tls_plan, tls_client_ca = tls_support.node_tls_from_config(
-            config, os.environ, _NODE_ENFORCED_ENDPOINTS, warn=logger.warning)
+            config, os.environ, _NODE_PUBLIC_ENDPOINTS, warn=logger.warning)
         node_tls.log_error = logger.error
+        # Flask's before_request below never sees Engine.IO and Socket.IO requests (the Flask-SocketIO middleware
+        # answers them first), so the same check wraps the whole WSGI app, outside that middleware.
+        app.wsgi_app = tls_support.SocketIoGate(app.wsgi_app, node_tls)
     else:
         node_client = tls_support.NodeClient.from_config(config)
         tls_stage = tls_support.read_stage_settings(os.environ)
@@ -134,7 +148,7 @@ def _decrypt(content):
 if node_tls is not None:
     @app.before_request
     def _tls_filter():
-        # one access-log line per request, then the allowlist on the routes the monitor calls
+        # one access-log line per request, then the allowlist on every route (Socket.IO: see SocketIoGate)
         verdict = node_tls.inspect(request.environ, request.endpoint, request.path,
                                    request.headers.get(tls_support.PROBE_HEADER))
         if verdict is not None:
@@ -228,7 +242,8 @@ def self_update():
     return jsonify(success=True, repo_label=repo_label, runtime_label=runtime_label, latest_label=latest_label)
 
 
-@app.route('/api/self_restart')  # removed @requires_login
+@app.route('/api/self_restart')
+@requires_login
 def self_restart():
     logger.info('[Self Restart] Started')
     socket_io.start_background_task(target=_restart)

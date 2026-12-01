@@ -5,6 +5,7 @@ __pycache__
 config.json
 supervisor-conf
 oauth.config.json
+node-access.log
 tls-migration/local/
 
 # TLS migration evidence that embeds the developer machine's hardware details (the body of /api/info: processor, memory, disks).
