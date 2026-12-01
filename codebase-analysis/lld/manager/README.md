@@ -123,6 +123,10 @@ The generator uses `smonitor.py`, while the self-mode manager launches `app.py` 
 
 <!-- cites app.py@5affa67a1401b461ab9e91048648ea5414a5bbed -->
 
+<!-- cites config_app.json@b824f45db61b467e0338d253d9f126fd879762ac -->
+
+<!-- cites config_node.json@1c791d40f8ef227fa13bfa143689be9acc41b07f -->
+
 <!-- cites manager.py@7347ce3df1490ae0cbd23ab9eee90612272f7fed -->
 
 <!-- cites requirements.txt@b4e7df2fc25888bcfb53c323f59acbff1e81d638 -->
