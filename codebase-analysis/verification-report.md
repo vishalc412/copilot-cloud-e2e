@@ -3,20 +3,25 @@
 | | |
 | --- | --- |
 | Verdict | PASS AFTER CORRECTIONS |
-| Analysis fingerprint | 5beb1a84a00d6d58 |
+| Re-check of | `verification-report-2026-12-01.md` (fingerprint 5beb1a84a00d6d58) |
+| Analysis fingerprint | eff21d8959ff8d92 |
 | Analysis snapshot | 73 inventoried files, 7,165 source lines, 2026-12-01; no version given |
 | Repository at verification | 73 inventoried files, no version given; the 73 files match the inventory |
-| Depth stated / depth found | deep / deep at the pages' level; depth audit found 6 of 11 audited cards Complete and 5 Partial |
+| Depth stated / depth found | deep / deep; after the re-audit 11 of 11 audited cards are Complete (earlier round: 6 Complete, 5 Partial) |
 | Verified with | GitHub Copilot cloud agent, claude-sonnet-5.5 |
-| Analysis produced with | Copilot Coding Agent (Copilot default model); session model not recorded (front page: "Copilot Coding Agent; session model not recorded") |
-| Sampling level | standard |
+| Analysis produced with | Copilot Coding Agent (Copilot default model); revision by the same Copilot default model; front page: "Copilot Coding Agent; session model not recorded" |
+| Sampling level | standard (earlier round); bounded re-check now |
 | Date | 2026-12-01 |
+
+After corrections: every flagged statement re-checked: 7 of 7 confirmed.
 
 ## Summary
 
-The whole analysis was verified at deep depth against the code on `main` with standard sampling. The coverage gate passes. 797 sampled citation rows were checked and none was wrong, unsupported, overstated or off. Depth is the weak measure: 5 of the 11 audited cards are Partial (thin, not wrong), so only 54.5% are Complete. There are no major corrections and 7 minor ones. The verdict is PASS AFTER CORRECTIONS because depth Complete is below 80%, which rules out PASS. No page was edited; the corrections are listed below for the author. No secret value was found in the sampled pages.
+This is a bounded re-check, allowed because the earlier report is PASS AFTER CORRECTIONS with accuracy 100.0% (at least 95%) and `revision-log.md` records the revision. The coverage gate was rerun and passes (2360 of 2360 citations resolve; 42 mark-sweep candidates). All seven earlier corrections (V-001 to V-007) were re-opened against the cited source lines and all hold. The five cards that were Partial are now Complete, so depth after the re-audit is 11 of 11 audited cards Complete (100.0%). No new blocking finding. The earlier verdict, PASS AFTER CORRECTIONS, is carried; it is the earlier round's verdict because this re-check draws no new sample. Authors' model and verifier's model differ (Copilot default model against claude-sonnet-5.5). No secret value was seen in the re-opened pages.
 
 ## Scores
+
+Rows from the earlier round are labelled as such; the coverage rows and the depth rows are remeasured.
 
 | Measure | Value |
 | --- | --- |
@@ -25,102 +30,104 @@ The whole analysis was verified at deep depth against the code on `main` with st
 | Functions with a full card (pseudo-code, branches cited) | 70 of 70 |
 | Branch lines cited / call-graph edges drawn / front matter | 177 of 177 / 30 of 30 / 32 of 32 |
 | Routes with an endpoint card | 13 of 13 matched (10 real routes plus 3 vendor-file false matches the README explains) |
-| Citations that resolve | 2308 of 2308 |
+| Citations that resolve | 2360 of 2360 |
 | Coverage gate | PASS |
-| Citations in the analysis / checked | 2308 / 797 |
+| Citations in the analysis / checked | 2308 / 797 (earlier round's sample) |
 | Confirmed / Citation off / Overstated / Wrong / Unsupported | 797 / 0 / 0 / 0 / 0 |
-| Omissions (significant) / Inconsistent | 0 / 2 |
+| Omissions (significant) / Inconsistent | 0 / 2 (earlier round; both corrected and re-confirmed) |
 | Accuracy / citation quality | 100.0% / 100.0% |
-| Cards audited: Complete / Partial / Shallow / Wrong | 6 / 5 / 0 / 0 |
-| Depth / depth, usable | 54.5% / 100.0% |
+| Cards audited: Complete / Partial / Shallow / Wrong | 11 / 0 / 0 / 0 (after re-auditing the five Partial cards) |
+| Depth / depth, usable | 100.0% / 100.0% |
 
 ## How the sample was selected
 
-Standard level on `ledger/citations.tsv` (2308 rows, rewritten by `coverage.py` at the start): group A is every row on `hld/` pages and `README.md` (321 rows); group B is every row labelled inferred or assumed (6 rows); group C adds rows under rule, outbound, integration, security, secret, auth and permission headings (215 rows); group D is every row whose index is a multiple of 7 (255 rows). Together this is 797 distinct rows, which is 491 distinct page statements. I reopened the cited source lines for each. Every row was first triaged by a script that checks whether the identifiers and backticked names in the statement appear in the cited lines. 108 rows had no match and I read every one of them by hand; I also read all of group B, about 130 group C rows, about 65 group A rows, a random 32 statements of group D and about 100 further rows from the rest, which is about 450 rows read by hand in total. The remaining rows were accepted on the identifier match only (see Limits).
+No new sample was drawn. The list is every earlier correction (V-001 to V-007, seven items; no other sampled claim was outside Confirmed), plus every page `status.py --pages-changed-since verification-report.md` listed as changed: `README.md`, `lld/node-collector/collector.md`, `lld/web-frontend/static__js__app.js.md`, and the generated `knowledge/` files. The README bookkeeping named in the revision log (36 inventoried source entries against 28 gated files, 2,360 citations, 10 routes) was re-checked as the log says its page fingerprint omits it. The five Partial cards were re-audited in full against the code, the way the depth audit scores cards.
 
 ## Earlier corrections re-confirmed
 
-None: this is the first verification of this analysis (`status.py --check` before the work printed no verification report).
+| # | Statement now | Lines re-opened | Result |
+| --- | --- | --- | --- |
+| V-001 | `ledger/not-documented.md` rows: `README.md` is the test-repository readme, `README.upstream.md` the upstream readme | `README.md:1-9` (test repository, names `README.upstream.md` as the application's own readme at line 9), `README.upstream.md:3-7` (application introduction) | Confirmed |
+| V-002 | `collector.md` step 3 states the positive-total branch plainly; `run-notes.md` records the correction | `collector.py:140-141` (`other_partitions = None`, total set to 0), `collector.py:193-196` (`if other_partitions_total > 0:` builds `{'total': ...}`). The branch is visible in code, so no inference mark is needed; no `inferred` remains on it (searched `collector.md` and `run-notes.md`) | Confirmed |
+| V-003 | `_update_psutil_static_info` card: device fields, brand fallback, output, side effects, propagating errors | `collector.py:135-217`: device holds `name`, `fstype`, `mount_points`, then `category` and `total`; `brand` is `cpu_info.get('brand') or cpu_info.get('brand_raw')` (line 202); no `try`; returns nothing. Branch line numbers 143, 144, 146, 149, 163, 166, 167, 171, 179, 180, 193, 202 all land on the stated statements | Confirmed |
+| V-004 | `_get_full_status_psutil` card: process fields, returned fields, output, errors | `collector.py:318-421`: process attributes (350-352), cpu_times total, rss/vms/optional shared (356-363), top 30 filters (365-368), Linux-only buffers and cached (379-383), users fields (412-418); no `try`; `vm.total` divisor at 374-375, so zero total raises | Confirmed |
+| V-005 | `_get_full_status_nvml` card: unguarded PID lookup and `KeyError`, memory formula, sort fallback, output, errors | `collector.py:443-499`: `_process_info[p.pid]` at 460 has no guard; `int(1000.0 * mem_info.used / mem_info.total) / 10.0` at 453; sort key `i['gpu_memory'] or 0` at 463; four separate `except NVMLError_NotSupported` at 473, 477, 481, 488 | Confirmed |
+| V-006 | `process_info_message` card: complete branches, pseudo-code, output, errors | `static/js/app.js:98-164`: error early return (111-113), memory total always formatted (114), system/boot/others if-else with `N/A` (115-135), optional swap (136-138), partitions loop (139-145), Moment boot time and uptime (146-148), GPU and NPU loops (149-162), returns the same object (163). The earlier report's evidence range (169-195) belongs to `process_status_message`, as the log says; the corrected range 98-164 is right | Confirmed |
+| V-007 | `init(raw_config)` card: callbacks, branches, error paths, ordered pseudo-code | `static/js/app.js:453-687` and `347-350`: socket options (472-475); connect, connect_error, connect_timeout, pong, reconnect, reconnect_attempt with 401 redirect and error alert (517-533), reconnect_failed, clients parsing (539-562); app-mode host map and four keyed handlers (563-630); local mode (631-658); uptime interval and destroy (662-667); detector (668-686) with implicit `undefined` return otherwise. `host_map[name]` undefined for an unknown name makes `handle_update_result_message` throw at `host.update_result` (349), as the card says and marks inferred | Confirmed |
 
 ## Corrections
 
-| # | Page and line, or citation row | Verdict | Weight | What the code shows | Evidence | Correction |
-| --- | --- | --- | --- | --- | --- | --- |
-| V-001 | ledger/not-documented.md:6 | Inconsistent | minor | The root `README.md` is the test repository's readme; the upstream project readme is `README.upstream.md`. | `README.md:1` | Describe `README.md` as the test-repository readme and list `README.upstream.md` as the upstream readme. |
-| V-002 | lld/node-collector/collector.md:259 | Inconsistent | minor | The "others total only when positive" branch is visible in the code, yet the page marks it as inferred. | `collector.py:193` | Remove the inferred mark and cite the branch. |
-| V-003 | lld/node-collector/collector.md:247 | Partial | minor | The card for `_update_psutil_static_info` lacks an Output and errors section and omits the device fields written (name, filesystem type, category, total). | `collector.py:197-217` | Add the output and error section and list the device fields. |
-| V-004 | lld/node-collector/collector.md:371 | Partial | minor | The card for `_get_full_status_psutil` is thin: no Output and errors section and several written fields are not listed. | `collector.py:364` | Add the missing section and fields. |
-| V-005 | lld/node-collector/collector.md:434 | Partial | minor | The card for `_get_full_status_nvml` omits the unguarded `_process_info[p.pid]` lookup, which can raise KeyError, and the memory-percent formula. | `collector.py:460` | State the KeyError risk and the formula. |
-| V-006 | lld/web-frontend/static__js__app.js.md:120 | Partial | minor | The card for `process_info_message` has no Branches table. | `static/js/app.js:169-195` | Add a Branches table with cited lines. |
-| V-007 | lld/web-frontend/static__js__app.js.md:270 | Partial | minor | The card for `init(raw_config)` has detailed steps but no Branches-and-errors table. | `static/js/app.js:469-504` | Add a Branches-and-errors table. |
+Unresolved corrections: none. Every earlier correction was applied and holds (7 of 7). No new correction.
 
 ## Coverage findings
 
-`verification-coverage.md` records PASS at deep depth with no drift. The 38 mark-sweep candidates it lists were not judged one by one (see Limits). The README explains the 13 route matches against 10 real routes, and I confirmed the 3 extra matches are in minified vendor files (`static/js/socket.io.min.js:6`).
+`verification-coverage.md` was rewritten by this run: PASS at deep depth, 2360 of 2360 citations, 13 route matches (10 real, 3 in excluded minified vendor files, as the README explains), 42 mark-sweep candidates (38 earlier plus 4 in the revised cards). `ledger/not-documented.md` rows were read again: the two readme rows are now accurate, the rest are vendored, minified, binary or generated files. The 36 inventoried source entries against 28 gated files is explained in `README.md:10`; the inventory does hold 36 entries of kind source. The 2,360 total matches the gate, `progress.md:67` and `ledger/coverage-ledger.md`. Ten route decorators in `app.py` and `manager.py` match the 10 routes claimed.
 
 ## Depth findings
 
 | File | Card | Score | What is missing |
 | --- | --- | --- | --- |
-| app.py | `_collect_remote_status` | Complete | nothing |
-| app.py | `_get_remote_data` | Complete | nothing |
-| app.py | `socket_connect` | Complete | nothing |
-| app.py | `GET /api/check_update` | Complete | nothing |
-| manager.py | `GET /restart` | Complete | nothing |
-| loggers.py | `get_logger` | Complete | nothing |
-| collector.py | `_update_psutil_static_info` | Partial | Output and errors section; device fields |
-| collector.py | `_get_full_status_psutil` | Partial | Output and errors section; written fields |
-| collector.py | `_get_full_status_nvml` | Partial | unguarded `_process_info[p.pid]` KeyError; memory-percent formula |
-| static/js/app.js | `process_info_message` | Partial | Branches table |
-| static/js/app.js | `init(raw_config)` | Partial | Branches-and-errors table |
+| app.py | `_collect_remote_status` | Complete | nothing (earlier round) |
+| app.py | `_get_remote_data` | Complete | nothing (earlier round) |
+| app.py | `socket_connect` | Complete | nothing (earlier round) |
+| app.py | `GET /api/check_update` | Complete | nothing (earlier round) |
+| manager.py | `GET /restart` | Complete | nothing (earlier round) |
+| loggers.py | `get_logger` | Complete | nothing (earlier round) |
+| collector.py | `_update_psutil_static_info` | Complete | nothing; was Partial |
+| collector.py | `_get_full_status_psutil` | Complete | nothing; was Partial |
+| collector.py | `_get_full_status_nvml` | Complete | nothing; was Partial |
+| static/js/app.js | `process_info_message` | Complete | nothing; was Partial |
+| static/js/app.js | `init(raw_config)` | Complete | nothing; was Partial |
 
-The largest first-party files (`app.js`, `host.html`, `collector.py`, `app.py`, `app.coffee`), the route file `app.py` and the third and seventh documented files (`loggers.py`, `static/css/app.css`) were the audit targets. The vendored `pynvml.py` and minified files are listed as not documented and were excluded. The audit covers 11 cards, fewer than the skill's per-file target; no cards for `host.html`, `app.coffee` or `app.css` were audited in depth.
+Depth after the re-audit: 11 of 11 Complete (100.0%), against 6 of 11 (54.5%) before. The six cards that were Complete are in pages whose fingerprints are unchanged.
 
 ## Diagram findings
 
-Diagrams were read as text and compared with the pages and code (the README states that no Mermaid CLI is installed). The component, flow and mind-map elements I compared match the code. I did not complete the per-diagram D1 to D9 table, so no diagram score is claimed.
+Not re-checked: no diagram page changed in the revision beyond the earlier round's. No per-diagram score is claimed.
 
 ## Data dictionary and mind map findings
 
-The mind map has 37 links, none missing, and every leaf points to a real page; all four components are present. Every configuration key read by `app.py` (for example `behind_proxy`, `cookie_name`, `cookie_path`, `interval`, `host_groups`, `api_address`, `api_port`) appears in `lld/data-dictionary.md` and `reference/configuration.md`.
+Not re-checked; the mind map page fingerprint is unchanged (`088fcf005ee6`).
 
 ## Knowledge base findings
 
-`graph.json` was generated 2026-12-01T10:16:13. File modification times in this clone are all the clone time, so freshness could not be checked by time. I checked 10 evenly spaced `analysis` edges and all are supported, as are the READS and WRITES edges for `config.json` and `supervisor-conf/*.conf`. `AGENT-CONTEXT.md` states the required limits (dynamic dispatch and callbacks are not edges; name-unique and analysis edges are leads; snapshot date).
+`knowledge/` files are generated and changed with the card edits. Not re-sampled; their edges were not part of the list.
 
 ## Readability and prose findings
 
-Sampled prose is plain and specific. The one wording issue is the unmarked or wrongly marked statement in V-002.
+The five revised cards read in order: steps, pseudo-code, branches table, output and errors. They are plain and specific.
 
 ## Ledger findings
 
-`ledger/not-documented.md` rows are acceptable (vendored and minified libraries, `pynvml.py` with its NVIDIA header, binaries, source maps, fonts), except the wording in V-001. The inventory of 73 files matches the repository.
+Re-read `ledger/not-documented.md`; see Coverage findings.
 
 ## Consistency findings
 
-Component line totals match across pages: monitor-app 517, manager 99, node-collector 1287, web-frontend 2815. The README, progress notes and coverage output agree on 28/28 files, 243 symbols and 2308 citations. Known claims confirmed against the code: loopback-only data unless `encrypted` is set, retry wait capped at 20, `/api/self_restart` and manager `/restart` without a login check, the manager's `500, jsonify(...)` return order, wildcard Socket.IO CORS, and the 30-process caps.
+The totals 28 of 28, 243, 70, 10 routes, 36 inventoried entries and 2,360 citations agree among `README.md`, `progress.md`, `ledger/coverage-ledger.md` and the gate's own output.
 
 ## Noticed outside the re-check
 
-Not applicable: this is a full verification, not a re-check.
+| # | Page and line | Note |
+| --- | --- | --- |
+| N-01 | `README.md:3` | The status line still says "not re-verified. Independent re-check is reserved for a separate session"; it is stale once this re-check is recorded. The author should update it. |
+| N-02 | `lld/web-frontend/static__js__app.js.md:171` | The caller citation `static/js/app.js:582-591` for the `info` handler spills into the `status` handler (588 onward); `static/js/app.js:574-587` would be exact. The call at line 583 is inside the range, so the statement holds. |
 
 ## Limits
 
-- A sample of 797 of 2308 citations was checked, not all.
-- About 450 of the 797 sampled rows were read by hand; the rest were accepted on a script's identifier match against the cited lines. That is weaker than reading each row. Specifically, I did not read by hand the remaining `hld/04` to `hld/06` group A rows, the remaining group C rows or most group D rows that had an identifier match. A person or another model should re-check a few of those.
-- The coverage script matches names; it does not read meaning. The 38 mark-sweep candidates were not individually judged.
+- Bounded re-check: no new citation sample was drawn; the 797-row sample and its 100% accuracy are the earlier round's. Of that round's limits, about 450 sampled rows were read by hand and the rest were accepted on an identifier match; this round did not extend that.
+- Only the seven corrected statements, the five Partial cards, the README bookkeeping and the changed pages named above were re-opened; unchanged cards were not re-audited.
+- The coverage script matches names, not meaning. The 42 mark-sweep candidates were not individually judged.
 - The depth audit covers 11 named cards, not every card.
-- Diagrams were read, not rendered; no per-diagram scores are claimed.
-- Knowledge-base freshness could not be checked by modification time.
+- Diagrams were not re-read or rendered; the knowledge graph was not re-sampled.
 - Verification shows the analysis matches the code, not what runs in production; the application was not run.
-- The author's model is not recorded, so whether the same model wrote and verified it is unknown.
+- The author's model is recorded only as the Copilot default model (the front page says the session model is not recorded), so whether it differs from the verifier is not confirmed from the analysis itself.
 
 ## Page fingerprints
 
 | Page | Fingerprint |
 | --- | --- |
 | `00-mind-map.md` | `088fcf005ee6` |
-| `README.md` | `2759a64d07fd` |
+| `README.md` | `f4dc83938ace` |
 | `hld/01-system-context.md` | `27d0a94d7ed2` |
 | `hld/02-architecture.md` | `e4b9ffce7eed` |
 | `hld/03-integrations.md` | `5ee17d9a2df2` |
@@ -128,10 +135,10 @@ Not applicable: this is a full verification, not a re-check.
 | `hld/05-key-flows.md` | `7bcef939b1be` |
 | `hld/06-cross-cutting.md` | `6e9130f492d3` |
 | `knowledge/AGENT-CONTEXT.md` | `c4d52c9bdb50` |
-| `knowledge/README.md` | `37026f6c42c8` |
-| `knowledge/chunks.jsonl` | `3665a1d5f44e` |
+| `knowledge/README.md` | `c3b10b9c9dd0` |
+| `knowledge/chunks.jsonl` | `c63bfdd94ad4` |
 | `knowledge/edges.csv` | `b42ccd2b60c8` |
-| `knowledge/graph.json` | `edf219a27950` |
+| `knowledge/graph.json` | `65307e98d126` |
 | `knowledge/nodes.csv` | `522b127c2139` |
 | `knowledge/symbol-index.json` | `1aabbc144782` |
 | `lld/api/README.md` | `47a7196d6aaa` |
@@ -148,7 +155,7 @@ Not applicable: this is a full verification, not a re-check.
 | `lld/node-collector/README.md` | `0611cc57a9bf` |
 | `lld/node-collector/__init__.md` | `4e916894f942` |
 | `lld/node-collector/blas.md` | `0e28b4576e41` |
-| `lld/node-collector/collector.md` | `bb4f04ed424b` |
+| `lld/node-collector/collector.md` | `9e3d9ef4fcf5` |
 | `lld/node-collector/fv.md` | `98d7901bd368` |
 | `lld/node-collector/himpi.md` | `80ba11dd0834` |
 | `lld/node-collector/mdl.md` | `1fed34f9a800` |
@@ -165,25 +172,27 @@ Not applicable: this is a full verification, not a re-check.
 | `lld/web-frontend/app.less.md` | `a4a1e19140b3` |
 | `lld/web-frontend/host.md` | `3411cdf331a5` |
 | `lld/web-frontend/static__js__app.coffee.md` | `6fa79956b6fd` |
-| `lld/web-frontend/static__js__app.js.md` | `835d3f40fe8c` |
+| `lld/web-frontend/static__js__app.js.md` | `0948976cb007` |
 | `reference/configuration.md` | `451ffe916b1a` |
 | `reference/glossary.md` | `a7fde7c589d1` |
 | `reference/open-questions.md` | `c5b17c9aed79` |
 | `reference/risks-and-surprises.md` | `330f6e7670b1` |
-| (fingerprint) | `5beb1a84a00d6d58` |
+| (fingerprint) | `eff21d8959ff8d92` |
 | (scope) | `whole` |
 
 ## Everything checked
 
-Sample rows 1 to 2308 of `ledger/citations.tsv` that fall in groups A, B, C and D (797 rows) were judged Confirmed; none was Citation off, Overstated, Wrong or Unsupported. The source lines of every sampled row were opened. Statements checked outside the sample: the claims listed under Consistency findings, `requirements.txt:1-9` mapping to the dependency table, the 80/90 percent frontend thresholds, the five-minute idle timer, the five-second update-result clear, the five-interval update wait, and the 73-file inventory. The ledger, mind map, data dictionary and knowledge-base checks are described above.
+Re-checked claims: V-001 to V-007, 7 of 7 Confirmed (see Earlier corrections re-confirmed). Bookkeeping re-checked: the 36 source entries in `ledger/inventory.json`, the 10 route decorators in `app.py` and `manager.py`, the 2,360 citation total across `README.md`, `progress.md`, `ledger/coverage-ledger.md` and the gate. The five earlier Partial cards were re-audited in full against their functions.
 
 | Citation row | Why selected | Verdict | Note |
 | --- | --- | --- | --- |
-| 2205 | group D | Confirmed | `progress.md:4` cites the minified vendor line for the false route match; correct |
-| 1715 | group D | Confirmed | `pyacl.py:82` is the `version=` prefix branch |
-| 1736 | group D | Confirmed | `pyacl.py:113-117` adds the index before the result check |
+| rows on `collector.md` card for `_update_psutil_static_info` (`collector.py:135-217`) | V-002, V-003 | Confirmed | every branch line number checked against the code |
+| rows on `collector.md` card for `_get_full_status_psutil` (`collector.py:318-421`) | V-004 | Confirmed | |
+| rows on `collector.md` card for `_get_full_status_nvml` (`collector.py:443-499`) | V-005 | Confirmed | |
+| rows on `static__js__app.js.md` card for `process_info_message` (`static/js/app.js:98-164`) | V-006 | Confirmed | |
+| rows on `static__js__app.js.md` card for `init(raw_config)` (`static/js/app.js:453-687`) | V-007 | Confirmed | |
+| `ledger/not-documented.md` readme rows | V-001 | Confirmed | |
 
 ## For the skills
 
-- I ran `git status --short` once by mistake, although the skill forbids git. It changed nothing; it is disclosed here.
-- The skill's sample is large (797 rows here); reading every row by hand is hard in one session. A helper that prints each statement beside its cited lines would make it practical.
+- none
